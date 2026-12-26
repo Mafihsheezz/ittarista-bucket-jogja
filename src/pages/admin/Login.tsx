@@ -170,7 +170,8 @@ export default function Login() {
               aria-label={show ? 'Sembunyikan password' : 'Tampilkan password'}
               className="absolute top-1/2 right-3 -translate-y-1/2 text-text-muted hover:text-primary"
             >
-              <Icon name={show ? 'visibility_off' : 'visibility'} className="text-[20px]" />
+              {/* ikon mengikuti keadaan: mata terbuka = password sedang terlihat */}
+              <Icon name={show ? 'visibility' : 'visibility_off'} className="text-[20px]" />
             </button>
           </div>
           <button

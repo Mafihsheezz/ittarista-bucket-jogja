@@ -1,6 +1,6 @@
 /**
  * Data contoh untuk "mode demo" (saat .env Supabase belum diisi).
- * Isinya sama dengan supabase/seed.sql, ditambah foto contoh di /public/demo.
+ * Isinya sama dengan supabase/seed.sql (foto di /public/foto dan /public/demo).
  */
 import type {
   Addon,
