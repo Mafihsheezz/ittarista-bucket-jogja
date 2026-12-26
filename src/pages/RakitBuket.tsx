@@ -28,7 +28,7 @@ function Step({ n, title, right, children, id }: { n: number; title: string; rig
     <section id={id} className="scroll-mt-28 border-b border-border py-lg first:pt-0 lg:py-[28px]">
       <div className="mb-md flex items-center justify-between gap-sm">
         <h2 className="flex items-center gap-sm font-h3 text-body-lg font-bold text-text lg:text-h3 lg:font-semibold">
-          <span className="flex size-6 items-center justify-center rounded-full bg-primary font-label text-label text-surface lg:size-7">{n}</span>{title}
+          <span className="flex size-6 items-center justify-center rounded-full bg-text font-label text-label text-surface lg:size-7">{n}</span>{title}
         </h2>
         {right}
       </div>
@@ -54,7 +54,7 @@ function PriceTable({ options, onClose }: { options: BuilderOption[]; onClose: (
             {stems.map((s) => (
               <tr key={s} className="border-b border-border last:border-0">
                 <td className="py-sm font-semibold text-text">{s} tangkai</td>
-                {finishes.map((f) => { const o = options.find((x) => x.stems === s && x.finish === f); return <td key={f} className="py-sm text-right tabular-nums text-primary">{o ? rupiah(o.price) : '-'}</td> })}
+                {finishes.map((f) => { const o = options.find((x) => x.stems === s && x.finish === f); return <td key={f} className="py-sm text-right tabular-nums text-text">{o ? rupiah(o.price) : '-'}</td> })}
               </tr>
             ))}
           </tbody>
@@ -138,7 +138,7 @@ export default function RakitBuket() {
     <section id="step-detail" className="scroll-mt-28 pt-lg lg:pt-[28px]">
       <div className="flex flex-col gap-md rounded-2xl border border-border bg-surface p-md lg:p-lg">
         <h2 className="flex items-center gap-sm font-h3 text-body-lg font-bold text-text lg:text-h3 lg:font-semibold">
-          <span className="flex size-6 items-center justify-center rounded-full bg-primary font-label text-label text-surface lg:size-7">{n}</span>Detail pesanan
+          <span className="flex size-6 items-center justify-center rounded-full bg-text font-label text-label text-surface lg:size-7">{n}</span>Detail pesanan
         </h2>
         <div className="grid gap-md lg:grid-cols-2 lg:gap-lg">
           <div className="flex flex-col gap-xs">
@@ -213,11 +213,11 @@ export default function RakitBuket() {
               {JENIS.map((j) => (
                 <button key={j.id} type="button" onClick={() => setJenis(j.id)} aria-pressed={jenis === j.id}
                   className={cn('flex w-[44%] shrink-0 flex-col gap-sm rounded-[16px] border bg-surface p-sm text-left transition-colors md:w-auto lg:flex-row lg:items-center lg:gap-sm',
-                    jenis === j.id ? 'border-2 border-secondary bg-secondary-soft/60' : 'border-border hover:border-primary/40')}>
+                    jenis === j.id ? 'border-2 border-text bg-surface' : 'border-border hover:border-text/40')}>
                   <img src={j.img} alt="" className="aspect-[4/3] w-full rounded-xl object-cover lg:size-[48px] lg:aspect-square" />
                   <span className="min-w-0">
                     <span className="block font-body text-body-sm font-bold text-text lg:text-[15px]">{j.name}</span>
-                    <span className={cn('block font-label text-label', j.id === 'custom' ? 'text-primary' : 'text-secondary-deep')}>{j.sub}</span>
+                    <span className="block font-label text-label text-text-muted">{j.sub}</span>
                   </span>
                 </button>
               ))}
@@ -255,13 +255,13 @@ export default function RakitBuket() {
                 <div className="grid grid-cols-2 gap-sm md:grid-cols-4 lg:grid-cols-5">
                   {forFinish.map((o) => (
                     <button key={o.id} type="button" onClick={() => setStems(o.stems)} aria-pressed={stems === o.stems}
-                      className={cn('rounded-[14px] border bg-surface px-sm py-2 text-center lg:rounded-full', stems === o.stems ? 'border-2 border-secondary bg-secondary-soft/60' : 'border-border hover:border-primary/40')}>
-                      <span className={cn('block font-body text-body-sm font-bold', stems === o.stems ? 'text-secondary-deep' : 'text-text')}>{o.stems} tangkai</span>
-                      <span className={cn('block font-label text-label', stems === o.stems ? 'text-secondary-deep' : 'text-primary')}>{rupiah(o.price)}</span>
+                      className={cn('rounded-[14px] border bg-surface px-sm py-2 text-center lg:rounded-full', stems === o.stems ? 'border-2 border-text bg-surface' : 'border-border hover:border-text/40')}>
+                      <span className="block font-body text-body-sm font-bold text-text">{o.stems} tangkai</span>
+                      <span className={cn('block font-label text-label tabular-nums', stems === o.stems ? 'text-text' : 'text-text-muted')}>{rupiah(o.price)}</span>
                     </button>
                   ))}
                 </div>
-                <button type="button" onClick={() => setTable(true)} className="mt-md font-body text-body-sm font-semibold text-primary underline lg:hidden">Lihat tabel harga lengkap</button>
+                <button type="button" onClick={() => setTable(true)} className="mt-md font-body text-body-sm font-semibold text-text underline lg:hidden">Lihat tabel harga lengkap</button>
               </Step>
               {!!addons?.length && (
                 <Step n={4} title="Tambahan (opsional)">
@@ -269,10 +269,10 @@ export default function RakitBuket() {
                     {addons.map((a) => {
                       const on = picked.includes(a.id)
                       return (
-                        <label key={a.id} className={cn('flex cursor-pointer items-center gap-sm rounded-full border bg-surface px-md py-2', on ? 'border-2 border-secondary bg-secondary-soft/50' : 'border-border')}>
-                          <input type="checkbox" checked={on} onChange={() => toggle(a.id)} className="size-4 rounded border-border text-secondary-deep focus:ring-0" />
+                        <label key={a.id} className={cn('flex cursor-pointer items-center gap-sm rounded-full border bg-surface px-md py-2', on ? 'border-2 border-text bg-surface' : 'border-border')}>
+                          <input type="checkbox" checked={on} onChange={() => toggle(a.id)} className="size-4 rounded border-border text-text focus:ring-0" />
                           <span className="flex-1 font-body text-body-sm font-semibold text-text">{a.name}</span>
-                          <span className="font-label text-label text-primary">+{rupiah(a.price)}</span>
+                          <span className="font-label text-label tabular-nums text-text-muted">+{rupiah(a.price)}</span>
                         </label>
                       )
                     })}
@@ -290,7 +290,7 @@ export default function RakitBuket() {
             <div className="flex items-center gap-md">
               <img src={jenisInfo.img} alt="" className="size-[80px] rounded-xl object-cover" />
               <div>
-                <span className="font-label text-label text-secondary-deep">Ringkasan Buket</span>
+                <span className="font-label text-label text-text-muted">Ringkasan Buket</span>
                 <p className="font-body text-body-md font-bold text-text">{summary}</p>
               </div>
             </div>
@@ -306,7 +306,7 @@ export default function RakitBuket() {
             </ul>
             <div className="mt-md flex items-baseline justify-between">
               <span className="font-body text-body-lg font-bold text-text">Total</span>
-              <span className="font-display text-[30px] font-bold tabular-nums text-primary">{jenis === 'custom' ? 'Via WhatsApp' : opt ? rupiah(total) : '—'}</span>
+              <span className="font-display text-[30px] font-bold tabular-nums text-text">{jenis === 'custom' ? 'Via WhatsApp' : opt ? rupiah(total) : '—'}</span>
             </div>
             <p className="font-body text-body-sm text-text-muted">Belum termasuk ongkir, dikonfirmasi admin via WhatsApp</p>
             <div className="mt-md flex flex-col gap-sm">
@@ -315,11 +315,11 @@ export default function RakitBuket() {
                   <Icon name="shopping_bag" className="text-[18px]" />Tambah ke Keranjang
                 </button>
               )}
-              <button type="button" onClick={() => submit('wa')} className="inline-flex w-full items-center justify-center gap-xs rounded-full bg-primary py-3 font-body text-body-sm font-semibold text-surface hover:opacity-90">
+              <button type="button" onClick={() => submit('wa')} className="inline-flex w-full items-center justify-center gap-xs rounded-full border border-text bg-surface py-3 font-body text-body-sm font-semibold text-text transition-colors hover:bg-text hover:text-surface">
                 <WhatsAppIcon className="size-4" />{jenis === 'custom' ? 'Kirim Request via WhatsApp' : 'Pesan via WhatsApp'}
               </button>
             </div>
-            {jenis !== 'custom' && <button type="button" onClick={() => setTable(true)} className="mt-md w-full text-center font-body text-body-sm font-semibold text-primary underline">Lihat tabel harga lengkap</button>}
+            {jenis !== 'custom' && <button type="button" onClick={() => setTable(true)} className="mt-md w-full text-center font-body text-body-sm font-semibold text-text underline">Lihat tabel harga lengkap</button>}
           </div>
         </aside>
       </div>
@@ -329,13 +329,13 @@ export default function RakitBuket() {
         <div className="flex items-end justify-between gap-sm">
           <div className="min-w-0">
             <p className="truncate font-label text-label font-normal text-text">{summary}</p>
-            <p className="font-price text-body-lg font-bold text-primary">{jenis === 'custom' ? 'Harga via WhatsApp' : `Total ${opt ? rupiah(total) : '—'}`}</p>
+            <p className="font-price text-body-lg font-bold text-text">{jenis === 'custom' ? 'Harga via WhatsApp' : `Total ${opt ? rupiah(total) : '—'}`}</p>
           </div>
           <span className="shrink-0 pb-1 font-label text-label font-normal text-text-muted">Belum termasuk ongkir</span>
         </div>
         <div className={cn('mt-xs grid gap-sm', jenis === 'custom' ? 'grid-cols-1' : 'grid-cols-2')}>
           {jenis !== 'custom' && <button type="button" disabled={!opt} onClick={() => submit('cart')} className="rounded-full bg-secondary-deep py-2.5 font-body text-body-sm font-semibold text-surface disabled:opacity-50">Tambah ke Keranjang</button>}
-          <button type="button" onClick={() => submit('wa')} className="inline-flex items-center justify-center gap-xs rounded-full bg-primary py-2.5 font-body text-body-sm font-semibold text-surface"><WhatsAppIcon className="size-4" />{jenis === 'custom' ? 'Kirim Request via WhatsApp' : 'Pesan via WhatsApp'}</button>
+          <button type="button" onClick={() => submit('wa')} className="inline-flex items-center justify-center gap-xs rounded-full border border-text bg-surface py-2.5 font-body text-body-sm font-semibold text-text"><WhatsAppIcon className="size-4" />{jenis === 'custom' ? 'Kirim Request via WhatsApp' : 'Pesan via WhatsApp'}</button>
         </div>
       </div>
 

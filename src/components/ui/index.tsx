@@ -339,7 +339,7 @@ export function OptionButton({ active, children, onClick, className, disabled }:
   return (
     <button type="button" onClick={onClick} disabled={disabled} aria-pressed={active}
       className={cn('rounded-full border bg-surface font-body text-body-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40',
-        active ? 'border-2 border-secondary-deep bg-secondary-soft/40 text-secondary-deep' : 'border-border text-text hover:border-primary/40', className)}>
+        active ? 'border-2 border-text bg-surface text-text' : 'border-border text-text hover:border-text/40', className)}>
       {children}
     </button>
   )
@@ -351,7 +351,7 @@ export function Segmented<T extends string>({ value, options, onChange, classNam
     <div className={cn('grid rounded-full border border-border bg-surface p-1', className)} style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0,1fr))` }}>
       {options.map((o) => (
         <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}
-          className={cn('rounded-full py-2 font-body text-body-sm font-semibold', value === o.value ? 'bg-primary text-surface' : 'text-text')}>
+          className={cn('rounded-full py-2 font-body text-body-sm font-semibold', value === o.value ? 'bg-text text-surface' : 'text-text')}>
           {o.label}
         </button>
       ))}
