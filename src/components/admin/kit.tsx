@@ -193,24 +193,57 @@ export function SortList<T extends { id: number }>({
         >
           {render(
             it,
-            <span
-              className="flex shrink-0 cursor-grab flex-col text-text-muted"
-              title="Seret untuk mengubah urutan"
-            >
-              <Icon name="drag_indicator" className="text-[18px]" />
-              <span className="sr-only">
-                <button type="button" onClick={() => move(it.id, -1)}>
-                  Naikkan
-                </button>
-                <button type="button" onClick={() => move(it.id, 1)}>
-                  Turunkan
-                </button>
-              </span>
-            </span>,
+            <MoveButtons
+              isFirst={order[0] === it.id}
+              isLast={order[order.length - 1] === it.id}
+              onUp={() => move(it.id, -1)}
+              onDown={() => move(it.id, 1)}
+            />,
           )}
         </li>
       ))}
     </ul>
+  )
+}
+
+/**
+ * Panah naik/turun yang selalu terlihat. Seret-lepas hanya jalan dengan mouse,
+ * jadi di HP urutan diubah lewat tombol ini.
+ */
+function MoveButtons({
+  isFirst,
+  isLast,
+  onUp,
+  onDown,
+}: {
+  isFirst: boolean
+  isLast: boolean
+  onUp: () => void
+  onDown: () => void
+}) {
+  const arrow =
+    'grid size-7 place-items-center rounded-md text-text-muted hover:bg-primary-soft hover:text-primary disabled:opacity-30 disabled:hover:bg-transparent'
+  return (
+    <span className="flex shrink-0 flex-col" title="Seret atau pakai panah untuk mengubah urutan">
+      <button
+        type="button"
+        className={arrow}
+        onClick={onUp}
+        disabled={isFirst}
+        aria-label="Naikkan"
+      >
+        <Icon name="expand_less" className="text-[20px]" />
+      </button>
+      <button
+        type="button"
+        className={arrow}
+        onClick={onDown}
+        disabled={isLast}
+        aria-label="Turunkan"
+      >
+        <Icon name="expand_more" className="text-[20px]" />
+      </button>
+    </span>
   )
 }
 

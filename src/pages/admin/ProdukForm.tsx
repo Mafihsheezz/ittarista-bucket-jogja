@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { type FocusEvent, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { db, errMsg, removeFiles, uploadImage } from '@/lib/admin'
+import { db, ensureOk, errMsg, friendlyDbError, removeFiles, uploadImage } from '@/lib/admin'
 import { slugify } from '@/lib/format'
 import type {
   Addon,
@@ -44,6 +44,28 @@ const FINISHES: { value: Finish; label: string }[] = [
 type VariantDraft = Pick<ProductVariant, 'name' | 'price'>
 type OptionDraft = Pick<BuilderOption, 'stems' | 'finish' | 'price'>
 
+/** Angka di kolom langsung terpilih, jadi ketikan baru menggantinya (tidak tersambung ke angka lama). */
+const selectOnFocus = (e: FocusEvent<HTMLInputElement>) => e.target.select()
+
+/** Batas wajar harga satu buket. Jauh di bawah batas angka database (±2,1 miliar). */
+const MAX_PRICE = 100_000_000
+
+/** Pesan salah isian, atau null kalau semua aman. Dicek sebelum apa pun ditulis ke database. */
+function validateProduct(p: Partial<Product>, variants: VariantDraft[], options: OptionDraft[]) {
+  if (!p.name?.trim()) return 'Nama produk wajib diisi.'
+  const prices = [
+    p.base_price ?? 0,
+    p.compare_price ?? 0,
+    ...variants.map((v) => v.price),
+    ...(p.price_type === 'builder' ? options.map((o) => o.price) : []),
+  ]
+  if (prices.some((n) => !Number.isInteger(n) || n < 0))
+    return 'Harga harus angka bulat dan tidak boleh minus.'
+  if (prices.some((n) => n > MAX_PRICE))
+    return `Harga maksimal ${rupiah(MAX_PRICE)}. Cek lagi harga produk dan varian.`
+  return null
+}
+
 export default function ProdukForm() {
   const { id } = useParams()
   const pid = id ? Number(id) : null
@@ -58,6 +80,9 @@ export default function ProdukForm() {
   const [busy, setBusy] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [addonIds, setAddonIds] = useState<number[]>([])
+  // id produk yang sudah dibuat di sesi ini: kalau langkah setelahnya gagal,
+  // Simpan berikutnya meng-update produk itu, bukan membuat produk baru lagi
+  const createdId = useRef<number | null>(null)
 
   const cats = useQuery({
     queryKey: ['admin', 'categories'],
@@ -128,8 +153,9 @@ export default function ProdukForm() {
 
   const save = async () => {
     setMsg(null)
-    if (!p.name?.trim()) {
-      setMsg({ ok: false, text: 'Nama produk wajib diisi.' })
+    const invalid = validateProduct(p, variants, options)
+    if (invalid) {
+      setMsg({ ok: false, text: invalid })
       return
     }
     setBusy(true)
@@ -156,53 +182,55 @@ export default function ProdukForm() {
         builder_kind: row.price_type === 'builder' ? (row.builder_kind ?? 'satin') : null,
         preorder_days: row.status === 'preorder' ? row.preorder_days : null,
       }
-      let productId = pid
-      if (pid) {
-        const { error } = await db().from('products').update(payload).eq('id', pid)
-        if (error) throw new Error(error.message)
+      let productId = pid ?? createdId.current
+      if (productId) {
+        ensureOk(await db().from('products').update(payload).eq('id', productId))
       } else {
-        const { data, error } = await db().from('products').insert(payload).select('id').single()
-        if (error) throw new Error(error.message)
-        productId = data.id as number
+        const { data } = ensureOk(await db().from('products').insert(payload).select('id').single())
+        productId = data!.id as number
+        createdId.current = productId
       }
-      // varian, momen, opsi rakit: ganti seluruhnya
-      await db().from('product_variants').delete().eq('product_id', productId!)
-      if (variants.length) {
-        const { error } = await db()
-          .from('product_variants')
-          .insert(
-            variants
-              .filter((v) => v.name.trim())
-              .map((v, i) => ({ ...v, product_id: productId, sort_order: i })),
-          )
-        if (error) throw new Error(error.message)
-      }
-      await db().from('product_occasions').delete().eq('product_id', productId!)
+      // varian, momen, opsi rakit, tambahan: ganti seluruhnya
+      const namedVariants = variants.filter((v) => v.name.trim())
+      ensureOk(await db().from('product_variants').delete().eq('product_id', productId))
+      if (namedVariants.length)
+        ensureOk(
+          await db()
+            .from('product_variants')
+            .insert(namedVariants.map((v, i) => ({ ...v, product_id: productId, sort_order: i }))),
+        )
+      ensureOk(await db().from('product_occasions').delete().eq('product_id', productId))
       if (occIds.length)
-        await db()
-          .from('product_occasions')
-          .insert(occIds.map((o) => ({ product_id: productId, occasion_id: o })))
+        ensureOk(
+          await db()
+            .from('product_occasions')
+            .insert(occIds.map((o) => ({ product_id: productId, occasion_id: o }))),
+        )
       if (payload.price_type === 'builder') {
-        await db().from('builder_options').delete().eq('product_id', productId!)
-        if (options.length) {
-          const { error } = await db()
-            .from('builder_options')
-            .insert(
-              options.map((o, i) => ({
-                ...o,
-                product_id: productId,
-                sort_order: i,
-                label: `${o.stems} tangkai, ${FINISHES.find((f) => f.value === o.finish)?.label.toLowerCase()}`,
-              })),
-            )
-          if (error) throw new Error(error.message)
-        }
+        ensureOk(await db().from('builder_options').delete().eq('product_id', productId))
+        if (options.length)
+          ensureOk(
+            await db()
+              .from('builder_options')
+              .insert(
+                options.map((o, i) => ({
+                  ...o,
+                  product_id: productId,
+                  sort_order: i,
+                  label: `${o.stems} tangkai, ${FINISHES.find((f) => f.value === o.finish)?.label.toLowerCase()}`,
+                })),
+              ),
+          )
       }
-      await db().from('addon_links').delete().eq('product_id', productId!)
+      ensureOk(await db().from('addon_links').delete().eq('product_id', productId))
       if (addonIds.length)
-        await db()
-          .from('addon_links')
-          .insert(addonIds.map((a) => ({ addon_id: a, product_id: productId, category_id: null })))
+        ensureOk(
+          await db()
+            .from('addon_links')
+            .insert(
+              addonIds.map((a) => ({ addon_id: a, product_id: productId, category_id: null })),
+            ),
+        )
       invalidate()
       if (!pid) nav(`/admin/produk/${productId}`, { replace: true })
       setMsg({
@@ -210,11 +238,7 @@ export default function ProdukForm() {
         text: pid ? 'Perubahan tersimpan.' : 'Produk dibuat. Sekarang tambahkan fotonya.',
       })
     } catch (e) {
-      const t = errMsg(e)
-      setMsg({
-        ok: false,
-        text: t.includes('duplicate') ? 'Slug atau kode sudah dipakai produk lain.' : t,
-      })
+      setMsg({ ok: false, text: friendlyDbError(e) })
     } finally {
       setBusy(false)
     }
@@ -414,6 +438,7 @@ export default function ProdukForm() {
                 <input
                   id="pd"
                   type="number"
+                  onFocus={selectOnFocus}
                   min={1}
                   className="input disabled:opacity-50"
                   disabled={p.status !== 'preorder'}
@@ -440,6 +465,7 @@ export default function ProdukForm() {
                 <input
                   id="so"
                   type="number"
+                  onFocus={selectOnFocus}
                   className="input"
                   value={p.sort_order ?? 0}
                   onChange={(e) => set('sort_order', Number(e.target.value))}
@@ -491,6 +517,7 @@ export default function ProdukForm() {
                 <input
                   id="bp"
                   type="number"
+                  onFocus={selectOnFocus}
                   min={0}
                   className="input"
                   value={p.base_price ?? 0}
@@ -520,6 +547,7 @@ export default function ProdukForm() {
                   <input
                     id="cp"
                     type="number"
+                    onFocus={selectOnFocus}
                     min={0}
                     className="input"
                     value={p.compare_price ?? ''}
@@ -576,6 +604,7 @@ export default function ProdukForm() {
                       <input
                         className="input py-2"
                         type="number"
+                        onFocus={selectOnFocus}
                         placeholder="Harga"
                         value={v.price}
                         onChange={(e) =>
@@ -637,6 +666,7 @@ export default function ProdukForm() {
                       <input
                         className="input py-2"
                         type="number"
+                        onFocus={selectOnFocus}
                         min={1}
                         value={o.stems}
                         onChange={(e) =>
@@ -669,6 +699,7 @@ export default function ProdukForm() {
                       <input
                         className="input py-2"
                         type="number"
+                        onFocus={selectOnFocus}
                         min={0}
                         value={o.price}
                         onChange={(e) =>

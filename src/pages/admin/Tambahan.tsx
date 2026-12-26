@@ -128,7 +128,7 @@ export default function Tambahan() {
                 : (cats.data ?? []).filter((c) => ids.includes(c.id)).map((c) => c.name)
               return (
                 <>
-                  <span className="hidden lg:contents">{handle}</span>
+                  {handle}
                   <span
                     className={cn(
                       'flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary-soft text-secondary-deep',

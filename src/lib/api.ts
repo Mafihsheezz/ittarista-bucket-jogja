@@ -1,4 +1,10 @@
-/** Hook data untuk halaman publik (TanStack Query + Supabase, dengan fallback mode demo). */
+/**
+ * Hook data untuk halaman publik (TanStack Query + Supabase, dengan fallback mode demo).
+ *
+ * Setiap query menyaring data tersembunyi sendiri (status hidden, is_visible, is_active).
+ * Aturan database (RLS) mengizinkan admin membaca semuanya, jadi tanpa saringan ini
+ * admin yang sedang login akan melihat data tersembunyi di website publik.
+ */
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from './supabase'
 import * as demo from './demo'
@@ -128,6 +134,7 @@ export function useProduct(slug: string | undefined) {
           .from('products')
           .select(PRODUCT_SELECT)
           .eq('slug', slug!)
+          .neq('status', 'hidden')
           .maybeSingle()
         if (error) throw new Error(error.message)
         return data ? sortChildren(data as Product) : null
@@ -198,13 +205,23 @@ export function useBuilder(kind: BuilderKind) {
   })
 }
 
+/** Banner aktif yang jadwal tayangnya mencakup saat ini. */
+function isLive(b: Banner, now = Date.now()) {
+  const started = !b.starts_at || new Date(b.starts_at).getTime() <= now
+  const notEnded = !b.ends_at || new Date(b.ends_at).getTime() > now
+  return b.is_active && started && notEnded
+}
+
 export function useBanners(placement: Banner['placement']) {
   return useQuery({
     queryKey: ['banners', placement],
-    queryFn: async (): Promise<Banner[]> =>
-      supabase
-        ? must(supabase.from('banners').select('*').eq('placement', placement).order('sort_order'))
-        : [],
+    queryFn: async (): Promise<Banner[]> => {
+      if (!supabase) return []
+      const rows = await must<Banner[]>(
+        supabase.from('banners').select('*').eq('placement', placement).order('sort_order'),
+      )
+      return rows.filter((b) => isLive(b))
+    },
   })
 }
 
@@ -217,6 +234,7 @@ export function useGallery() {
             supabase
               .from('gallery_items')
               .select('*')
+              .eq('is_visible', true)
               .order('sort_order')
               .order('created_at', { ascending: false }),
           )
@@ -229,7 +247,7 @@ export function useFaqs(onlyHome = false) {
     queryKey: ['faqs', onlyHome],
     queryFn: async (): Promise<Faq[]> => {
       if (supabase) {
-        let q = supabase.from('faqs').select('*').order('sort_order')
+        let q = supabase.from('faqs').select('*').eq('is_visible', true).order('sort_order')
         if (onlyHome) q = q.eq('show_on_home', true).limit(5)
         return must(q)
       }

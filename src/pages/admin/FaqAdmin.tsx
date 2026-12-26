@@ -122,7 +122,8 @@ export default function FaqAdmin() {
         )}
       </div>
       <p className="mt-3 text-xs text-text-muted">
-        Seret untuk mengubah urutan. Ikon rumah menandai FAQ yang tampil di Beranda.
+        Pakai panah atau seret baris untuk mengubah urutan. Ikon rumah menandai FAQ yang tampil di
+        Beranda.
       </p>
       {ed.modal}
     </div>

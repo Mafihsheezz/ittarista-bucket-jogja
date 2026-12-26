@@ -217,7 +217,7 @@ export default function KategoriMomen() {
         )}
       </div>
       <p className="mt-3 text-xs text-text-muted">
-        Seret ikon titik-titik untuk mengubah urutan. Kategori rokok sengaja disembunyikan.
+        Pakai panah atau seret baris untuk mengubah urutan. Kategori rokok sengaja disembunyikan.
       </p>
       {catEd.modal}
       {occEd.modal}

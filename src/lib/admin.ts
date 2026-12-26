@@ -113,3 +113,17 @@ export function useTable<T extends Row>(table: string, order: string = 'sort_ord
 }
 
 export const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
+
+/** Hentikan proses kalau satu permintaan ke Supabase gagal, supaya langkah berikutnya tidak jalan. */
+export function ensureOk<T extends { error: { message: string } | null }>(result: T): T {
+  if (result.error) throw new Error(result.error.message)
+  return result
+}
+
+/** Ubah pesan error database (bahasa Inggris) jadi kalimat yang dimengerti admin. */
+export function friendlyDbError(e: unknown) {
+  const text = errMsg(e)
+  if (text.includes('duplicate')) return 'Slug atau kode sudah dipakai produk lain.'
+  if (text.includes('out of range')) return 'Angka terlalu besar. Cek lagi kolom harga.'
+  return text
+}
