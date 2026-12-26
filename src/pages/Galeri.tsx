@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
+import { useMemo, useState } from 'react'
 import { GaleriHero } from './galeri/GaleriHero'
-import { useEffect, useMemo, useState } from 'react'
+import { Lightbox } from './galeri/Lightbox'
 import { useGallery, useOccasions, useSettings } from '@/lib/api'
 import { EmptyState, Icon, Seo, Skeleton } from '@/components/ui'
 import { cn } from '@/lib/format'
@@ -25,18 +26,6 @@ export default function Galeri() {
       (occ === 'lain' ? !g.occasion_id || !known.has(g.occasion_id) : g.occasion_id === occ),
   )
   const occName = (id: number | null) => occs?.find((o) => o.id === id)?.name ?? 'Lainnya'
-
-  useEffect(() => {
-    if (open === null) return
-    const k = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(null)
-      if (e.key === 'ArrowRight') setOpen((i) => (i === null ? i : (i + 1) % items.length))
-      if (e.key === 'ArrowLeft')
-        setOpen((i) => (i === null ? i : (i - 1 + items.length) % items.length))
-    }
-    window.addEventListener('keydown', k)
-    return () => window.removeEventListener('keydown', k)
-  }, [open, items.length])
 
   const chip = (active: boolean) =>
     cn(
@@ -144,47 +133,13 @@ export default function Galeri() {
       </div>
 
       {open !== null && items[open] && (
-        <div
-          className="fixed inset-0 z-50 flex animate-fade-in items-center justify-center bg-text/90 p-md"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Foto galeri"
-        >
-          <button
-            type="button"
-            aria-label="Tutup"
-            onClick={() => setOpen(null)}
-            className="absolute top-md right-md flex size-11 items-center justify-center rounded-full bg-surface/10 text-surface"
-          >
-            <Icon name="close" />
-          </button>
-          <button
-            type="button"
-            aria-label="Sebelumnya"
-            onClick={() => setOpen((open - 1 + items.length) % items.length)}
-            className="absolute left-3 flex size-11 items-center justify-center rounded-full bg-surface/10 text-surface"
-          >
-            <Icon name="chevron_left" />
-          </button>
-          <figure key={open} className="max-h-full max-w-192 animate-scale-in">
-            <img
-              src={items[open].image_url}
-              alt={items[open].caption ?? ''}
-              className="max-h-[80vh] rounded-[20px] object-contain"
-            />
-            <figcaption className="mt-sm text-center font-body text-body-sm text-surface/90">
-              {items[open].caption ?? occName(items[open].occasion_id)}
-            </figcaption>
-          </figure>
-          <button
-            type="button"
-            aria-label="Berikutnya"
-            onClick={() => setOpen((open + 1) % items.length)}
-            className="absolute right-3 flex size-11 items-center justify-center rounded-full bg-surface/10 text-surface"
-          >
-            <Icon name="chevron_right" />
-          </button>
-        </div>
+        <Lightbox
+          items={items}
+          index={open}
+          caption={(g) => g.caption ?? occName(g.occasion_id)}
+          onIndex={setOpen}
+          onClose={() => setOpen(null)}
+        />
       )}
     </>
   )

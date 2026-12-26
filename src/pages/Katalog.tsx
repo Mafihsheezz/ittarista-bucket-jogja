@@ -7,6 +7,7 @@ import {
   EmptyState,
   ErrorNote,
   Icon,
+  Overlay,
   ProductCard,
   ProductGridSkeleton,
   Seo,
@@ -218,84 +219,86 @@ export default function Katalog() {
       </div>
 
       {panel && (
-        <div
-          className="fixed inset-0 z-50"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Filter dan urutkan"
-        >
-          <button
-            type="button"
-            aria-label="Tutup"
-            className="absolute inset-0 bg-text/40"
-            onClick={() => setPanel(false)}
-          />
-          <div className="absolute right-0 bottom-0 flex w-full flex-col rounded-t-xl bg-surface p-lg lg:top-0 lg:w-100 lg:rounded-none">
-            <div className="mb-lg flex items-center justify-between">
-              <h2 className="font-h3 text-h3 text-text">Filter & Urutkan</h2>
-              <button
-                type="button"
-                aria-label="Tutup"
-                onClick={() => setPanel(false)}
-                className="flex size-9 items-center justify-center rounded-full text-primary hover:bg-primary-soft"
-              >
-                <Icon name="close" className="text-[22px]" />
-              </button>
-            </div>
-            <label
-              className="mb-1.5 font-body text-body-sm font-semibold text-text"
-              htmlFor="f-sort"
-            >
-              Urutkan
-            </label>
-            <select
-              id="f-sort"
-              className="rounded-full border-border font-body text-body-sm focus:border-primary focus:ring-0"
-              value={sort}
-              onChange={(e) => setParam('urut', e.target.value)}
-            >
-              <option value="populer">Paling populer</option>
-              <option value="terbaru">Terbaru</option>
-              <option value="termurah">Harga termurah</option>
-              <option value="termahal">Harga termahal</option>
-            </select>
-            <span className="mt-lg mb-1.5 font-body text-body-sm font-semibold text-text">
-              Momen
-            </span>
-            <div className="flex flex-wrap gap-sm">
-              <Chip active={!occasion} onClick={() => setParam('momen', null)}>
-                Semua
-              </Chip>
-              {occs?.map((o) => (
-                <Chip
-                  key={o.id}
-                  active={o.id === occasion}
-                  onClick={() => setParam('momen', String(o.id))}
-                >
-                  {o.name}
-                </Chip>
-              ))}
-            </div>
-            <label className="mt-lg flex items-center gap-sm font-body text-body-sm font-semibold text-text">
-              <input
-                type="checkbox"
-                className="size-5 rounded border-border text-primary focus:ring-0"
-                checked={readyOnly}
-                onChange={(e) => setParam('ready', e.target.checked ? '1' : null)}
-              />
-              Ready saja (bisa same-day)
-            </label>
+        <Overlay onClose={() => setPanel(false)}>
+          <div
+            className="fixed inset-0 z-50"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Filter dan urutkan"
+          >
             <button
               type="button"
-              className={cn(
-                'mt-xl w-full rounded-full bg-primary py-3 font-body text-body-sm font-semibold text-surface',
-              )}
+              aria-label="Tutup"
+              className="absolute inset-0 bg-text/40"
               onClick={() => setPanel(false)}
-            >
-              Lihat {list.length} buket
-            </button>
+            />
+            <div className="absolute right-0 bottom-0 flex w-full flex-col rounded-t-xl bg-surface p-lg lg:top-0 lg:w-100 lg:rounded-none">
+              <div className="mb-lg flex items-center justify-between">
+                <h2 className="font-h3 text-h3 text-text">Filter & Urutkan</h2>
+                <button
+                  type="button"
+                  aria-label="Tutup"
+                  onClick={() => setPanel(false)}
+                  className="flex size-9 items-center justify-center rounded-full text-primary hover:bg-primary-soft"
+                >
+                  <Icon name="close" className="text-[22px]" />
+                </button>
+              </div>
+              <label
+                className="mb-1.5 font-body text-body-sm font-semibold text-text"
+                htmlFor="f-sort"
+              >
+                Urutkan
+              </label>
+              <select
+                id="f-sort"
+                className="rounded-full border-border font-body text-body-sm focus:border-primary focus:ring-0"
+                value={sort}
+                onChange={(e) => setParam('urut', e.target.value)}
+              >
+                <option value="populer">Paling populer</option>
+                <option value="terbaru">Terbaru</option>
+                <option value="termurah">Harga termurah</option>
+                <option value="termahal">Harga termahal</option>
+              </select>
+              <span className="mt-lg mb-1.5 font-body text-body-sm font-semibold text-text">
+                Momen
+              </span>
+              <div className="flex flex-wrap gap-sm">
+                <Chip active={!occasion} onClick={() => setParam('momen', null)}>
+                  Semua
+                </Chip>
+                {occs?.map((o) => (
+                  <Chip
+                    key={o.id}
+                    active={o.id === occasion}
+                    onClick={() => setParam('momen', String(o.id))}
+                  >
+                    {o.name}
+                  </Chip>
+                ))}
+              </div>
+              <label className="mt-lg flex items-center gap-sm font-body text-body-sm font-semibold text-text">
+                <input
+                  type="checkbox"
+                  className="size-5 rounded border-border text-primary focus:ring-0"
+                  checked={readyOnly}
+                  onChange={(e) => setParam('ready', e.target.checked ? '1' : null)}
+                />
+                Ready saja (bisa same-day)
+              </label>
+              <button
+                type="button"
+                className={cn(
+                  'mt-xl w-full rounded-full bg-primary py-3 font-body text-body-sm font-semibold text-surface',
+                )}
+                onClick={() => setPanel(false)}
+              >
+                Lihat {list.length} buket
+              </button>
+            </div>
           </div>
-        </div>
+        </Overlay>
       )}
     </>
   )
