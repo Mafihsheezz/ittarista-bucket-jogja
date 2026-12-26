@@ -2,6 +2,7 @@ import { cn } from '@/lib/format'
 import { formatWa } from '@/lib/wa'
 import { Icon, PhotoPair, Seo, WhatsAppIcon } from '@/components/ui'
 import { MapEmbed, STUDIO_MAPS_URL } from '@/components/ui/MapEmbed'
+import { storeJsonLd } from '@/lib/structuredData'
 import { PinkHeader, useWa } from './info/InfoBlocks'
 
 export function Kontak() {
@@ -16,6 +17,7 @@ export function Kontak() {
       <Seo
         title="Kontak & Lokasi"
         description="Workshop Ittarista Bucket Jogja di Kanggotan, Pleret, Bantul. Chat WhatsApp untuk pesan, tanya stok, atau ambil sendiri."
+        jsonLd={storeJsonLd(s)}
       />
       <PinkHeader
         strong

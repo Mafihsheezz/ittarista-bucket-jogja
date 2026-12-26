@@ -49,6 +49,14 @@ Untuk link **Lupa password**, isi **Authentication → URL Configuration**: Site
 
 Deploy manual dari laptop juga bisa: `npx wrangler login` lalu `npm run deploy`.
 
+## SEO
+
+- Alamat website ditulis di satu tempat: `SITE_URL` di `src/lib/site.ts`. Kalau pindah ke domain sendiri, ganti di situ lalu push.
+- Setiap build otomatis membuat `sitemap.xml` (halaman, kategori, dan produk dari Supabase) dan `robots.txt` (halaman `/admin` tidak diindeks).
+- Judul, deskripsi, pratinjau link, dan data terstruktur Google (profil toko & produk) diatur komponen `Seo`.
+- Daftarkan website di [Google Search Console](https://search.google.com/search-console), lalu kirim `https://<alamat-website>/sitemap.xml`.
+- Gambar pratinjau link ada di `public/og.jpg` (1200×630).
+
 ## 4. Jaga Supabase tetap aktif & ada backup
 
 Di GitHub repo → **Settings → Secrets and variables → Actions**, tambahkan:

@@ -3,7 +3,7 @@ import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router'
 import { useAdminSession, db } from '@/lib/admin'
 import { isDemo } from '@/lib/supabase'
 import { cn } from '@/lib/format'
-import { Icon, PageLoading } from '@/components/ui'
+import { Icon, PageLoading, Seo } from '@/components/ui'
 import { HeaderSlot } from './kit'
 
 const NAV = [
@@ -158,6 +158,7 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-dvh bg-neutral lg:flex">
+      <Seo title={`Admin ${titleFor(loc.pathname)}`} noindex />
       <aside className="sticky top-0 hidden h-dvh w-[260px] shrink-0 border-r border-border bg-surface lg:block">
         {side}
       </aside>

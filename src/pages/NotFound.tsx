@@ -4,7 +4,7 @@ import { Seo } from '@/components/ui'
 export default function NotFound() {
   return (
     <div className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center justify-center gap-md px-md py-2xl text-center lg:min-h-[640px] lg:px-lg">
-      <Seo title="Halaman tidak ditemukan" />
+      <Seo title="Halaman tidak ditemukan" noindex />
       <svg aria-hidden="true" className="size-32 lg:size-44" fill="none" viewBox="0 0 180 180">
         <circle cx="90" cy="90" fill="#FDE5F2" r="78" />
         <path

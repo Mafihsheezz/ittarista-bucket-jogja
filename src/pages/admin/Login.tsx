@@ -121,7 +121,7 @@ export default function Login() {
 
   return (
     <AuthShell>
-      <Seo title="Masuk Admin" />
+      <Seo title="Masuk Admin" noindex />
       <AuthCard title="Masuk Admin" sub="Masukkan email dan password akun admin kamu.">
         <form onSubmit={login} className="mt-lg flex flex-col">
           {isDemo && (

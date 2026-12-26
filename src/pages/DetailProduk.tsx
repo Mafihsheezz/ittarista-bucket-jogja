@@ -22,6 +22,7 @@ import NotFound from './NotFound'
 import { InfoList } from './detail/InfoList'
 import { ProductGallery } from './detail/ProductGallery'
 import { RelatedProducts } from './detail/RelatedProducts'
+import { breadcrumbJsonLd, productJsonLd } from '@/lib/structuredData'
 
 const DEFAULT_SLOTS = ['09.00–12.00', '12.00–15.00', '15.00–18.00', '18.00–20.00']
 
@@ -179,7 +180,17 @@ export default function DetailProduk() {
     <>
       <Seo
         title={p.name}
-        description={p.description ?? `${p.name} — pesan via WhatsApp di Ittarista Bucket Jogja.`}
+        description={
+          p.description?.split('\n')[0] ||
+          `${p.name}, pesan via WhatsApp di Ittarista Bucket Jogja.`
+        }
+        image={p.images?.[0]?.url}
+        jsonLd={[
+          productJsonLd(p),
+          breadcrumbJsonLd(
+            crumbs.map((c) => ({ name: c.label, path: c.to ?? `/produk/${p.slug}` })),
+          ),
+        ]}
       />
       <div className="mx-auto w-full max-w-[1328px] px-md pt-md pb-2xl lg:px-lg lg:pt-[28px] lg:pb-[120px]">
         <Breadcrumb

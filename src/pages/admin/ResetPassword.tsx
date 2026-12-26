@@ -35,7 +35,7 @@ export default function ResetPassword() {
   }
   return (
     <AuthShell>
-      <Seo title="Atur Password Baru" />
+      <Seo title="Atur Password Baru" noindex />
       <AuthCard
         title="Atur password baru"
         sub="Buat password baru untuk akun admin kamu, minimal 8 karakter."
