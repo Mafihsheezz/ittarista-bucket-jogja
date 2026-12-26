@@ -1,7 +1,8 @@
+import type { CSSProperties } from 'react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { useGallery, useOccasions, useSettings } from '@/lib/api'
-import { Breadcrumb, EmptyState, Icon, PageLoading, Seo } from '@/components/ui'
+import { Breadcrumb, EmptyState, Icon, Seo, Skeleton } from '@/components/ui'
 import { cn } from '@/lib/format'
 
 const MOBILE_RATIO = ['aspect-[175/192]', 'aspect-[175/160]', 'aspect-[175/144]', 'aspect-[175/176]', 'aspect-[175/208]', 'aspect-[175/160]']
@@ -41,7 +42,7 @@ export default function Galeri() {
       {/* hero desktop */}
       <section className="hidden border-b border-border lg:block">
         <div className="mx-auto grid max-w-[1200px] grid-cols-12 items-center gap-xl px-lg py-[56px]">
-          <div className="col-span-6 flex flex-col">
+          <div className="col-span-6 flex animate-fade-up flex-col">
             <Breadcrumb items={[{ to: '/', label: 'Beranda' }, { label: 'Galeri Momen' }]} className="text-label font-semibold" />
             <h1 className="mt-md font-display text-[48px] font-extrabold leading-tight tracking-tight text-text">Galeri Momen</h1>
             <p className="mt-md max-w-[460px] font-body text-body-lg text-text-muted">Buket-buket yang sudah sampai ke tangan pelanggan untuk wisuda, ulang tahun, dan momen spesial lainnya.</p>
@@ -53,7 +54,7 @@ export default function Galeri() {
               <Link to="/katalog" className="font-body text-body-sm font-semibold text-primary hover:underline">Lihat Katalog</Link>
             </div>
           </div>
-          <div className="col-span-6">
+          <div className="col-span-6 animate-[scale-in_0.8s_var(--ease-soft)_0.2s_both]">
             <div className="relative pb-md pr-md">
               <div className="absolute inset-0 left-md top-md rounded-[28px] bg-secondary-soft" aria-hidden="true" />
               <img src={heroImg} alt="Buket di workshop Ittarista" className="relative aspect-[582/360] w-full rounded-[28px] object-cover" />
@@ -75,7 +76,11 @@ export default function Galeri() {
           {hasOther && <button type="button" className={chip(occ === 'lain')} onClick={() => setOcc('lain')} aria-pressed={occ === 'lain'}>Lainnya</button>}
         </div>
 
-        {isLoading ? <PageLoading /> : !items.length ? <EmptyState icon="photo_library" title="Belum ada foto untuk momen ini" /> : (
+        {isLoading ? (
+          <div role="status" aria-label="Memuat galeri" className="grid grid-cols-2 gap-sm lg:grid-cols-4 lg:gap-lg">
+            {Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="aspect-[270/338] rounded-[20px] lg:rounded-[24px]" />)}
+          </div>
+        ) : !items.length ? <EmptyState icon="photo_library" title="Belum ada foto untuk momen ini" /> : (
           <>
             {/* mobile: dua kolom bertingkat */}
             <div className="columns-2 gap-sm lg:hidden">
@@ -89,8 +94,8 @@ export default function Galeri() {
             {/* desktop: grid potret */}
             <div className="hidden grid-cols-4 gap-lg lg:grid">
               {items.map((g, i) => (
-                <button key={g.id} type="button" onClick={() => setOpen(i)} className="group relative aspect-[270/338] overflow-hidden rounded-[24px]">
-                  <img src={g.image_url} alt={g.caption ?? 'Buket kiriman pelanggan'} loading="lazy" className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                <button key={g.id} type="button" onClick={() => setOpen(i)} data-reveal="zoom" style={{ '--i': i % 4 } as CSSProperties} className="group relative aspect-[270/338] overflow-hidden rounded-[24px]">
+                  <img src={g.image_url} alt={g.caption ?? 'Buket kiriman pelanggan'} loading="lazy" className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
                   <span className="absolute bottom-md left-md rounded-full bg-secondary-deep px-sm py-0.5 font-label text-label text-surface">{occName(g.occasion_id)}</span>
                 </button>
               ))}
@@ -106,10 +111,10 @@ export default function Galeri() {
       </div>
 
       {open !== null && items[open] && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-text/90 p-md" role="dialog" aria-modal="true" aria-label="Foto galeri">
+        <div className="fixed inset-0 z-50 flex animate-fade-in items-center justify-center bg-text/90 p-md" role="dialog" aria-modal="true" aria-label="Foto galeri">
           <button type="button" aria-label="Tutup" onClick={() => setOpen(null)} className="absolute right-md top-md flex size-11 items-center justify-center rounded-full bg-surface/10 text-surface"><Icon name="close" /></button>
           <button type="button" aria-label="Sebelumnya" onClick={() => setOpen((open - 1 + items.length) % items.length)} className="absolute left-3 flex size-11 items-center justify-center rounded-full bg-surface/10 text-surface"><Icon name="chevron_left" /></button>
-          <figure className="max-h-full max-w-[768px]">
+          <figure key={open} className="max-h-full max-w-[768px] animate-scale-in">
             <img src={items[open].image_url} alt={items[open].caption ?? ''} className="max-h-[80vh] rounded-[20px] object-contain" />
             <figcaption className="mt-sm text-center font-body text-body-sm text-surface/90">{items[open].caption ?? occName(items[open].occasion_id)}</figcaption>
           </figure>

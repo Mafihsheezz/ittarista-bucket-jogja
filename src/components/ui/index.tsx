@@ -1,4 +1,4 @@
-import { useState, type ReactNode, type SVGProps } from 'react'
+import { useState, type CSSProperties, type ReactNode, type SVGProps } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { cn, rupiah } from '@/lib/format'
 import type { Product } from '@/lib/types'
@@ -45,6 +45,44 @@ export function PageLoading() {
   return (
     <div className="grid place-items-center py-24">
       <Spinner className="size-8" />
+    </div>
+  )
+}
+
+/* ---------------- skeleton (kerangka abu-pink berkilau saat data dimuat) ---------------- */
+
+export function Skeleton({ className, style }: { className?: string; style?: CSSProperties }) {
+  return <div aria-hidden="true" className={cn('skeleton rounded-md', className)} style={style} />
+}
+
+/** kerangka kartu produk, ukurannya sama dengan ProductCard supaya tidak "loncat" */
+export function ProductCardSkeleton({ variant = 'grid' }: { variant?: 'rail' | 'grid' | 'mini' }) {
+  return (
+    <div className="flex flex-col gap-sm">
+      <Skeleton className={cn('w-full', variant === 'mini' ? 'aspect-[327/287] rounded-[20px]' : 'aspect-square rounded-[20px] lg:rounded-[28px]')} />
+      <Skeleton className="mt-xs h-3 w-16" />
+      <Skeleton className="h-4 w-4/5" />
+      <div className="flex items-center justify-between gap-sm">
+        <Skeleton className="h-7 w-24 rounded-full" />
+        <Skeleton className="size-8 rounded-full lg:size-10" />
+      </div>
+      {variant === 'grid' && <Skeleton className="hidden h-10 w-full rounded-full lg:block" />}
+    </div>
+  )
+}
+
+export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
+  return (
+    <div role="status" aria-label="Memuat produk" className="grid grid-cols-2 gap-x-md gap-y-lg lg:grid-cols-4 lg:gap-x-xl lg:gap-y-[44px]">
+      {Array.from({ length: count }, (_, i) => <ProductCardSkeleton key={i} />)}
+    </div>
+  )
+}
+
+export function LinesSkeleton({ rows = 5, className }: { rows?: number; className?: string }) {
+  return (
+    <div role="status" aria-label="Memuat" className={cn('flex flex-col gap-sm', className)}>
+      {Array.from({ length: rows }, (_, i) => <Skeleton key={i} className="h-14 w-full rounded-lg" />)}
     </div>
   )
 }
@@ -144,7 +182,7 @@ function useQuickAdd(p: Product) {
     add({
       productId: p.id, slug: p.slug, name: p.name, image: p.images?.[0]?.url ?? null,
       option: v?.name ?? null, unitPrice: v?.price ?? p.base_price, addons: [], cardMessage: '', note: '', isRakit: false,
-    })
+    }, 1, { open: false })
   }
 }
 
@@ -153,8 +191,8 @@ const TINTS = ['#FDE5F2', '#E3EAF5', '#F5EFEA', '#F4EDF8', '#FBF0EA', '#EAF2FA',
 function CardImage({ p, i = 0, className, radius = 'rounded-[28px]' }: { p: Product; i?: number; className?: string; radius?: string }) {
   const img = p.images?.[0]
   return (
-    <Link to={productUrl(p)} className={cn('relative block aspect-square w-full overflow-hidden', radius, className)} style={{ backgroundColor: TINTS[i % TINTS.length] }}>
-      {img && <img src={img.url} alt={img.alt ?? p.name} loading="lazy" className={cn('size-full object-cover', p.status === 'soldout' && 'opacity-70 grayscale-[35%]')} />}
+    <Link to={productUrl(p)} className={cn('group/img relative block aspect-square w-full overflow-hidden', radius, className)} style={{ backgroundColor: TINTS[i % TINTS.length] }}>
+      {img && <img src={img.url} alt={img.alt ?? p.name} loading="lazy" className={cn('size-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105', p.status === 'soldout' && 'opacity-70 grayscale-[35%]')} />}
       <LabelBadge p={p} className="absolute left-3 top-3 lg:left-md lg:top-md" />
     </Link>
   )
@@ -177,12 +215,12 @@ export function ProductCard({ p, i = 0, variant = 'rail' }: { p: Product; i?: nu
     <div className="flex items-end justify-between gap-sm pt-xs">
       <div className="flex min-w-0 flex-col gap-1">
         <StatusDot p={p} />
-        <h3 className="line-clamp-2 font-body text-body-sm font-semibold text-text lg:truncate lg:text-body-md">
+        <h3 className="line-clamp-2 min-h-[2lh] font-body text-body-sm font-semibold text-text lg:min-h-0 lg:truncate lg:text-body-md">
           <Link to={productUrl(p)} className="hover:text-primary">{p.name}</Link>
         </h3>
         <PriceTag className="mt-0.5">{priceText}</PriceTag>
       </div>
-      <button type="button" onClick={quick} aria-label={`Tambah ${p.name} ke keranjang`} className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-surface hover:opacity-90 lg:size-10">
+      <button type="button" onClick={quick} aria-label={`Tambah ${p.name} ke keranjang`} className="press inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-surface hover:opacity-90 lg:size-10">
         <Icon name={p.price_type === 'builder' ? 'tune' : 'add_shopping_cart'} className="text-[16px] lg:text-[18px]" />
       </button>
     </div>
@@ -211,17 +249,18 @@ export function ProductCard({ p, i = 0, variant = 'rail' }: { p: Product; i?: nu
   }
 
   return (
-    <article className="flex flex-col gap-sm">
+    <article className="flex h-full flex-col gap-sm">
       <CardImage p={p} i={i} radius="rounded-[20px] lg:rounded-xl" />
       <div className="lg:hidden">{railInfo}</div>
       <div className="hidden flex-1 flex-col lg:flex">
-        <h3 className={cn('pt-xs font-body text-body-md font-semibold', sold ? 'text-text-muted' : 'text-text')}><Link to={productUrl(p)} className="hover:text-primary">{p.name}</Link></h3>
+        <h3 className={cn('line-clamp-2 pt-xs font-body text-body-md font-semibold', sold ? 'text-text-muted' : 'text-text')}><Link to={productUrl(p)} className="hover:text-primary">{p.name}</Link></h3>
         <span className={cn('mt-1 font-price text-[17px] font-bold tabular-nums', sold ? 'text-text-muted' : 'text-primary')}>{priceText}</span>
         <span className="mt-1 min-h-5 font-body text-body-sm text-text-muted">{p.status === 'preorder' ? 'Pre-Order' : ''}</span>
-        <div className="mt-md flex items-center gap-sm">
-          <Link to={productUrl(p)} className="inline-flex h-10 flex-1 items-center justify-center rounded-full border border-primary font-body text-body-sm font-semibold text-primary hover:bg-primary-soft">Detail</Link>
+        {/* mt-auto: tombol selalu rata bawah walau nama produk dua baris */}
+        <div className="mt-auto flex items-center gap-sm pt-md">
+          <Link to={productUrl(p)} className="press inline-flex h-10 flex-1 items-center justify-center rounded-full border border-primary font-body text-body-sm font-semibold text-primary hover:bg-primary-soft">Detail</Link>
           <button type="button" onClick={quick} disabled={sold} aria-label={sold ? `${p.name} sedang habis` : `Tambah ${p.name} ke keranjang`}
-            className={cn('inline-flex size-10 shrink-0 items-center justify-center rounded-full', sold ? 'cursor-not-allowed bg-border/70 text-text-muted' : 'bg-secondary-deep text-surface hover:opacity-90')}>
+            className={cn('press inline-flex size-10 shrink-0 items-center justify-center rounded-full', sold ? 'cursor-not-allowed bg-border/70 text-text-muted' : 'bg-secondary-deep text-surface hover:opacity-90')}>
             <Icon name={p.price_type === 'builder' ? 'tune' : 'add_shopping_cart'} className="text-[18px]" />
           </button>
         </div>
@@ -245,10 +284,12 @@ export function Accordion({ items, firstOpen = true, className }: { items: { q: 
               <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)}
                 className="flex w-full items-center justify-between gap-md px-md py-md text-left font-body text-body-sm font-semibold text-text lg:px-lg lg:py-[18px] lg:text-body-md">
                 {it.q}
-                <Icon name={on ? 'expand_less' : 'expand_more'} className={cn('text-[22px]', on ? 'text-secondary-deep' : 'text-text-muted')} />
+                <Icon name="expand_more" className={cn('shrink-0 text-[22px] transition-transform duration-300', on ? 'rotate-180 text-secondary-deep' : 'text-text-muted')} />
               </button>
             </h3>
-            {on && <div className="px-md pb-md font-body text-body-sm text-text-muted lg:-mt-1 lg:px-lg lg:pb-lg">{it.a}</div>}
+            <div className="expand-wrap" data-open={on} inert={!on}>
+              <div><div className="px-md pb-md font-body text-body-sm text-text-muted lg:-mt-1 lg:px-lg lg:pb-lg">{it.a}</div></div>
+            </div>
           </div>
         )
       })}

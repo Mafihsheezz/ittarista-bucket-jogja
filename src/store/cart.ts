@@ -24,7 +24,9 @@ export interface CartItem {
 interface CartState {
   items: CartItem[]
   drawerOpen: boolean
-  add: (item: Omit<CartItem, 'key' | 'qty'>, qty?: number) => void
+  /** terakhir ditambahkan (untuk notifikasi kecil) */
+  lastAdded: { name: string; image: string | null; at: number } | null
+  add: (item: Omit<CartItem, 'key' | 'qty'>, qty?: number, opts?: { open?: boolean }) => void
   setQty: (key: string, qty: number) => void
   remove: (key: string) => void
   update: (key: string, patch: Partial<Pick<CartItem, 'cardMessage' | 'note'>>) => void
@@ -40,14 +42,16 @@ export const useCart = create<CartState>()(
     (set) => ({
       items: [],
       drawerOpen: false,
-      add: (item, qty = 1) =>
+      lastAdded: null,
+      add: (item, qty = 1, opts) =>
         set((s) => {
           const key = keyOf(item)
           const found = s.items.find((x) => x.key === key)
           const items = found
             ? s.items.map((x) => (x.key === key ? { ...x, qty: Math.min(x.qty + qty, 99) } : x))
             : [...s.items, { ...item, key, qty }]
-          return { items, drawerOpen: true }
+          const open = opts?.open ?? true
+          return { items, drawerOpen: open ? true : s.drawerOpen, lastAdded: open ? s.lastAdded : { name: item.name, image: item.image, at: Date.now() } }
         }),
       setQty: (key, qty) => set((s) => ({ items: s.items.map((x) => (x.key === key ? { ...x, qty: Math.max(1, Math.min(qty, 99)) } : x)) })),
       update: (key, patch) => set((s) => ({ items: s.items.map((x) => (x.key === key ? { ...x, ...patch } : x)) })),

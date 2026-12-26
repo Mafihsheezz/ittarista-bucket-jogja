@@ -108,8 +108,8 @@ export function CartDrawer() {
 
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Keranjang belanja">
-      <button type="button" aria-label="Tutup keranjang" className="absolute inset-0 bg-text/40" onClick={() => openDrawer(false)} />
-      <aside className="absolute inset-x-0 bottom-0 flex max-h-[92dvh] flex-col rounded-t-xl bg-surface shadow-2xl lg:inset-y-0 lg:left-auto lg:right-0 lg:max-h-none lg:w-[440px] lg:rounded-none lg:border-l lg:border-border">
+      <button type="button" aria-label="Tutup keranjang" className="absolute inset-0 animate-fade-in bg-text/40" onClick={() => openDrawer(false)} />
+      <aside className="absolute inset-x-0 bottom-0 flex animate-slide-up lg:animate-slide-in-right max-h-[92dvh] flex-col rounded-t-xl bg-surface shadow-2xl lg:inset-y-0 lg:left-auto lg:right-0 lg:max-h-none lg:w-[440px] lg:rounded-none lg:border-l lg:border-border">
         <span className="mx-auto mt-sm h-1 w-10 shrink-0 rounded-full bg-border lg:hidden" aria-hidden="true" />
         <div className="flex shrink-0 items-center justify-between border-b border-border bg-surface px-lg py-md">
           <h2 className="font-h3 text-h3 text-text">Keranjang ({count})</h2>
@@ -196,9 +196,9 @@ export function CartDrawer() {
 
       {confirm && (
         <div className="absolute inset-0 z-10 flex items-center justify-center p-md" role="alertdialog" aria-modal="true" aria-labelledby="wa-title">
-          <button type="button" aria-label="Tutup" className="absolute inset-0 bg-text/30" onClick={() => setConfirm(null)} />
-          <div className="relative flex w-full max-w-[460px] flex-col gap-md rounded-2xl bg-surface p-lg text-center shadow-2xl">
-            <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-secondary-soft text-secondary-deep"><Icon name="check_circle" className="text-[26px]" /></span>
+          <button type="button" aria-label="Tutup" className="absolute inset-0 animate-fade-in bg-text/30" onClick={() => setConfirm(null)} />
+          <div className="relative flex w-full max-w-[460px] animate-scale-in flex-col gap-md rounded-2xl bg-surface p-lg text-center shadow-2xl">
+            <span className="mx-auto flex size-12 animate-[bump_0.6s_var(--ease-soft)_0.15s_both] items-center justify-center rounded-full bg-secondary-soft text-secondary-deep"><Icon name="check_circle" className="text-[26px]" /></span>
             <h2 id="wa-title" className="font-h3 text-h3 text-text">Pesananmu siap dikirim ke WhatsApp</h2>
             <div className="flex max-h-[40dvh] flex-col gap-xs overflow-y-auto rounded-xl border border-border bg-neutral p-md text-left font-body text-body-sm text-text-muted">
               <p className="font-semibold text-text">Pratinjau Pesan:</p>

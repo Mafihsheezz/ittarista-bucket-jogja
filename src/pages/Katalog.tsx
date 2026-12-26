@@ -1,7 +1,8 @@
+import type { CSSProperties } from 'react'
 import { Fragment, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useBanners, useCategories, useOccasions, useProducts, type ProductSort } from '@/lib/api'
-import { Breadcrumb, Chip, EmptyState, ErrorNote, Icon, ProductCard, Seo, Spinner } from '@/components/ui'
+import { Breadcrumb, Chip, EmptyState, ErrorNote, Icon, ProductCard, ProductGridSkeleton, Seo } from '@/components/ui'
 import { cn } from '@/lib/format'
 
 const PAGE = 16
@@ -9,15 +10,15 @@ const PAGE = 16
 /** Kartu "Rakit Buket" di tengah grid katalog */
 function RakitCard() {
   return (
-    <article className="flex flex-col gap-sm">
-      <Link to="/rakit-buket" className="relative block aspect-square overflow-hidden rounded-[20px] bg-secondary-soft lg:rounded-xl">
-        <img src="/demo/rakit-teaser.webp" alt="" loading="lazy" className="size-full object-cover" />
+    <article data-reveal className="flex h-full flex-col gap-sm">
+      <Link to="/rakit-buket" className="group/img relative block aspect-square overflow-hidden rounded-[20px] bg-secondary-soft lg:rounded-xl">
+        <img src="/demo/rakit-teaser.webp" alt="" loading="lazy" className="size-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105" />
         <span className="absolute left-3 top-3 rounded-md bg-primary px-sm py-xs font-label text-label text-surface lg:left-md lg:top-md">Rakit Buket</span>
       </Link>
       <div className="flex items-end justify-between gap-sm pt-xs lg:hidden">
         <div className="flex min-w-0 flex-col gap-1">
           <span className="inline-flex items-center gap-xs font-label text-label text-text"><span className="size-2 rounded-full bg-primary" />Custom</span>
-          <h3 className="font-body text-body-sm font-semibold text-text"><Link to="/rakit-buket">Rakit Buket Sesukamu</Link></h3>
+          <h3 className="line-clamp-2 min-h-[2lh] font-body text-body-sm font-semibold text-text"><Link to="/rakit-buket">Rakit Buket Sesukamu</Link></h3>
           <span className="inline-flex w-fit items-center gap-1.5 rounded-md border border-border bg-surface px-sm py-1">
             <span className="size-1.5 rounded-full border border-border bg-neutral" /><span className="font-price text-body-sm font-bold text-primary">Mulai Rp35rb</span>
           </span>
@@ -25,12 +26,12 @@ function RakitCard() {
         <Link to="/rakit-buket" aria-label="Mulai rakit buket" className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-surface"><Icon name="tune" className="text-[16px]" /></Link>
       </div>
       <div className="hidden flex-1 flex-col lg:flex">
-        <h3 className="pt-xs font-body text-body-md font-semibold text-text"><Link to="/rakit-buket" className="hover:text-primary">Rakit Buket Sesukamu (Pilih Isi & Warna)</Link></h3>
+        <h3 className="line-clamp-2 pt-xs font-body text-body-md font-semibold text-text"><Link to="/rakit-buket" className="hover:text-primary">Rakit Buket Sesukamu</Link></h3>
         <span className="mt-1 font-price text-[17px] font-bold text-primary">Mulai Rp35.000</span>
-        <span className="mt-1 min-h-5" />
-        <div className="mt-md flex items-center gap-sm">
-          <Link to="/rakit-buket" className="inline-flex h-10 flex-1 items-center justify-center rounded-full border border-primary font-body text-body-sm font-semibold text-primary hover:bg-primary-soft">Detail</Link>
-          <Link to="/rakit-buket" aria-label="Mulai rakit buket" className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary-deep text-surface"><Icon name="add_shopping_cart" className="text-[18px]" /></Link>
+        <span className="mt-1 min-h-5 font-body text-body-sm text-text-muted">Pilih isi & warna</span>
+        <div className="mt-auto flex items-center gap-sm pt-md">
+          <Link to="/rakit-buket" className="press inline-flex h-10 flex-1 items-center justify-center rounded-full border border-primary font-body text-body-sm font-semibold text-primary hover:bg-primary-soft">Detail</Link>
+          <Link to="/rakit-buket" aria-label="Mulai rakit buket" className="press inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary-deep text-surface"><Icon name="add_shopping_cart" className="text-[18px]" /></Link>
         </div>
       </div>
     </article>
@@ -98,22 +99,26 @@ export default function Katalog() {
       <Seo title={title} description={sub} />
 
       {/* header: desktop foto penuh, mobile pita pink */}
-      <section className="relative hidden h-[819px] overflow-hidden lg:block">
-        <img src={hero} alt="" className="absolute inset-0 size-full object-cover" fetchPriority="high" />
+      {/* tinggi = satu layar dikurangi navbar (80px), dibatasi 560–819px */}
+      <section className="relative hidden h-[clamp(560px,calc(100svh-80px),819px)] overflow-hidden lg:block">
+        <img src={hero} alt="" className="absolute inset-0 size-full animate-[fade-in_0.9s_ease-out_both,hero-zoom_14s_ease-out_both] object-cover" fetchPriority="high" />
         <div className="relative mx-auto flex h-full max-w-[1328px] flex-col justify-end px-lg pb-16">
-          <Breadcrumb items={crumbs} className="mb-md text-text" />
-          <h1 className="font-display text-[56px] font-extrabold leading-tight tracking-tight text-text">{title}</h1>
-          <p className="mt-md max-w-[576px] font-body text-body-lg text-text">{sub}</p>
-          <div className="mt-lg flex gap-md">
-            <a href="#daftar" className="inline-flex items-center rounded-full bg-primary px-[28px] py-3.5 font-body text-body-md font-semibold text-surface hover:opacity-90">Lihat Daftar Buket</a>
-            <Link to="/rakit-buket" className="inline-flex items-center rounded-full border border-primary bg-surface/80 px-[28px] py-3.5 font-body text-body-md font-semibold text-primary hover:bg-surface">Rakit Buket</Link>
+          <Breadcrumb items={crumbs} className="mb-md animate-fade-up text-text [animation-delay:0.15s]" />
+          <h1 className="animate-fade-up font-display text-[56px] font-extrabold leading-tight tracking-tight text-text [animation-delay:0.25s]">{title}</h1>
+          <p className="mt-md max-w-[576px] animate-fade-up font-body text-body-lg text-text [animation-delay:0.38s]">{sub}</p>
+          <div className="mt-lg flex animate-fade-up gap-md [animation-delay:0.5s]">
+            <a href="#daftar" className="press inline-flex items-center gap-xs rounded-full bg-primary px-[28px] py-3.5 font-body text-body-md font-semibold text-surface transition-[opacity,transform] hover:opacity-90">Lihat Daftar Buket</a>
+            <Link to="/rakit-buket" className="press inline-flex items-center rounded-full border border-primary bg-surface/80 px-[28px] py-3.5 font-body text-body-md font-semibold text-primary transition-[background-color,transform] hover:bg-surface">Rakit Buket</Link>
           </div>
         </div>
+        <a href="#daftar" aria-label="Gulir ke daftar buket" className="absolute bottom-6 left-1/2 flex size-10 -translate-x-1/2 animate-fade-in items-center justify-center rounded-full bg-surface/80 text-primary shadow-sm backdrop-blur [animation-delay:1.2s] hover:bg-surface">
+          <Icon name="expand_more" className="animate-pin text-[24px]" />
+        </a>
       </section>
       <section className="bg-secondary-soft px-md pb-lg pt-md lg:hidden">
-        <Breadcrumb items={crumbs} className="mb-xs" />
-        <h1 className="font-h1 text-h1-mobile text-text">{title}</h1>
-        <p className="mt-xs font-body text-body-sm text-text-muted">{sub}</p>
+        <Breadcrumb items={crumbs} className="mb-xs animate-fade-up" />
+        <h1 className="animate-fade-up font-h1 text-h1-mobile text-text [animation-delay:0.08s]">{title}</h1>
+        <p className="mt-xs animate-fade-up font-body text-body-sm text-text-muted [animation-delay:0.16s]">{sub}</p>
       </section>
 
       <div id="daftar" className="mx-auto w-full max-w-[1328px] scroll-mt-24 lg:px-lg">
@@ -147,7 +152,7 @@ export default function Katalog() {
         </div>
 
         <div className="px-md pb-2xl pt-md lg:px-0 lg:pb-[120px] lg:pt-2xl">
-          {isLoading ? <div className="grid place-items-center py-20"><Spinner /></div>
+          {isLoading ? <ProductGridSkeleton />
             : error ? <ErrorNote error={error} />
             : !list.length ? (
               <EmptyState title="Buket tidak ditemukan" text="Coba kata kunci atau kategori lain, atau rakit buket sesuai keinginanmu."
@@ -161,7 +166,7 @@ export default function Katalog() {
                   {visible.map((p, i) => (
                     <Fragment key={p.id}>
                       {plain && i === 6 && <RakitCard />}
-                      <ProductCard p={p} i={i} variant="grid" />
+                      <div data-reveal style={{ '--i': i % 4 } as CSSProperties} className="h-full"><ProductCard p={p} i={i} variant="grid" /></div>
                       {(plain ? i === 6 : i === 7) && <CustomBand />}
                     </Fragment>
                   ))}

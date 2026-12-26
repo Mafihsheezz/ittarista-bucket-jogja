@@ -4,7 +4,7 @@
 -- foto diunggah lewat dashboard admin.
 -- =====================================================================
 
-insert into public.store_settings (id) values (1) on conflict (id) do nothing;
+insert into public.store_settings (id, maps_url) values (1, 'https://maps.app.goo.gl/KmVADGawhsFCkqXaA') on conflict (id) do nothing;
 
 insert into public.categories (name, slug, sort_order, is_visible, seo_description) values
   ('Satin', 'satin', 1, true, 'Buket bunga satin handmade, bisa gliter atau non gliter.'),

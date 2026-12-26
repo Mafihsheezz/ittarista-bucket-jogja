@@ -5,7 +5,7 @@ import { cn, rupiah, todayISO } from '@/lib/format'
 import { customRequestMessage, singleOrderMessage, waLink } from '@/lib/wa'
 import type { BuilderOption, Finish } from '@/lib/types'
 import { useCart, type CartItem } from '@/store/cart'
-import { Breadcrumb, Icon, OptionButton, Segmented, Seo, Spinner, WhatsAppIcon, fieldArea } from '@/components/ui'
+import { Breadcrumb, Icon, OptionButton, Segmented, Seo, Skeleton, WhatsAppIcon, fieldArea } from '@/components/ui'
 import { minOrderDate } from '@/components/ui/OrderFields'
 
 type Jenis = 'satin' | 'skripsi' | 'custom'
@@ -42,8 +42,8 @@ function PriceTable({ options, onClose }: { options: BuilderOption[]; onClose: (
   const stems = [...new Set(options.map((o) => o.stems))].sort((a, b) => a - b)
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center lg:items-center" role="dialog" aria-modal="true" aria-label="Tabel harga">
-      <button type="button" aria-label="Tutup" className="absolute inset-0 bg-text/40" onClick={onClose} />
-      <div className="relative max-h-[85dvh] w-full max-w-[560px] overflow-y-auto rounded-t-xl bg-surface p-lg lg:rounded-2xl">
+      <button type="button" aria-label="Tutup" className="absolute inset-0 animate-fade-in bg-text/40" onClick={onClose} />
+      <div className="relative max-h-[85dvh] animate-slide-up lg:animate-scale-in w-full max-w-[560px] overflow-y-auto rounded-t-xl bg-surface p-lg lg:rounded-2xl">
         <div className="mb-md flex items-center justify-between">
           <h2 className="font-h3 text-h3 text-text">Tabel harga lengkap</h2>
           <button type="button" onClick={onClose} aria-label="Tutup" className="flex size-9 items-center justify-center rounded-full text-primary hover:bg-primary-soft"><Icon name="close" className="text-[22px]" /></button>
@@ -183,7 +183,7 @@ export default function RakitBuket() {
       {/* hero desktop */}
       <section className="hidden border-b border-border lg:block">
         <div className="mx-auto grid max-w-[1200px] grid-cols-12 items-center gap-xl px-lg py-[52px]">
-          <div className="col-span-6 flex flex-col">
+          <div className="col-span-6 flex animate-fade-up flex-col">
             <Breadcrumb items={[{ to: '/', label: 'Beranda' }, { label: 'Rakit Buket' }]} />
             <h1 className="mt-md font-display text-[48px] font-extrabold leading-[1.15] tracking-tight text-text">Rakit Buket Sesuai Keinginanmu</h1>
             <p className="mt-md max-w-[500px] font-body text-body-md text-text-muted">Pilih jenis, jumlah tangkai, dan tambahan, harga langsung muncul. Mau yang beda? Pilih Custom lainnya.</p>
@@ -193,11 +193,11 @@ export default function RakitBuket() {
               <Link to="/galeri" className="font-body text-body-sm font-semibold text-primary hover:underline">Lihat contoh di Galeri</Link>
             </div>
           </div>
-          <div className="col-span-6">
+          <div className="col-span-6 animate-[scale-in_0.8s_var(--ease-soft)_0.2s_both]">
             <div className="relative ml-auto max-w-[556px] pl-md pt-md">
               <div className="absolute inset-0 bottom-md right-md rounded-[32px] bg-primary-soft" aria-hidden="true" />
               <img src={heroImg} alt="Buket satin rakitan Ittarista" fetchPriority="high" className="relative aspect-[538/358] w-full rounded-[28px] object-cover" />
-              <span className="absolute right-md top-[40px] rounded-full bg-surface px-md py-1.5 font-body text-body-sm font-bold text-text shadow">Mulai Rp35.000</span>
+              <span className="absolute right-md top-[40px] animate-float rounded-full bg-surface px-md py-1.5 font-body text-body-sm font-bold text-text shadow">Mulai Rp35.000</span>
             </div>
           </div>
         </div>
@@ -239,7 +239,14 @@ export default function RakitBuket() {
               {detailStep(4)}
             </>
           ) : builder.isLoading ? (
-            <div className="grid place-items-center py-16"><Spinner /></div>
+            <div role="status" aria-label="Memuat pilihan" className="flex flex-col gap-lg py-lg">
+              {[0, 1, 2].map((k) => (
+                <div key={k} className="flex flex-col gap-sm">
+                  <Skeleton className="h-5 w-40" />
+                  <div className="grid grid-cols-3 gap-sm lg:grid-cols-5">{Array.from({ length: 5 }, (_, i) => <Skeleton key={i} className="h-12 rounded-lg" />)}</div>
+                </div>
+              ))}
+            </div>
           ) : (
             <>
               <Step n={2} title={jenis === 'skripsi' ? 'Pilih jenis kertas' : 'Pilih finishing'}>

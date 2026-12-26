@@ -4,7 +4,7 @@ import { useAddonsFor, useProduct, useProducts, useSettings } from '@/lib/api'
 import { cn, rupiah, todayISO } from '@/lib/format'
 import { askStockMessage, singleOrderMessage, waLink } from '@/lib/wa'
 import { useCart, type CartItem } from '@/store/cart'
-import { Breadcrumb, ErrorNote, Icon, LabelBadge, OptionButton, PageLoading, ProductCard, Segmented, Seo, StatusDot, WhatsAppIcon, fieldArea } from '@/components/ui'
+import { Breadcrumb, ErrorNote, Icon, LabelBadge, OptionButton, ProductCard, Skeleton, Segmented, Seo, StatusDot, WhatsAppIcon, fieldArea } from '@/components/ui'
 import { minOrderDate } from '@/components/ui/OrderFields'
 import NotFound from './NotFound'
 
@@ -61,7 +61,26 @@ export default function DetailProduk() {
     const vs = p?.variants ?? []
     return vs.find((v) => v.id === variantId) ?? vs.find((v) => v.price === p?.base_price) ?? vs[0] ?? null
   }, [p, variantId])
-  if (isLoading) return <PageLoading />
+  if (isLoading) return (
+    <div role="status" aria-label="Memuat produk" className="mx-auto w-full max-w-[1328px] px-md pb-2xl pt-md lg:px-lg lg:pt-lg">
+      <Skeleton className="mb-md h-4 w-56 lg:mb-[40px]" />
+      <div className="flex flex-col gap-lg lg:grid lg:grid-cols-[720fr_496fr] lg:gap-[64px]">
+        <div className="flex flex-col gap-md">
+          <Skeleton className="aspect-square w-full rounded-[24px] lg:aspect-[720/627]" />
+          <div className="hidden gap-md lg:flex">{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="size-[145px] rounded-[16px]" />)}</div>
+        </div>
+        <div className="flex flex-col gap-md">
+          <Skeleton className="h-4 w-20" />
+          <Skeleton className="h-9 w-4/5" />
+          <Skeleton className="h-8 w-40" />
+          <Skeleton className="mt-md h-4 w-24" />
+          <div className="flex gap-sm"><Skeleton className="h-11 w-32 rounded-full" /><Skeleton className="h-11 w-32 rounded-full" /></div>
+          <Skeleton className="mt-md h-24 w-full rounded-lg" />
+          <Skeleton className="mt-md h-12 w-full rounded-full" />
+        </div>
+      </div>
+    </div>
+  )
   if (error) return <ErrorNote error={error} />
   if (!p) return <NotFound />
 
@@ -117,7 +136,7 @@ export default function DetailProduk() {
       <div className="mx-auto w-full max-w-[1328px] px-md pb-2xl pt-md lg:px-lg lg:pb-[120px] lg:pt-[28px]">
         <Breadcrumb items={crumbs} className="mb-md text-label font-semibold lg:mb-[40px] lg:text-body-sm lg:font-normal" />
 
-        <div className="flex flex-col gap-lg lg:grid lg:grid-cols-[720fr_496fr] lg:gap-[64px]">
+        <div className="flex animate-fade-up flex-col gap-lg lg:grid lg:grid-cols-[720fr_496fr] lg:gap-[64px]">
           {/* ---------- foto ---------- */}
           <div className="flex min-w-0 flex-col">
             {/* mobile: geser */}
@@ -133,22 +152,22 @@ export default function DetailProduk() {
               {!soldOut && images[imgIdx] && <a href={images[imgIdx].url} target="_blank" rel="noreferrer" aria-label="Perbesar foto" className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full bg-surface/95 text-primary"><Icon name="zoom_in" className="text-[18px]" /></a>}
               {images.length > 1 && (
                 <div className="mt-sm flex justify-center gap-1">
-                  {images.map((_, i) => <span key={i} className={cn('h-1.5 rounded-full', i === imgIdx ? 'w-4 bg-secondary' : 'w-1.5 bg-border')} />)}
+                  {images.map((_, i) => <span key={i} className={cn('h-1.5 rounded-full transition-all duration-300', i === imgIdx ? 'w-4 bg-secondary' : 'w-1.5 bg-border')} />)}
                 </div>
               )}
             </div>
             {/* desktop */}
             <div className="hidden lg:block">
               <div className="relative aspect-[720/627] overflow-hidden rounded-[24px] bg-secondary-soft">
-                {images[imgIdx] && <img src={images[imgIdx].url} alt={images[imgIdx].alt ?? p.name} className={cn('size-full object-cover', soldOut && 'opacity-70 grayscale-[35%]')} />}
+                {images[imgIdx] && <img key={imgIdx} src={images[imgIdx].url} alt={images[imgIdx].alt ?? p.name} className={cn('size-full animate-fade-in object-cover', soldOut && 'opacity-70 grayscale-[35%]')} />}
                 {soldOut && <LabelBadge p={p} className="absolute left-md top-md" />}
               </div>
               {images.length > 1 && (
                 <div className="mt-md flex gap-md">
                   {images.slice(0, 5).map((im, i) => (
                     <button key={im.id} type="button" onClick={() => setImgIdx(i)} aria-label={`Foto ${i + 1}`} aria-pressed={i === imgIdx}
-                      className={cn('size-[145px] overflow-hidden rounded-[16px] border-2', i === imgIdx ? 'border-secondary-deep' : 'border-transparent')}>
-                      <img src={im.url} alt="" className="size-full object-cover" />
+                      className={cn('group/th size-[145px] overflow-hidden rounded-[16px] border-2 transition-colors', i === imgIdx ? 'border-secondary-deep' : 'border-transparent hover:border-secondary/40')}>
+                      <img src={im.url} alt="" className="size-full object-cover transition-transform duration-500 group-hover/th:scale-110" />
                     </button>
                   ))}
                 </div>
@@ -303,7 +322,7 @@ export default function DetailProduk() {
         </div>
 
         {!!related?.length && !soldOut && (
-          <section className="mt-2xl lg:mt-[88px]">
+          <section data-reveal className="mt-2xl lg:mt-[88px]">
             <h2 className="mb-md font-h2 text-[24px] font-bold text-text lg:mb-lg lg:text-[24px]">Kamu mungkin suka</h2>
             <div className="no-scrollbar -mx-md flex gap-md overflow-x-auto px-md lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-[28px] lg:px-0">
               {related.map((r, i) => <div key={r.id} className="w-[200px] shrink-0 lg:w-auto"><ProductCard p={r} i={i + 1} variant="mini" /></div>)}

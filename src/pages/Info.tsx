@@ -3,8 +3,8 @@ import { Link } from 'react-router'
 import { useFaqs, useSettings } from '@/lib/api'
 import { cn } from '@/lib/format'
 import { generalMessage, waLink } from '@/lib/wa'
-import { Breadcrumb, Icon, Seo, Spinner, WhatsAppIcon } from '@/components/ui'
-import { MapIllustration } from '@/components/ui/MapIllustration'
+import { Breadcrumb, Icon, LinesSkeleton, Seo, WhatsAppIcon } from '@/components/ui'
+import { MapEmbed, STUDIO_MAPS_URL } from '@/components/ui/MapEmbed'
 import { formatWa } from '@/components/layout/PublicLayout'
 
 /* ---------- potongan bersama ---------- */
@@ -13,10 +13,10 @@ export function PinkHeader({ crumb, title, sub, narrow, strong, children }: { cr
   return (
     <section className={cn('border-b border-border py-lg lg:py-xl', strong ? 'bg-secondary-soft lg:bg-[#FF95CD]' : 'bg-secondary-soft')}>
       <div className={cn('mx-auto flex flex-col gap-xs px-md lg:px-lg', narrow ? 'max-w-[900px]' : 'max-w-[1200px]')}>
-        <Breadcrumb items={[{ to: '/', label: 'Beranda' }, { label: crumb }]} className="text-label font-semibold" />
-        <h1 className="font-display text-h1-mobile font-extrabold leading-tight tracking-tight text-text lg:text-[48px]">{title}</h1>
-        {sub && <p className="font-body text-body-sm text-text lg:text-body-lg">{sub}</p>}
-        {children}
+        <Breadcrumb items={[{ to: '/', label: 'Beranda' }, { label: crumb }]} className="animate-fade-up text-label font-semibold" />
+        <h1 className="animate-fade-up font-display [animation-delay:0.08s] text-h1-mobile font-extrabold leading-tight tracking-tight text-text lg:text-[48px]">{title}</h1>
+        {sub && <p className="animate-fade-up font-body text-body-sm text-text [animation-delay:0.16s] lg:text-body-lg">{sub}</p>}
+        {children && <div className="flex animate-fade-up flex-col [animation-delay:0.22s]">{children}</div>}
       </div>
     </section>
   )
@@ -25,7 +25,7 @@ export function PinkHeader({ crumb, title, sub, narrow, strong, children }: { cr
 function BlueCta({ title, sub, narrow, children }: { title: string; sub: string; narrow?: boolean; children: ReactNode }) {
   return (
     <section className="border-b border-surface/15 bg-primary py-xl text-surface lg:py-2xl">
-      <div className={cn('mx-auto flex flex-col gap-md px-md text-center lg:flex-row lg:items-center lg:justify-between lg:gap-lg lg:px-lg lg:text-left', narrow ? 'max-w-[900px]' : 'max-w-[1200px]')}>
+      <div data-reveal className={cn('mx-auto flex flex-col gap-md px-md text-center lg:flex-row lg:items-center lg:justify-between lg:gap-lg lg:px-lg lg:text-left', narrow ? 'max-w-[900px]' : 'max-w-[1200px]')}>
         <div className="flex flex-col gap-xs">
           <h2 className="font-display text-[24px] font-bold text-surface lg:text-h2">{title}</h2>
           <p className="hidden font-body text-body-md text-surface/90 lg:block">{sub}</p>
@@ -59,7 +59,7 @@ export function CaraPemesanan() {
       <Seo title="Cara Pemesanan" description="Pesan buket cukup lewat website dan WhatsApp: pilih buket, isi jadwal, kirim pesanan, admin konfirmasi ongkir." />
       <PinkHeader crumb="Cara Pemesanan" title="Cara Pemesanan" sub="Pesan buket cukup lewat website dan WhatsApp." />
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-xl px-md py-xl lg:gap-2xl lg:px-lg lg:py-2xl">
-        <section className="relative pt-sm">
+        <section data-reveal className="relative pt-sm">
           <div className="pointer-events-none absolute left-[10%] right-[10%] top-7 z-0 hidden h-12 lg:block" aria-hidden="true">
             <svg className="size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 1000 48">
               <path d="M0 24 C120 4, 210 44, 333 24 C456 4, 544 44, 666 24 C788 4, 880 44, 1000 24" stroke="#ED2690" strokeLinecap="round" strokeWidth="2.5" />
@@ -79,7 +79,7 @@ export function CaraPemesanan() {
             ))}
           </ol>
         </section>
-        <section className="grid gap-lg border-t border-border pt-xl lg:grid-cols-3 lg:gap-xl">
+        <section data-reveal className="grid gap-lg border-t border-border pt-xl lg:grid-cols-3 lg:gap-xl">
           {[
             ['payments', 'Pembayaran', 'Tersedia pembayaran melalui transfer bank, e-wallet, dan QRIS. Detail rekening dikirim admin setelah pesanan dikonfirmasi.'],
             ['bolt', 'Same-day', `Berlaku untuk pesanan sebelum pukul ${cutoff} WIB, khusus produk berstatus Ready, dan menyesuaikan kapasitas antrean hari tersebut.`],
@@ -137,21 +137,21 @@ export function Faq() {
             </button>
           ))}
         </div>
-        {isLoading ? <div className="grid place-items-center py-16"><Spinner /></div> : !list.length ? (
+        {isLoading ? <LinesSkeleton rows={6} /> : !list.length ? (
           <p className="py-xl text-center font-body text-body-sm text-text-muted">Belum ada pertanyaan yang cocok. Tanyakan langsung ke admin lewat WhatsApp.</p>
         ) : (
           <div className="divide-y divide-border border-y border-border">
             {list.map((f) => {
               const on = f.id === openId
               return (
-                <div key={f.id} className={cn('px-md', on ? 'border-l-4 border-secondary bg-secondary-soft/35 py-lg' : 'py-md')}>
+                <div key={f.id} className={cn('border-l-4 px-md transition-[padding,background-color,border-color] duration-300', on ? 'border-secondary bg-secondary-soft/35 py-lg' : 'border-transparent py-md')}>
                   <h2>
                     <button type="button" aria-expanded={on} onClick={() => setOpen(on ? -1 : f.id)} className={cn('flex w-full items-center justify-between gap-md text-left font-body text-body-sm text-text lg:text-body-md', on ? 'font-bold' : 'font-semibold')}>
                       <span>{f.question}</span>
-                      <Icon name={on ? 'expand_less' : 'expand_more'} className={cn('text-[20px]', on ? 'text-secondary-deep' : 'text-text-muted')} />
+                      <Icon name="expand_more" className={cn('shrink-0 text-[20px] transition-transform duration-300', on ? 'rotate-180 text-secondary-deep' : 'text-text-muted')} />
                     </button>
                   </h2>
-                  {on && <p className="mt-sm font-body text-body-sm text-text">{f.answer}</p>}
+                  <div className="expand-wrap" data-open={on} inert={!on}><div><p className="pt-sm font-body text-body-sm text-text">{f.answer}</p></div></div>
                 </div>
               )
             })}
@@ -226,7 +226,7 @@ export function Kebijakan() {
 export function Kontak() {
   const { s, wa } = useWa()
   const ig = s?.instagram_url ?? 'https://www.instagram.com/ittaaristabucketjogja/'
-  const maps = s?.maps_url ?? 'https://maps.google.com/?q=Pleret,+Bantul'
+  const maps = s?.maps_url || STUDIO_MAPS_URL
   const radius = s?.service_radius_km ?? 10
   const cutoff = (s?.cutoff_time ?? '14:00').slice(0, 5).replace(':', '.')
   const card = 'flex flex-col rounded-2xl border border-border bg-surface p-lg'
@@ -263,7 +263,7 @@ export function Kontak() {
 
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-xl px-md pb-xl lg:gap-[48px] lg:px-lg lg:py-[48px]">
         {/* tentang */}
-        <section className="flex flex-col gap-lg lg:grid lg:grid-cols-[461fr_658fr] lg:items-start lg:gap-xl">
+        <section data-reveal className="flex flex-col gap-lg lg:grid lg:grid-cols-[461fr_658fr] lg:items-start lg:gap-xl">
           <img src="/demo/tentang.webp" alt="Buket satin di workshop Ittarista" loading="lazy" className="aspect-[461/346] w-full rounded-[20px] border border-border object-cover lg:rounded-[24px]" />
           <div className="flex flex-col gap-md">
             <h2 className="font-h2 text-[24px] font-bold text-text lg:text-[28px]">Tentang Ittarista Bucket Jogja</h2>
@@ -273,7 +273,7 @@ export function Kontak() {
         </section>
 
         {/* 3 kartu kontak */}
-        <section className="hidden gap-md lg:grid lg:grid-cols-3 lg:gap-lg">
+        <section data-reveal className="hidden gap-md lg:grid lg:grid-cols-3 lg:gap-lg">
           <div className={card}>
             <span className="font-body text-body-sm text-text-muted">WhatsApp</span>
             <span className="mt-xs font-body text-[20px] font-bold text-text">{formatWa(s?.wa_number)}</span>
@@ -295,8 +295,8 @@ export function Kontak() {
         </section>
 
         {/* peta */}
-        <section className="hidden flex-col gap-lg lg:grid lg:grid-cols-[659fr_460fr] lg:items-center lg:gap-xl">
-          <div className="h-[220px] lg:h-[340px]"><MapIllustration radiusKm={radius} /></div>
+        <section data-reveal className="hidden flex-col gap-lg lg:grid lg:grid-cols-[659fr_460fr] lg:items-center lg:gap-xl">
+          <div className="h-[220px] lg:h-[340px]"><MapEmbed radiusKm={radius} /></div>
           <div className="flex flex-col gap-md">
             <span className="font-body text-body-sm text-text-muted">Alamat workshop</span>
             <h2 className="font-h2 text-[24px] font-bold leading-tight text-text lg:text-[28px]">{s?.address ?? 'Kanggotan RT.01/RW.05, Pleret, Bantul, Yogyakarta'}</h2>
@@ -306,7 +306,7 @@ export function Kontak() {
         </section>
 
         {s?.allow_pickup !== false && (
-          <section className="hidden flex-col gap-md rounded-[24px] bg-primary-soft p-lg lg:flex lg:flex-row lg:items-center lg:justify-between lg:px-xl lg:py-[30px]">
+          <section data-reveal className="hidden flex-col gap-md rounded-[24px] bg-primary-soft p-lg lg:flex lg:flex-row lg:items-center lg:justify-between lg:px-xl lg:py-[30px]">
             <div className="flex flex-col gap-xs">
               <h2 className="font-h3 text-h3 font-bold text-text">Ambil sendiri di workshop</h2>
               <p className="font-body text-body-sm text-text lg:text-body-md">Bisa ambil sendiri di workshop. Chat dulu via WhatsApp supaya pesanan disiapkan.</p>

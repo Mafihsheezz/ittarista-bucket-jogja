@@ -246,3 +246,13 @@ create policy "public read media" on storage.objects for select using (bucket_id
 create policy "admin upload media" on storage.objects for insert with check (bucket_id = 'media' and public.is_admin());
 create policy "admin update media" on storage.objects for update using (bucket_id = 'media' and public.is_admin());
 create policy "admin delete media" on storage.objects for delete using (bucket_id = 'media' and public.is_admin());
+
+-- ---------------------------------------------------------------------------
+-- Akses Data API. Project Supabase baru bisa dibuat tanpa grant otomatis,
+-- jadi hak akses diberikan di sini. Siapa boleh baca/ubah baris tetap diatur RLS di atas.
+-- ---------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select on all tables in schema public to anon;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+grant execute on all functions in schema public to anon, authenticated;

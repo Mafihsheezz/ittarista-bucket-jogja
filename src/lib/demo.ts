@@ -15,7 +15,7 @@ export const demoSettings: StoreSettings = {
   allow_pickup: true,
   instagram_url: 'https://www.instagram.com/ittaaristabucketjogja/',
   address: 'Kanggotan RT.01/RW.05, Pleret, Bantul, Yogyakarta',
-  maps_url: 'https://maps.google.com/?q=Pleret,+Bantul',
+  maps_url: 'https://maps.app.goo.gl/KmVADGawhsFCkqXaA',
   maps_embed_url: null,
 }
 
