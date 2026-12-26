@@ -13,7 +13,7 @@ export function waLink(number: string | undefined, text: string) {
 }
 
 export interface OrderInfo {
-  date: string          // YYYY-MM-DD
+  date: string // YYYY-MM-DD
   slot: string
   delivery: 'antar' | 'ambil'
   recipient?: string
@@ -41,7 +41,8 @@ function itemLines(i: CartItem, n?: number) {
 }
 
 /** Pesan langsung dari Detail Produk / Rakit Buket (satu item). */
-const hello = (o: OrderInfo) => `Halo Ittarista, saya ${o.recipient?.trim() ? `${o.recipient.trim()} ` : ''}mau pesan:`
+const hello = (o: OrderInfo) =>
+  `Halo Ittarista, saya ${o.recipient?.trim() ? `${o.recipient.trim()} ` : ''}mau pesan:`
 
 export function singleOrderMessage(item: CartItem, info: OrderInfo, url?: string) {
   return [
@@ -67,7 +68,15 @@ export function cartOrderMessage(items: CartItem[], info: OrderInfo) {
 }
 
 /** Rakit Buket → Custom lainnya (harga dikonfirmasi admin). */
-export function customRequestMessage(r: { kind: string; budget: string; date: string; slot: string; delivery: 'antar' | 'ambil'; note: string; card: string }) {
+export function customRequestMessage(r: {
+  kind: string
+  budget: string
+  date: string
+  slot: string
+  delivery: 'antar' | 'ambil'
+  note: string
+  card: string
+}) {
   return [
     'Halo Ittarista, saya mau request buket custom:',
     `Jenis buket: ${r.kind || '-'}`,
@@ -86,3 +95,7 @@ export function askStockMessage(productName: string, url: string) {
 }
 
 export const generalMessage = 'Halo Ittarista, saya mau tanya-tanya soal buket.'
+
+/** 6285691696572 -> 0856-9169-6572 (untuk ditampilkan) */
+export const formatWa = (n?: string) =>
+  n ? '0' + n.replace(/^62/, '').replace(/(\d{3})(\d{4})(\d+)/, '$1-$2-$3') : '0856-9169-6572'

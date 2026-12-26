@@ -42,7 +42,7 @@ Untuk link **Lupa password**, isi **Authentication → URL Configuration**: Site
 3. Isi:
    - Build command: `npm run build`
    - Deploy command: `npx wrangler deploy`
-4. **Settings → Variables and secrets** (bagian *Build*): tambahkan `VITE_SUPABASE_URL` dan `VITE_SUPABASE_KEY`, lalu deploy ulang.
+4. **Settings → Variables and secrets** (bagian _Build_): tambahkan `VITE_SUPABASE_URL` dan `VITE_SUPABASE_KEY`, lalu deploy ulang.
 5. Website tampil di `https://ittarista-bucket-jogja.<akun>.workers.dev`. Domain sendiri bisa ditambah di **Settings → Domains & Routes**.
 
 `wrangler.jsonc` sudah mengatur fallback single-page application, jadi `/produk/...` dan `/admin/...` tidak 404 saat di-refresh. Setiap push ke GitHub otomatis build & deploy ulang.
@@ -53,10 +53,10 @@ Deploy manual dari laptop juga bisa: `npx wrangler login` lalu `npm run deploy`.
 
 Di GitHub repo → **Settings → Secrets and variables → Actions**, tambahkan:
 
-| Secret | Isi |
-| --- | --- |
-| `SUPABASE_URL` | Project URL |
-| `SUPABASE_KEY` | Publishable / anon key |
+| Secret            | Isi                                                                                       |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| `SUPABASE_URL`    | Project URL                                                                               |
+| `SUPABASE_KEY`    | Publishable / anon key                                                                    |
 | `SUPABASE_DB_URL` | Connection string Postgres (Supabase → Connect → Session pooler), lengkap dengan password |
 
 - `keepalive.yml` memanggil database tiap 3 hari supaya project gratis tidak di-pause karena sepi.
@@ -93,3 +93,12 @@ supabase/
 - Kategori **Rokok** dan **Kopi + Rokok** sengaja disembunyikan (PP 28/2024 Pasal 434).
 - Ganti foto contoh di `public/demo/` dan `public/og.jpg` dengan foto asli resolusi tinggi dari klien; upload foto produk lewat admin.
 - Paket gratis Supabase: database 0,5 GB, storage 1 GB, egress 5 GB/bulan. Foto otomatis dikompres ke WebP ±100–200 KB saat diunggah.
+
+## Menulis kode
+
+Ikuti [docs/CLEAN_CODE.md](docs/CLEAN_CODE.md). Sebelum commit:
+
+```bash
+npm run format
+npm run check
+```

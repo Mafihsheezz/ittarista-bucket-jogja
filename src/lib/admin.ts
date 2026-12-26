@@ -5,7 +5,10 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { MEDIA_BUCKET, supabase } from './supabase'
 
 export function db() {
-  if (!supabase) throw new Error('Supabase belum dihubungkan. Isi VITE_SUPABASE_URL dan VITE_SUPABASE_KEY di file .env')
+  if (!supabase)
+    throw new Error(
+      'Supabase belum dihubungkan. Isi VITE_SUPABASE_URL dan VITE_SUPABASE_KEY di file .env',
+    )
   return supabase
 }
 
@@ -14,16 +17,28 @@ export function useAdminSession() {
   const [session, setSession] = useState<Session | null | undefined>(undefined)
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null)
   useEffect(() => {
-    if (!supabase) { setSession(null); return }
+    if (!supabase) {
+      setSession(null)
+      return
+    }
     supabase.auth.getSession().then(({ data }) => setSession(data.session))
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
     return () => data.subscription.unsubscribe()
   }, [])
   useEffect(() => {
-    if (!session) { setIsAdmin(session === null ? false : null); return }
-    db().rpc('is_admin').then(({ data }) => setIsAdmin(!!data))
+    if (!session) {
+      setIsAdmin(session === null ? false : null)
+      return
+    }
+    db()
+      .rpc('is_admin')
+      .then(({ data }) => setIsAdmin(!!data))
   }, [session])
-  return { session, isAdmin, loading: session === undefined || (session !== null && isAdmin === null) }
+  return {
+    session,
+    isAdmin,
+    loading: session === undefined || (session !== null && isAdmin === null),
+  }
 }
 
 /** kompres gambar di browser jadi WebP (maks 1600 px) sebelum diunggah */
@@ -34,14 +49,22 @@ export async function compressImage(file: File, maxSide = 1600, quality = 0.82):
   canvas.width = Math.round(bmp.width * scale)
   canvas.height = Math.round(bmp.height * scale)
   canvas.getContext('2d')!.drawImage(bmp, 0, 0, canvas.width, canvas.height)
-  return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error('Gagal mengompres gambar'))), 'image/webp', quality))
+  return new Promise((res, rej) =>
+    canvas.toBlob(
+      (b) => (b ? res(b) : rej(new Error('Gagal mengompres gambar'))),
+      'image/webp',
+      quality,
+    ),
+  )
 }
 
 /** unggah ke bucket "media", kembalikan { path, url } */
 export async function uploadImage(file: File, folder: string) {
   const blob = await compressImage(file)
   const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.webp`
-  const { error } = await db().storage.from(MEDIA_BUCKET).upload(path, blob, { contentType: 'image/webp', upsert: false })
+  const { error } = await db()
+    .storage.from(MEDIA_BUCKET)
+    .upload(path, blob, { contentType: 'image/webp', upsert: false })
   if (error) throw new Error(error.message)
   return { path, url: db().storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl }
 }
@@ -65,7 +88,10 @@ export function useTable<T extends Row>(table: string, order: string = 'sort_ord
       return data as T[]
     },
   })
-  const done = () => { qc.invalidateQueries({ queryKey: key }); qc.invalidateQueries({ predicate: (q) => q.queryKey[0] !== 'admin' }) }
+  const done = () => {
+    qc.invalidateQueries({ queryKey: key })
+    qc.invalidateQueries({ predicate: (q) => q.queryKey[0] !== 'admin' })
+  }
   const save = useMutation({
     mutationFn: async (row: Partial<T>) => {
       const { id, ...rest } = row as Row

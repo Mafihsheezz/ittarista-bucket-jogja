@@ -1,7 +1,12 @@
 export type ProductStatus = 'ready' | 'preorder' | 'soldout' | 'hidden'
 export type ProductLabel = 'best_seller' | 'new' | 'promo'
 export type BuilderKind = 'satin' | 'skripsi'
-export type Finish = 'gliter' | 'non_gliter' | 'skripsi_klien_gliter' | 'skripsi_klien_non_gliter' | 'skripsi_full_non_gliter'
+export type Finish =
+  | 'gliter'
+  | 'non_gliter'
+  | 'skripsi_klien_gliter'
+  | 'skripsi_klien_non_gliter'
+  | 'skripsi_full_non_gliter'
 
 export interface Category {
   id: number

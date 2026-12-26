@@ -1,4 +1,8 @@
-const rupiahFmt = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 })
+const rupiahFmt = new Intl.NumberFormat('id-ID', {
+  style: 'currency',
+  currency: 'IDR',
+  maximumFractionDigits: 0,
+})
 
 /** 170000 → "Rp170.000" */
 export const rupiah = (n: number) => rupiahFmt.format(n).replace(/\s/g, '')
@@ -12,7 +16,12 @@ export const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 
-const dateFmt = new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+const dateFmt = new Intl.DateTimeFormat('id-ID', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+})
 
 /** "2026-12-26" → "Sabtu, 26 Desember 2026" */
 export const tanggal = (iso: string) => (iso ? dateFmt.format(new Date(iso + 'T00:00:00')) : '')

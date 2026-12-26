@@ -9,7 +9,10 @@ import RakitBuket from '@/pages/RakitBuket'
 import Keranjang from '@/pages/Keranjang'
 import Galeri from '@/pages/Galeri'
 import NotFound from '@/pages/NotFound'
-import { CaraPemesanan, Faq, Kebijakan, Kontak } from '@/pages/Info'
+import { CaraPemesanan } from '@/pages/CaraPemesanan'
+import { Faq } from '@/pages/Faq'
+import { Kebijakan } from '@/pages/Kebijakan'
+import { Kontak } from '@/pages/Kontak'
 
 // halaman admin dimuat terpisah supaya pengunjung tidak ikut mengunduh kodenya
 const AdminLayout = lazy(() => import('@/components/admin/AdminLayout'))

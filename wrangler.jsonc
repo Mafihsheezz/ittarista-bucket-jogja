@@ -6,6 +6,6 @@
   "assets": {
     "directory": "./dist",
     // semua route (/produk/..., /admin/...) diarahkan ke index.html supaya tidak 404 saat di-refresh
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+  },
 }
