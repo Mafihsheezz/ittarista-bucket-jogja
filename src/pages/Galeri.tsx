@@ -5,7 +5,6 @@ import { useGallery, useOccasions, useSettings } from '@/lib/api'
 import { Breadcrumb, EmptyState, Icon, PhotoPair, Seo, Skeleton } from '@/components/ui'
 import { cn } from '@/lib/format'
 
-const MOBILE_RATIO = ['aspect-[175/192]', 'aspect-[175/160]', 'aspect-[175/144]', 'aspect-[175/176]', 'aspect-[175/208]', 'aspect-[175/160]']
 
 export default function Galeri() {
   const { data, isLoading } = useGallery()
@@ -72,25 +71,16 @@ export default function Galeri() {
 
         {isLoading ? (
           <div role="status" aria-label="Memuat galeri" className="grid grid-cols-2 gap-sm md:grid-cols-3 lg:grid-cols-4 lg:gap-lg">
-            {Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="aspect-[270/338] rounded-[20px] lg:rounded-[24px]" />)}
+            {Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="aspect-[4/5] rounded-[18px] lg:rounded-[24px]" />)}
           </div>
         ) : !items.length ? <EmptyState icon="photo_library" title="Belum ada foto untuk momen ini" /> : (
           <>
-            {/* mobile: dua kolom bertingkat */}
-            <div className="columns-2 gap-sm md:columns-3 lg:hidden">
+            {/* satu grid rapi untuk semua ukuran: 2 kolom HP, 3 tablet, 4 desktop */}
+            <div className="grid grid-cols-2 gap-sm md:grid-cols-3 md:gap-md lg:grid-cols-4 lg:gap-lg">
               {items.map((g, i) => (
-                <button key={g.id} type="button" onClick={() => setOpen(i)} className={cn('relative mb-sm block w-full overflow-hidden rounded-[20px]', MOBILE_RATIO[i % MOBILE_RATIO.length])}>
-                  <img src={g.image_url} alt={g.caption ?? 'Buket kiriman pelanggan'} loading="lazy" className="size-full object-cover" />
-                  <span className="absolute bottom-sm left-sm rounded-full bg-secondary-deep px-sm py-0.5 font-label text-label text-surface">{occName(g.occasion_id)}</span>
-                </button>
-              ))}
-            </div>
-            {/* desktop: grid potret */}
-            <div className="hidden grid-cols-4 gap-lg lg:grid">
-              {items.map((g, i) => (
-                <button key={g.id} type="button" onClick={() => setOpen(i)} data-reveal="zoom" style={{ '--i': i % 4 } as CSSProperties} className="group relative aspect-[270/338] overflow-hidden rounded-[24px]">
+                <button key={g.id} type="button" onClick={() => setOpen(i)} data-reveal="zoom" style={{ '--i': i % 4 } as CSSProperties} className="group relative aspect-[4/5] overflow-hidden rounded-[18px] lg:rounded-[24px]">
                   <img src={g.image_url} alt={g.caption ?? 'Buket kiriman pelanggan'} loading="lazy" className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
-                  <span className="absolute bottom-md left-md rounded-full bg-secondary-deep px-sm py-0.5 font-label text-label text-surface">{occName(g.occasion_id)}</span>
+                  <span className="absolute bottom-sm left-sm rounded-full bg-surface/95 px-sm py-0.5 font-label text-label text-text shadow-sm lg:bottom-md lg:left-md">{occName(g.occasion_id)}</span>
                 </button>
               ))}
             </div>
