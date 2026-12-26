@@ -16,7 +16,7 @@ import type {
 import { ConfirmButton, aCard } from '@/components/admin/SimpleCrud'
 import { Icon, PageLoading, Spinner } from '@/components/ui'
 import { cn, rupiah } from '@/lib/format'
-import { STATUS_OPTIONS } from './ProdukList'
+import { STATUS_OPTIONS } from './produk/status'
 
 const EMPTY: Partial<Product> = {
   name: '',

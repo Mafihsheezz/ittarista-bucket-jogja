@@ -60,12 +60,15 @@ export function Toggle({
 export function Modal({
   title,
   onClose,
+  onSubmit,
   children,
   footer,
   wide,
 }: {
   title: string
   onClose: () => void
+  /** Kalau diisi, isi modal jadi <form>: Enter di kolom isian langsung menyimpan. */
+  onSubmit?: () => void
   children: ReactNode
   footer?: ReactNode
   wide?: boolean
@@ -100,14 +103,34 @@ export function Modal({
             <Icon name="close" className="text-[20px]" />
           </button>
         </div>
-        <div className="flex flex-col gap-4 px-6 py-5">{children}</div>
-        {footer && (
-          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border px-6 py-4">
-            {footer}
-          </div>
+        {onSubmit ? (
+          <form
+            noValidate
+            onSubmit={(e) => {
+              e.preventDefault()
+              onSubmit()
+            }}
+          >
+            <ModalBody footer={footer}>{children}</ModalBody>
+          </form>
+        ) : (
+          <ModalBody footer={footer}>{children}</ModalBody>
         )}
       </div>
     </div>
+  )
+}
+
+function ModalBody({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
+  return (
+    <>
+      <div className="flex flex-col gap-4 px-6 py-5">{children}</div>
+      {footer && (
+        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border px-6 py-4">
+          {footer}
+        </div>
+      )}
+    </>
   )
 }
 
@@ -372,6 +395,7 @@ export function useRowEditor({
     <Modal
       title={`${edit.id ? 'Ubah' : 'Tambah'} ${title}`}
       onClose={() => setEdit(null)}
+      onSubmit={save}
       footer={
         <>
           {!!edit.id && (
@@ -387,7 +411,7 @@ export function useRowEditor({
           <button type="button" className={aBtnOutline} onClick={() => setEdit(null)}>
             Batal
           </button>
-          <button type="button" className={aBtn} disabled={busy} onClick={save}>
+          <button type="submit" className={aBtn} disabled={busy}>
             {busy ? 'Menyimpan…' : 'Simpan'}
           </button>
         </>

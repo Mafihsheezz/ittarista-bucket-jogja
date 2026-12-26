@@ -2,26 +2,17 @@ import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { db, errMsg, removeFiles } from '@/lib/admin'
-import { rupiah } from '@/lib/format'
 import type { Category, Product, ProductStatus } from '@/lib/types'
-import { AdminHeader, ConfirmButton, aCard, aTh } from '@/components/admin/SimpleCrud'
+import { AdminHeader, ConfirmButton, aCard } from '@/components/admin/SimpleCrud'
 import { Icon, Spinner } from '@/components/ui'
 import { cn } from '@/lib/format'
+import { Pagination } from './produk/Pagination'
+import type { ProductRowActions } from './produk/ProductBits'
+import { ProductCards } from './produk/ProductCards'
+import { ProductTable } from './produk/ProductTable'
+import { STATUS_OPTIONS } from './produk/status'
 
-const PILL: Record<string, string> = {
-  ready: 'border-success/30 bg-success/10 text-success',
-  preorder: 'border-warning/30 bg-warning/10 text-warning',
-  soldout: 'border-border bg-neutral text-text',
-  hidden: 'border-border bg-neutral text-text-muted',
-}
-const PER = 10
-
-export const STATUS_OPTIONS: { value: ProductStatus; label: string }[] = [
-  { value: 'ready', label: 'Ready' },
-  { value: 'preorder', label: 'Pre-Order' },
-  { value: 'soldout', label: 'Sold Out' },
-  { value: 'hidden', label: 'Disembunyikan' },
-]
+const PER_PAGE = 10
 
 export default function ProdukList() {
   const qc = useQueryClient()
@@ -62,8 +53,9 @@ export default function ProdukList() {
       ),
     [prods.data, q, cat, status],
   )
-  const pages = Math.max(1, Math.ceil(rows.length / PER))
-  const view = rows.slice((Math.min(page, pages) - 1) * PER, Math.min(page, pages) * PER)
+  const pages = Math.max(1, Math.ceil(rows.length / PER_PAGE))
+  const currentPage = Math.min(page, pages)
+  const view = rows.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE)
   const refresh = () => {
     qc.invalidateQueries({ queryKey: key })
     qc.invalidateQueries({ queryKey: ['products'] })
@@ -96,6 +88,24 @@ export default function ProdukList() {
       if (p) await remove(p)
     }
     setSel([])
+  }
+
+  const listProps = {
+    products: view,
+    allSelected: view.every((p) => sel.includes(p.id)),
+    onSelectAll: (checked: boolean) =>
+      setSel(
+        checked
+          ? [...new Set([...sel, ...view.map((p) => p.id)])]
+          : sel.filter((id) => !view.some((p) => p.id === id)),
+      ),
+    actions: {
+      isSelected: (id) => sel.includes(id),
+      onSelect: (id, checked) => setSel((x) => (checked ? [...x, id] : x.filter((i) => i !== id))),
+      onStatus: (id, s) => setStatus([id], s),
+      onRemove: remove,
+      categoryName: (id) => cats.data?.find((c) => c.id === id)?.name ?? '—',
+    } satisfies ProductRowActions,
   }
 
   return (
@@ -189,164 +199,32 @@ export default function ProdukList() {
         </div>
       )}
       {error && <p className="mb-4 text-sm text-danger">{error}</p>}
-      <div className={cn(aCard, 'overflow-x-auto')}>
+      <div className={aCard}>
         {prods.isLoading ? (
           <div className="grid place-items-center py-12">
             <Spinner />
           </div>
+        ) : view.length ? (
+          <>
+            <div className="hidden overflow-x-auto md:block">
+              <ProductTable {...listProps} />
+            </div>
+            <div className="md:hidden">
+              <ProductCards {...listProps} />
+            </div>
+          </>
         ) : (
-          <table className="w-full min-w-[760px] text-sm">
-            <thead className="border-b border-border">
-              <tr>
-                <th className="w-10 px-4 py-3">
-                  <input
-                    type="checkbox"
-                    className="rounded border-border text-primary focus:ring-0"
-                    aria-label="Pilih semua"
-                    checked={!!view.length && view.every((r) => sel.includes(r.id))}
-                    onChange={(e) =>
-                      setSel(
-                        e.target.checked
-                          ? [...new Set([...sel, ...view.map((r) => r.id)])]
-                          : sel.filter((i) => !view.some((r) => r.id === i)),
-                      )
-                    }
-                  />
-                </th>
-                <th className={aTh}>Foto</th>
-                <th className={aTh}>Kode</th>
-                <th className={aTh}>Nama</th>
-                <th className={aTh}>Kategori</th>
-                <th className={aTh}>Harga</th>
-                <th className={aTh}>Status</th>
-                <th className={cn(aTh, 'text-right')}>Aksi</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {view.map((p) => (
-                <tr key={p.id} className={sel.includes(p.id) ? 'bg-primary-soft/30' : undefined}>
-                  <td className="px-4 py-3">
-                    <input
-                      type="checkbox"
-                      className="rounded border-border text-primary focus:ring-0"
-                      aria-label={`Pilih ${p.name}`}
-                      checked={sel.includes(p.id)}
-                      onChange={(e) =>
-                        setSel((x) =>
-                          e.target.checked ? [...x, p.id] : x.filter((i) => i !== p.id),
-                        )
-                      }
-                    />
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="size-10 overflow-hidden rounded-full bg-secondary-soft">
-                      {p.images?.[0] && (
-                        <img
-                          src={[...p.images].sort((a, b) => a.sort_order - b.sort_order)[0].url}
-                          alt=""
-                          className="size-full object-cover"
-                        />
-                      )}
-                    </div>
-                  </td>
-                  <td className="px-4 py-3 text-text-muted">{p.code ?? '—'}</td>
-                  <td className="px-4 py-3 font-semibold text-text">{p.name}</td>
-                  <td className="px-4 py-3 text-text-muted">
-                    {cats.data?.find((c) => c.id === p.category_id)?.name ?? '—'}
-                  </td>
-                  <td className="px-4 py-3 font-semibold whitespace-nowrap text-primary">
-                    {p.price_type === 'builder'
-                      ? `Mulai ${rupiah(p.base_price)}`
-                      : rupiah(p.base_price)}
-                  </td>
-                  <td className="px-4 py-3">
-                    <select
-                      className={cn(
-                        'rounded-full border py-1 pr-7 pl-3 text-xs font-semibold focus:ring-0',
-                        PILL[p.status],
-                      )}
-                      value={p.status}
-                      onChange={(e) => setStatus([p.id], e.target.value as ProductStatus)}
-                      aria-label={`Status ${p.name}`}
-                    >
-                      {STATUS_OPTIONS.map((s) => (
-                        <option key={s.value} value={s.value}>
-                          {s.label}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
-                  <td className="px-2 py-2 text-right whitespace-nowrap">
-                    <a
-                      href={p.price_type === 'builder' ? '/rakit-buket' : `/produk/${p.slug}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="Lihat di website"
-                      className="inline-block p-2 text-text-muted hover:text-primary"
-                    >
-                      <Icon name="open_in_new" className="text-[18px]" />
-                    </a>
-                    <Link
-                      to={`/admin/produk/${p.id}`}
-                      aria-label="Ubah"
-                      className="inline-block p-2 text-text-muted hover:text-primary"
-                    >
-                      <Icon name="edit" className="text-[18px]" />
-                    </Link>
-                    <ConfirmButton question="Hapus produk & fotonya?" onConfirm={() => remove(p)} />
-                  </td>
-                </tr>
-              ))}
-              {!view.length && (
-                <tr>
-                  <td colSpan={8} className="px-4 py-10 text-center text-sm text-text-muted">
-                    Tidak ada produk yang cocok.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+          <p className="px-4 py-10 text-center text-sm text-text-muted">
+            Tidak ada produk yang cocok.
+          </p>
         )}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3 text-xs text-text-muted">
-          <span>
-            Menampilkan {rows.length ? (Math.min(page, pages) - 1) * PER + 1 : 0}–
-            {Math.min(Math.min(page, pages) * PER, rows.length)} dari {rows.length} produk
-          </span>
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              disabled={page <= 1}
-              onClick={() => setPage((n) => n - 1)}
-              className="rounded-full border border-border px-3 py-1 disabled:opacity-40"
-            >
-              Sebelumnya
-            </button>
-            {Array.from({ length: pages }, (_, i) => i + 1)
-              .slice(0, 7)
-              .map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  onClick={() => setPage(n)}
-                  aria-current={n === page ? 'page' : undefined}
-                  className={cn(
-                    'size-7 rounded-full',
-                    n === page ? 'bg-primary text-surface' : 'border border-border',
-                  )}
-                >
-                  {n}
-                </button>
-              ))}
-            <button
-              type="button"
-              disabled={page >= pages}
-              onClick={() => setPage((n) => n + 1)}
-              className="rounded-full border border-border px-3 py-1 disabled:opacity-40"
-            >
-              Berikutnya
-            </button>
-          </div>
-        </div>
+        <Pagination
+          page={currentPage}
+          pages={pages}
+          perPage={PER_PAGE}
+          total={rows.length}
+          onPage={setPage}
+        />
       </div>
     </div>
   )

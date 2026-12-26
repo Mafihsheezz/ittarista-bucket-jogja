@@ -451,6 +451,10 @@ html[data-scroll='up'] [data-reveal='fade']:not(.is-in) {
 textarea.input {
   border-radius: 16px;
 }
+/* dropdown butuh ruang kanan untuk ikon panah dari @tailwindcss/forms */
+select.input {
+  padding-right: 2.5rem;
+}
 @utility h-section {
   @apply text-2xl font-bold md:text-[28px] md:leading-[35px];
 }

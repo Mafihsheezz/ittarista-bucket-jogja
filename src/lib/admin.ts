@@ -1,7 +1,6 @@
 /** Utilitas khusus dashboard admin. */
 import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { MEDIA_BUCKET, supabase } from './supabase'
 
 export function db() {
@@ -72,44 +71,6 @@ export async function uploadImage(file: File, folder: string) {
 export async function removeFiles(paths: (string | null | undefined)[]) {
   const p = paths.filter((x): x is string => !!x)
   if (p.length) await db().storage.from(MEDIA_BUCKET).remove(p)
-}
-
-type Row = Record<string, unknown> & { id: number }
-
-/** baca + tulis satu tabel sederhana */
-export function useTable<T extends Row>(table: string, order: string = 'sort_order') {
-  const qc = useQueryClient()
-  const key = ['admin', table]
-  const list = useQuery({
-    queryKey: key,
-    queryFn: async () => {
-      const { data, error } = await db().from(table).select('*').order(order).order('id')
-      if (error) throw new Error(error.message)
-      return data as T[]
-    },
-  })
-  const done = () => {
-    qc.invalidateQueries({ queryKey: key })
-    qc.invalidateQueries({ predicate: (q) => q.queryKey[0] !== 'admin' })
-  }
-  const save = useMutation({
-    mutationFn: async (row: Partial<T>) => {
-      const { id, ...rest } = row as Row
-      const q = id ? db().from(table).update(rest).eq('id', id) : db().from(table).insert(rest)
-      const { error } = await q
-      if (error) throw new Error(error.message)
-    },
-    onSuccess: done,
-  })
-  const remove = useMutation({
-    mutationFn: async (row: T) => {
-      const { error } = await db().from(table).delete().eq('id', row.id)
-      if (error) throw new Error(error.message)
-      await removeFiles([row.path as string | undefined])
-    },
-    onSuccess: done,
-  })
-  return { list, save, remove }
 }
 
 export const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
