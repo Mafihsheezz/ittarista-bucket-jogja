@@ -56,7 +56,7 @@ export default function Galeri() {
       {/* hero desktop */}
       <GaleriHero />
 
-      <div className="mx-auto w-full max-w-[1200px] px-md pt-md pb-2xl lg:px-lg lg:pt-[40px] lg:pb-[64px]">
+      <div className="mx-auto w-full max-w-300 px-md pt-md pb-2xl lg:px-lg lg:pt-10 lg:pb-16">
         <div className="no-scrollbar -mx-md mb-md flex gap-sm overflow-x-auto px-md lg:mx-0 lg:mb-lg lg:flex-wrap lg:px-0">
           <button
             type="button"
@@ -96,7 +96,7 @@ export default function Galeri() {
             className="grid grid-cols-2 gap-sm md:grid-cols-3 lg:grid-cols-4 lg:gap-lg"
           >
             {Array.from({ length: 8 }, (_, i) => (
-              <Skeleton key={i} className="aspect-[4/5] rounded-[18px] lg:rounded-[24px]" />
+              <Skeleton key={i} className="aspect-4/5 rounded-[18px] lg:rounded-[24px]" />
             ))}
           </div>
         ) : !items.length ? (
@@ -112,7 +112,7 @@ export default function Galeri() {
                   onClick={() => setOpen(i)}
                   data-reveal="zoom"
                   style={{ '--i': i % 4 } as CSSProperties}
-                  className="group relative aspect-[4/5] overflow-hidden rounded-[18px] lg:rounded-[24px]"
+                  className="group relative aspect-4/5 overflow-hidden rounded-[18px] lg:rounded-[24px]"
                 >
                   <img
                     src={g.image_url}
@@ -129,12 +129,12 @@ export default function Galeri() {
           </>
         )}
 
-        <div className="mt-lg text-center lg:mt-[52px]">
+        <div className="mt-lg text-center lg:mt-13">
           <a
             href={ig}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex w-full items-center justify-center gap-xs rounded-full border-2 border-secondary-deep px-lg py-2.5 font-body text-body-sm font-bold text-secondary-deep hover:bg-secondary-soft lg:w-auto lg:px-[34px] lg:py-3"
+            className="inline-flex w-full items-center justify-center gap-xs rounded-full border-2 border-secondary-deep px-lg py-2.5 font-body text-body-sm font-bold text-secondary-deep hover:bg-secondary-soft lg:w-auto lg:px-8.5 lg:py-3"
           >
             <Icon name="photo_camera" className="text-[18px]" />
             Lihat lebih banyak di Instagram
@@ -166,7 +166,7 @@ export default function Galeri() {
           >
             <Icon name="chevron_left" />
           </button>
-          <figure key={open} className="max-h-full max-w-[768px] animate-scale-in">
+          <figure key={open} className="max-h-full max-w-192 animate-scale-in">
             <img
               src={items[open].image_url}
               alt={items[open].caption ?? ''}

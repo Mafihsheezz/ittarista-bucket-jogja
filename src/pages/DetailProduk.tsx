@@ -58,15 +58,15 @@ export default function DetailProduk() {
       <div
         role="status"
         aria-label="Memuat produk"
-        className="mx-auto w-full max-w-[1328px] px-md pt-md pb-2xl lg:px-lg lg:pt-lg"
+        className="mx-auto w-full max-w-332 px-md pt-md pb-2xl lg:px-lg lg:pt-lg"
       >
-        <Skeleton className="mb-md h-4 w-56 lg:mb-[40px]" />
-        <div className="flex flex-col gap-lg md:grid md:grid-cols-2 md:items-start md:gap-lg lg:grid-cols-[720fr_496fr] lg:gap-[64px]">
+        <Skeleton className="mb-md h-4 w-56 lg:mb-10" />
+        <div className="flex flex-col gap-lg md:grid md:grid-cols-2 md:items-start md:gap-lg lg:grid-cols-[720fr_496fr] lg:gap-16">
           <div className="flex flex-col gap-md">
-            <Skeleton className="aspect-square w-full rounded-[24px] lg:aspect-[720/627]" />
+            <Skeleton className="aspect-square w-full rounded-[24px] lg:aspect-720/627" />
             <div className="hidden gap-md lg:flex">
               {Array.from({ length: 4 }, (_, i) => (
-                <Skeleton key={i} className="size-[145px] rounded-[16px]" />
+                <Skeleton key={i} className="size-36.25 rounded-[16px]" />
               ))}
             </div>
           </div>
@@ -150,7 +150,7 @@ export default function DetailProduk() {
           key={v.id}
           active={v.id === variant?.id}
           onClick={() => setVariantId(v.id)}
-          className="px-md py-2 lg:px-[14px] lg:py-1.5"
+          className="px-md py-2 lg:px-3.5 lg:py-1.5"
         >
           {v.name}
         </OptionButton>
@@ -192,13 +192,13 @@ export default function DetailProduk() {
           ),
         ]}
       />
-      <div className="mx-auto w-full max-w-[1328px] px-md pt-md pb-2xl lg:px-lg lg:pt-[28px] lg:pb-[120px]">
+      <div className="mx-auto w-full max-w-332 px-md pt-md pb-2xl lg:px-lg lg:pt-7 lg:pb-30">
         <Breadcrumb
           items={crumbs}
-          className="mb-md text-label font-semibold lg:mb-[40px] lg:text-body-sm lg:font-normal"
+          className="mb-md text-label font-semibold lg:mb-10 lg:text-body-sm lg:font-normal"
         />
 
-        <div className="flex animate-fade-up flex-col gap-lg md:grid md:grid-cols-2 md:items-start md:gap-lg lg:grid-cols-[720fr_496fr] lg:gap-[64px]">
+        <div className="flex animate-fade-up flex-col gap-lg md:grid md:grid-cols-2 md:items-start md:gap-lg lg:grid-cols-[720fr_496fr] lg:gap-16">
           <ProductGallery product={p} />
 
           {/* ---------- kolom beli ---------- */}
@@ -248,7 +248,7 @@ export default function DetailProduk() {
             ) : (
               <>
                 {p.description && (
-                  <p className="mt-sm font-body text-body-sm text-text-muted lg:mt-md lg:max-w-[440px] lg:text-body-md lg:text-text">
+                  <p className="mt-sm font-body text-body-sm text-text-muted lg:mt-md lg:max-w-110 lg:text-body-md lg:text-text">
                     {p.description.split('\n')[0]}
                   </p>
                 )}

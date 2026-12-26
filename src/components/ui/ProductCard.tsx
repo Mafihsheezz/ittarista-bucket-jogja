@@ -177,7 +177,7 @@ function CardImage({
           loading="lazy"
           className={cn(
             'size-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105',
-            p.status === 'soldout' && 'opacity-70 grayscale-[35%]',
+            p.status === 'soldout' && 'opacity-70 grayscale-35',
           )}
         />
       )}
@@ -245,7 +245,7 @@ export function ProductCard({
   if (variant === 'mini') {
     return (
       <article className="flex flex-col gap-sm">
-        <CardImage p={p} i={i} radius="rounded-[20px]" className="aspect-[327/287]" />
+        <CardImage p={p} i={i} radius="rounded-[20px]" className="aspect-327/287" />
         <div className="flex flex-col gap-1 pt-xs">
           <h3 className="line-clamp-2 font-body text-body-sm font-semibold text-text lg:text-body-md">
             <Link to={productUrl(p)} className="hover:text-primary">

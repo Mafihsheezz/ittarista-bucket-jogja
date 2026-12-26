@@ -25,7 +25,7 @@ export function PageLoading() {
 
 export function ErrorNote({ error }: { error: unknown }) {
   return (
-    <div className="mx-auto max-w-[1200px] px-lg py-16 text-center text-body-sm text-text-muted">
+    <div className="mx-auto max-w-300 px-lg py-16 text-center text-body-sm text-text-muted">
       Data belum bisa dimuat. Periksa koneksi lalu muat ulang halaman.
       <div className="mt-2 text-label">{error instanceof Error ? error.message : ''}</div>
     </div>
@@ -44,8 +44,8 @@ export function EmptyState({
   action?: ReactNode
 }) {
   return (
-    <div className="mx-auto flex max-w-[448px] flex-col items-center px-md py-2xl text-center">
-      <span className="mb-md grid size-[72px] place-items-center rounded-full border-2 border-secondary bg-secondary-soft text-secondary-deep">
+    <div className="mx-auto flex max-w-112 flex-col items-center px-md py-2xl text-center">
+      <span className="mb-md grid size-3xl place-items-center rounded-full border-2 border-secondary bg-secondary-soft text-secondary-deep">
         <Icon name={icon} className="text-[32px]" />
       </span>
       <h2 className="font-h3 text-h3 text-text">{title}</h2>

@@ -22,7 +22,7 @@ export function ProductTable({
   actions: ProductRowActions
 }) {
   return (
-    <table className="w-full min-w-[720px] text-sm">
+    <table className="w-full min-w-180 text-sm">
       <thead className="border-b border-border">
         <tr>
           <th className="w-10 px-4 py-3">

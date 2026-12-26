@@ -25,7 +25,7 @@ export function PriceTable({
         className="absolute inset-0 animate-fade-in bg-text/40"
         onClick={onClose}
       />
-      <div className="relative max-h-[85dvh] w-full max-w-[560px] animate-slide-up overflow-y-auto rounded-t-xl bg-surface p-lg lg:animate-scale-in lg:rounded-2xl">
+      <div className="relative max-h-[85dvh] w-full max-w-140 animate-slide-up overflow-y-auto rounded-t-xl bg-surface p-lg lg:animate-scale-in lg:rounded-2xl">
         <div className="mb-md flex items-center justify-between">
           <h2 className="font-h3 text-h3 text-text">Tabel harga lengkap</h2>
           <button

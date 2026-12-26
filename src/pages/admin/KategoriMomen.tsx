@@ -96,7 +96,7 @@ export default function KategoriMomen() {
     'flex size-9 items-center justify-center rounded-full text-text-muted hover:bg-neutral hover:text-primary'
 
   return (
-    <div className="max-w-[960px]">
+    <div className="max-w-240">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div
           className="inline-flex rounded-full border border-border bg-surface p-1"

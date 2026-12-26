@@ -120,7 +120,7 @@ export default function ProdukList() {
         }
       />
       <div className={cn(aCard, 'mb-4 flex flex-wrap gap-3 p-3')}>
-        <label className="relative min-w-[220px] flex-1">
+        <label className="relative min-w-55 flex-1">
           <span className="sr-only">Cari produk</span>
           <Icon
             name="search"

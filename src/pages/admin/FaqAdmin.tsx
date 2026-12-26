@@ -54,7 +54,7 @@ export default function FaqAdmin() {
   }
 
   return (
-    <div className="max-w-[960px]">
+    <div className="max-w-240">
       <HeaderAction>
         <button
           type="button"

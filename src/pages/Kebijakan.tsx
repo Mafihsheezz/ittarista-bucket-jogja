@@ -140,7 +140,7 @@ export function Kebijakan() {
         title="Kebijakan Pemesanan"
         sub="Terakhir diperbarui: Desember 2026"
       />
-      <div className="mx-auto grid w-full max-w-[1200px] items-start gap-xl px-md py-xl lg:grid-cols-12 lg:gap-2xl lg:px-lg lg:py-2xl">
+      <div className="mx-auto grid w-full max-w-300 items-start gap-xl px-md py-xl lg:grid-cols-12 lg:gap-2xl lg:px-lg lg:py-2xl">
         <aside className="flex flex-col gap-md lg:sticky lg:top-28 lg:col-span-4 lg:border-r lg:border-border lg:pr-lg">
           <h2 className="font-h3 text-body-md font-bold text-text">Daftar Isi</h2>
           <nav aria-label="Daftar isi kebijakan" className="flex flex-col gap-xs">

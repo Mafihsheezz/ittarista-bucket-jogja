@@ -3,7 +3,7 @@ import { Seo } from '@/components/ui'
 
 export default function NotFound() {
   return (
-    <div className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center justify-center gap-md px-md py-2xl text-center lg:min-h-[640px] lg:px-lg">
+    <div className="mx-auto flex w-full max-w-300 flex-1 flex-col items-center justify-center gap-md px-md py-2xl text-center lg:min-h-160 lg:px-lg">
       <Seo title="Halaman tidak ditemukan" noindex />
       <svg aria-hidden="true" className="size-32 lg:size-44" fill="none" viewBox="0 0 180 180">
         <circle cx="90" cy="90" fill="#FDE5F2" r="78" />
@@ -39,7 +39,7 @@ export default function NotFound() {
       <h1 className="font-display text-h1-mobile font-extrabold tracking-tight text-text lg:text-h1">
         Halaman tidak ditemukan
       </h1>
-      <p className="max-w-[440px] font-body text-body-sm text-text-muted lg:text-body-md">
+      <p className="max-w-110 font-body text-body-sm text-text-muted lg:text-body-md">
         Mungkin buketnya sudah pindah. Yuk cari yang lain.
       </p>
       <div className="mt-sm flex w-full flex-col items-stretch gap-sm lg:w-auto lg:flex-row lg:items-center lg:gap-md">

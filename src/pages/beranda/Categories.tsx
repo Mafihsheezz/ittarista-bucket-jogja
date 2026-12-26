@@ -23,17 +23,17 @@ export function Categories() {
     return (
       <section aria-label="Memuat kategori" className={cn(wrap, 'flex flex-col gap-md lg:gap-lg')}>
         <Skeleton className="h-8 w-48" />
-        <div className="grid grid-cols-2 gap-sm md:auto-rows-[150px] md:grid-cols-4 md:gap-md lg:auto-rows-[192px]">
+        <div className="grid grid-cols-2 gap-sm md:auto-rows-37.5 md:grid-cols-4 md:gap-md lg:auto-rows-48">
           {Array.from({ length: 8 }, (_, i) => (
             <Skeleton
               key={i}
               className={cn(
                 'rounded-[20px] lg:rounded-[28px]',
                 i === 0
-                  ? 'col-span-2 h-[180px] lg:row-span-2 lg:h-full'
+                  ? 'col-span-2 h-45 lg:row-span-2 lg:h-full'
                   : i === 7
-                    ? 'col-span-2 h-[128px] lg:h-full'
-                    : 'h-[128px] lg:h-full',
+                    ? 'col-span-2 h-32 lg:h-full'
+                    : 'h-32 lg:h-full',
               )}
             />
           ))}
@@ -60,7 +60,7 @@ export function Categories() {
           <span className="hidden lg:inline">Jelajahi semua</span>
         </Link>
       </div>
-      <div className="grid grid-cols-2 gap-sm md:auto-rows-[150px] md:grid-cols-4 md:gap-md lg:auto-rows-[192px]">
+      <div className="grid grid-cols-2 gap-sm md:auto-rows-37.5 md:grid-cols-4 md:gap-md lg:auto-rows-48">
         {cats.map((c, i) => {
           const big = i === 0
           const wide = i === last && cats.length % 2 === 0 && i > 0
@@ -72,9 +72,7 @@ export function Categories() {
               style={{ '--i': i, backgroundColor: TINTS[i % TINTS.length] } as CSSProperties}
               className={cn(
                 'group relative flex items-center justify-center overflow-hidden rounded-[20px] p-md lg:rounded-[28px]',
-                big
-                  ? 'col-span-2 h-[180px] md:row-span-2 md:h-full lg:p-lg'
-                  : 'h-[128px] md:h-full',
+                big ? 'col-span-2 h-45 md:row-span-2 md:h-full lg:p-lg' : 'h-32 md:h-full',
                 wide && 'col-span-2',
               )}
             >
@@ -86,9 +84,9 @@ export function Categories() {
                   className={cn(
                     'rounded-2xl object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] group-hover:-rotate-1',
                     big
-                      ? 'h-[144px] w-[160px] md:h-4/5 md:w-4/5'
+                      ? 'h-36 w-40 md:h-4/5 md:w-4/5'
                       : wide
-                        ? 'h-[96px] w-[144px] md:h-4/5 md:w-2/3'
+                        ? 'h-24 w-36 md:h-4/5 md:w-2/3'
                         : 'size-24 md:h-3/4 md:w-2/3',
                   )}
                 />

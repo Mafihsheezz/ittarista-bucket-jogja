@@ -72,7 +72,7 @@ export function HowTo() {
       {/* mobile: jalur vertikal */}
       <ol className="relative flex flex-col gap-md md:hidden">
         <span
-          className="absolute top-2 bottom-0 left-[17px] w-0.5 rounded-full bg-secondary"
+          className="absolute top-2 bottom-0 left-4.25 w-0.5 rounded-full bg-secondary"
           aria-hidden="true"
         />
         {STEPS.map(([icon, t, d], i) => (

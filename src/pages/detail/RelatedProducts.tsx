@@ -6,16 +6,16 @@ import { ProductCard, ScrollRail } from '@/components/ui'
 export function RelatedProducts({ products }: { products: Product[] }) {
   const rail = useRef<HTMLDivElement>(null)
   return (
-    <section data-reveal className="mt-2xl lg:mt-[88px]">
+    <section data-reveal className="mt-2xl lg:mt-22">
       <h2 className="mb-md font-h2 text-[24px] font-bold text-text lg:mb-lg lg:text-[24px]">
         Kamu mungkin suka
       </h2>
       <div
         ref={rail}
-        className="no-scrollbar -mx-md flex gap-md overflow-x-auto px-md md:mx-0 md:grid md:grid-cols-4 md:px-0 lg:gap-[28px]"
+        className="no-scrollbar -mx-md flex gap-md overflow-x-auto px-md md:mx-0 md:grid md:grid-cols-4 md:px-0 lg:gap-7"
       >
         {products.map((r, i) => (
-          <div key={r.id} className="w-[200px] shrink-0 md:w-auto">
+          <div key={r.id} className="w-50 shrink-0 md:w-auto">
             <ProductCard p={r} i={i + 1} variant="mini" />
           </div>
         ))}

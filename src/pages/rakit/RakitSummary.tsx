@@ -33,7 +33,7 @@ export function RakitSummary({
     <aside className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
       <div className="rounded-2xl border border-border bg-surface p-lg">
         <div className="flex items-center gap-md">
-          <img src={jenisInfo.img} alt="" className="size-[80px] rounded-xl object-cover" />
+          <img src={jenisInfo.img} alt="" className="size-20 rounded-xl object-cover" />
           <div>
             <span className="font-label text-label text-text-muted">Ringkasan Buket</span>
             <p className="font-body text-body-md font-bold text-text">{summary}</p>

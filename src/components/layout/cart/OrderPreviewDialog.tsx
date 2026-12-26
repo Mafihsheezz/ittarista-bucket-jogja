@@ -31,7 +31,7 @@ export function OrderPreviewDialog({
         className="absolute inset-0 animate-fade-in bg-text/30"
         onClick={onClose}
       />
-      <div className="relative flex w-full max-w-[460px] animate-scale-in flex-col gap-md rounded-2xl bg-surface p-lg text-center shadow-2xl">
+      <div className="relative flex w-full max-w-115 animate-scale-in flex-col gap-md rounded-2xl bg-surface p-lg text-center shadow-2xl">
         <span className="mx-auto flex size-12 animate-[bump_0.6s_var(--ease-soft)_0.15s_both] items-center justify-center rounded-full bg-secondary-soft text-secondary-deep">
           <Icon name="check_circle" className="text-[26px]" />
         </span>

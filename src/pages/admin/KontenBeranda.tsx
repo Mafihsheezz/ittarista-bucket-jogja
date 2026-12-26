@@ -202,7 +202,7 @@ export default function KontenBeranda() {
   const firstTag = tags.find((t) => t.label.trim())
 
   return (
-    <div className="max-w-[1100px]">
+    <div className="max-w-275">
       <HeaderAction>
         <button type="button" className={aBtn} disabled={busy} onClick={save}>
           {busy ? 'Menyimpan…' : 'Simpan perubahan'}
@@ -423,12 +423,12 @@ export default function KontenBeranda() {
                 {hero.cta_secondary || DEFAULT_HERO.cta_secondary}
               </span>
             </div>
-            <div className="relative mt-4 flex h-[150px] items-end justify-center overflow-hidden rounded-xl bg-secondary-soft">
-              <span className="flex h-[132px] w-[110px] items-end justify-center overflow-hidden rounded-t-full bg-secondary">
+            <div className="relative mt-4 flex h-37.5 items-end justify-center overflow-hidden rounded-xl bg-secondary-soft">
+              <span className="flex h-33 w-27.5 items-end justify-center overflow-hidden rounded-t-full bg-secondary">
                 <img
                   src={hero.image_desktop || '/demo/hero-beranda.webp'}
                   alt=""
-                  className="h-[124px] w-[102px] rounded-t-full object-cover"
+                  className="h-31 w-25.5 rounded-t-full object-cover"
                 />
               </span>
               {firstTag && (

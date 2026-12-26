@@ -95,7 +95,7 @@ export function CartDrawer() {
         className="absolute inset-0 animate-fade-in bg-text/40"
         onClick={close}
       />
-      <aside className="absolute inset-x-0 bottom-0 flex max-h-[92dvh] animate-slide-up flex-col rounded-t-xl bg-surface shadow-2xl lg:inset-y-0 lg:right-0 lg:left-auto lg:max-h-none lg:w-[440px] lg:animate-slide-in-right lg:rounded-none lg:border-l lg:border-border">
+      <aside className="absolute inset-x-0 bottom-0 flex max-h-[92dvh] animate-slide-up flex-col rounded-t-xl bg-surface shadow-2xl lg:inset-y-0 lg:right-0 lg:left-auto lg:max-h-none lg:w-110 lg:animate-slide-in-right lg:rounded-none lg:border-l lg:border-border">
         <span
           className="mx-auto mt-sm h-1 w-10 shrink-0 rounded-full bg-border lg:hidden"
           aria-hidden="true"

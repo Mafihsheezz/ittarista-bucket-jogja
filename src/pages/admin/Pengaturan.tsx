@@ -81,7 +81,7 @@ export default function Pengaturan() {
   )
 
   return (
-    <div className="max-w-[840px] pb-24">
+    <div className="max-w-210 pb-24">
       <div className="flex flex-col gap-5">
         <section className={card}>
           <h2 className="mb-4 text-base font-bold text-text">Kontak</h2>
@@ -199,7 +199,7 @@ export default function Pengaturan() {
         </section>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface/95 backdrop-blur lg:left-[260px]">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface/95 backdrop-blur lg:left-65">
         <div className="flex items-center justify-end gap-4 px-md py-3 lg:px-8">
           {error && <span className="mr-auto text-sm text-danger">{error}</span>}
           <button type="button" className="btn-primary px-6" disabled={busy} onClick={save}>

@@ -89,7 +89,7 @@ export function Modal({
       <div
         className={cn(
           'relative max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-surface md:rounded-2xl',
-          wide ? 'max-w-[640px]' : 'max-w-[512px]',
+          wide ? 'max-w-160' : 'max-w-128',
         )}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-surface px-6 py-4">
@@ -146,7 +146,7 @@ export function useToast() {
   const node = msg && (
     <div
       role="status"
-      className="fixed right-6 bottom-6 z-[60] flex items-center gap-2.5 rounded-full bg-text px-5 py-3 text-sm font-semibold text-surface shadow-lg"
+      className="fixed right-6 bottom-6 z-60 flex items-center gap-2.5 rounded-full bg-text px-5 py-3 text-sm font-semibold text-surface shadow-lg"
     >
       <Icon
         name={msg.ok ? 'check_circle' : 'error'}

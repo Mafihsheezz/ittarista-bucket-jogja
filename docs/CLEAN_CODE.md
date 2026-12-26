@@ -81,7 +81,8 @@ Aturan sederhananya: **file halaman menyusun, file bagian mengerjakan.**
 
 - Pakai token warna dari `src/index.css` (`text-text`, `bg-primary`, ...), jangan hex baru.
 - Pilihan aktif = garis hitam (`border-2 border-text`); pink hanya untuk tombol utama.
-- Jangan pakai `max-w-xs/sm/md/...` (bentrok dengan token spacing) — pakai `max-w-[480px]`.
+- Jangan pakai `max-w-xs/sm/md/...` (bentrok dengan token spacing). Pakai angka skala Tailwind: `max-w-120` (= 480px, 1 angka = 4px).
+- Tulis class dalam bentuk standar Tailwind v4: `max-w-300` bukan `max-w-[1200px]`, `aspect-4/5` bukan `aspect-[4/5]`, `bg-linear-to-r` bukan `bg-gradient-to-r`. Ekstensi Tailwind CSS IntelliSense memberi saran otomatis; ikuti sarannya. Nilai `[...]` hanya untuk ukuran yang memang tidak ada padanannya.
 
 ## 9. Catatan yang masih tersisa
 

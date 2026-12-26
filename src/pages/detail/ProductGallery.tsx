@@ -38,7 +38,7 @@ export function ProductGallery({ product: p }: { product: Product }) {
                 <img
                   src={im.url}
                   alt={im.alt ?? p.name}
-                  className={cn('size-full object-cover', soldOut && 'opacity-70 grayscale-[35%]')}
+                  className={cn('size-full object-cover', soldOut && 'opacity-70 grayscale-35')}
                 />
               )}
             </div>
@@ -72,7 +72,7 @@ export function ProductGallery({ product: p }: { product: Product }) {
       </div>
       {/* desktop */}
       <div className="hidden lg:block">
-        <div className="relative aspect-[720/627] overflow-hidden rounded-[24px] bg-secondary-soft">
+        <div className="relative aspect-720/627 overflow-hidden rounded-[24px] bg-secondary-soft">
           {images[imgIdx] && (
             <img
               key={imgIdx}
@@ -80,7 +80,7 @@ export function ProductGallery({ product: p }: { product: Product }) {
               alt={images[imgIdx].alt ?? p.name}
               className={cn(
                 'size-full animate-fade-in object-cover',
-                soldOut && 'opacity-70 grayscale-[35%]',
+                soldOut && 'opacity-70 grayscale-35',
               )}
             />
           )}
@@ -96,7 +96,7 @@ export function ProductGallery({ product: p }: { product: Product }) {
                 aria-label={`Foto ${i + 1}`}
                 aria-pressed={i === imgIdx}
                 className={cn(
-                  'group/th size-[145px] overflow-hidden rounded-[16px] border-2 transition-colors',
+                  'group/th size-36.25 overflow-hidden rounded-[16px] border-2 transition-colors',
                   i === imgIdx
                     ? 'border-secondary-deep'
                     : 'border-transparent hover:border-secondary/40',

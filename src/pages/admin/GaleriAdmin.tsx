@@ -132,7 +132,7 @@ export default function GaleriAdmin() {
                   <img
                     src={g.image_url}
                     alt={g.caption ?? ''}
-                    className="aspect-[4/3] w-full object-cover"
+                    className="aspect-4/3 w-full object-cover"
                   />
                   <span
                     className={cn(

@@ -43,7 +43,7 @@ export function PageHeader({
   children?: ReactNode
 }) {
   return (
-    <section className="mx-auto w-full max-w-[1200px] px-md pt-lg lg:px-lg lg:pt-xl">
+    <section className="mx-auto w-full max-w-300 px-md pt-lg lg:px-lg lg:pt-xl">
       {crumbs && <Breadcrumb items={crumbs} className="mb-sm" />}
       <h1 className="font-h1 text-h1-mobile text-text lg:text-h1">{title}</h1>
       {subtitle && (

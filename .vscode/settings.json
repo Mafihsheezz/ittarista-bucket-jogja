@@ -1,0 +1,12 @@
+{
+  // index.css memakai perintah Tailwind v4 (@theme, @utility, @apply, @custom-variant).
+  // Dengan ekstensi Tailwind CSS IntelliSense, file .css dibaca sebagai Tailwind.
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  // cadangan kalau ekstensi belum terpasang: jangan tandai @theme dkk. sebagai error
+  "css.lint.unknownAtRules": "ignore",
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "tailwindCSS.experimental.classRegex": [["cn\\(([^)]*)\\)", "'([^']*)'"]]
+}

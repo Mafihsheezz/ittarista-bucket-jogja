@@ -127,7 +127,7 @@ export default function RakitBuket() {
   }
 
   const detailStep = (n: number) => (
-    <section id="step-detail" className="scroll-mt-28 pt-lg lg:pt-[28px]">
+    <section id="step-detail" className="scroll-mt-28 pt-lg lg:pt-7">
       <div className="flex flex-col gap-md rounded-2xl border border-border bg-surface p-md lg:p-lg">
         <h2 className="flex items-center gap-sm font-h3 text-body-lg font-bold text-text lg:text-h3 lg:font-semibold">
           <span className="flex size-6 items-center justify-center rounded-full bg-text font-label text-label text-surface lg:size-7">
@@ -161,7 +161,7 @@ export default function RakitBuket() {
             </span>
           </div>
           {s?.allow_pickup !== false && (
-            <div className="order-last flex flex-col gap-xs lg:order-none">
+            <div className="order-last flex flex-col gap-xs lg:order-0">
               <span className="font-label text-label text-text">Pengiriman</span>
               <Segmented
                 value={delivery}
@@ -243,7 +243,7 @@ export default function RakitBuket() {
 
       <div
         id="rakit"
-        className="mx-auto grid w-full max-w-[1200px] scroll-mt-24 gap-xl px-md pt-lg pb-[150px] lg:grid-cols-[660fr_462fr] lg:gap-[34px] lg:px-lg lg:pt-[32px] lg:pb-2xl"
+        className="mx-auto grid w-full max-w-300 scroll-mt-24 gap-xl px-md pt-lg pb-37.5 lg:grid-cols-[660fr_462fr] lg:gap-8.5 lg:px-lg lg:pt-[32px] lg:pb-2xl"
       >
         <div className="min-w-0">
           <Step n={1} title="Pilih jenis buket">

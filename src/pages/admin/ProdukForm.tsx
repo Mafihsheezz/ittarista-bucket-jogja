@@ -652,7 +652,7 @@ export default function ProdukForm() {
                   </button>
                 </div>
                 <div className="overflow-x-auto rounded-xl border border-border">
-                  <div className="grid min-w-[520px] grid-cols-[100px_1fr_140px_40px] gap-3 border-b border-border bg-neutral px-3 py-2 text-[11px] font-semibold text-text-muted">
+                  <div className="grid min-w-130 grid-cols-[100px_1fr_140px_40px] gap-3 border-b border-border bg-neutral px-3 py-2 text-[11px] font-semibold text-text-muted">
                     <span>Tangkai</span>
                     <span>Finishing</span>
                     <span>Harga</span>
@@ -661,7 +661,7 @@ export default function ProdukForm() {
                   {options.map((o, i) => (
                     <div
                       key={i}
-                      className="grid min-w-[520px] grid-cols-[100px_1fr_140px_40px] items-center gap-3 px-3 py-2"
+                      className="grid min-w-130 grid-cols-[100px_1fr_140px_40px] items-center gap-3 px-3 py-2"
                     >
                       <input
                         className="input py-2"
@@ -759,7 +759,7 @@ export default function ProdukForm() {
                     key={im.id}
                     className="group relative overflow-hidden rounded-xl border border-border"
                   >
-                    <img src={im.url} alt="" className="aspect-[187/128] w-full object-cover" />
+                    <img src={im.url} alt="" className="aspect-187/128 w-full object-cover" />
                     {i === 0 && (
                       <span className="absolute top-2 left-2 rounded-md bg-surface/95 px-2 py-0.5 text-[10px] font-bold text-primary">
                         Foto utama
@@ -836,7 +836,7 @@ export default function ProdukForm() {
       </div>
 
       {/* bilah simpan */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface/95 backdrop-blur lg:left-[260px]">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface/95 backdrop-blur lg:left-65">
         <div className="flex flex-wrap items-center gap-4 px-md py-3 lg:px-8">
           {pid && p.slug && (
             <a

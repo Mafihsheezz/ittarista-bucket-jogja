@@ -92,7 +92,7 @@ export default function Tambahan() {
   }
 
   return (
-    <div className="max-w-[960px]">
+    <div className="max-w-240">
       <AdminHeader
         title="Tambahan Aksesoris"
         desc="Atur opsi tambahan yang bisa dipilih pelanggan saat memesan buket"

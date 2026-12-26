@@ -29,7 +29,7 @@ export function PinkHeader({
       <div
         className={cn(
           'mx-auto flex flex-col gap-xs px-md lg:px-lg',
-          narrow ? 'max-w-[900px]' : 'max-w-[1200px]',
+          narrow ? 'max-w-225' : 'max-w-300',
         )}
       >
         <Breadcrumb
@@ -69,7 +69,7 @@ export function BlueCta({
         data-reveal
         className={cn(
           'mx-auto flex flex-col gap-md px-md text-center lg:flex-row lg:items-center lg:justify-between lg:gap-lg lg:px-lg lg:text-left',
-          narrow ? 'max-w-[900px]' : 'max-w-[1200px]',
+          narrow ? 'max-w-225' : 'max-w-300',
         )}
       >
         <div className="flex flex-col gap-xs">

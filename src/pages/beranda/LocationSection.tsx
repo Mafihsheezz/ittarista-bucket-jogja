@@ -34,7 +34,7 @@ export function LocationSection() {
         </Link>
       </div>
       <div className="flex flex-col gap-md md:grid md:grid-cols-12 md:items-center md:gap-lg lg:gap-xl">
-        <div className="h-[220px] md:col-span-7 md:h-[300px] lg:h-[320px]">
+        <div className="h-55 md:col-span-7 md:h-75 lg:h-80">
           <MapEmbed radiusKm={radius} />
         </div>
         <div className="flex flex-col gap-sm md:col-span-5 lg:gap-lg">

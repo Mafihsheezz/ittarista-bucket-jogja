@@ -18,7 +18,7 @@ export function AddedToast() {
     <div
       key={last.at}
       role="status"
-      className="fixed inset-x-4 top-[68px] z-50 mx-auto flex max-w-[380px] animate-slide-down items-center gap-sm rounded-lg border border-border bg-surface p-2 pr-3 shadow-[0_12px_32px_rgba(45,49,66,0.16)] lg:top-[92px] lg:right-6 lg:left-auto lg:mx-0"
+      className="fixed inset-x-4 top-17 z-50 mx-auto flex max-w-95 animate-slide-down items-center gap-sm rounded-lg border border-border bg-surface p-2 pr-3 shadow-[0_12px_32px_rgba(45,49,66,0.16)] lg:top-23 lg:right-6 lg:left-auto lg:mx-0"
     >
       {last.image ? (
         <img src={last.image} alt="" className="size-11 shrink-0 rounded-md object-cover" />

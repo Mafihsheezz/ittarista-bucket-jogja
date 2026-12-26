@@ -38,7 +38,7 @@ function Notice({
 }) {
   return (
     <div className="grid min-h-dvh place-items-center bg-neutral p-lg text-center">
-      <div className="max-w-[448px] rounded-2xl border border-border bg-surface p-xl">
+      <div className="max-w-112 rounded-2xl border border-border bg-surface p-xl">
         <img src="/logo.png" alt="Ittarista" className="mx-auto mb-md h-10 w-28 object-cover" />
         <h1 className="font-h3 text-h3 text-text">{title}</h1>
         <p className="mt-sm font-body text-body-sm text-text-muted">{children}</p>
@@ -159,7 +159,7 @@ export default function AdminLayout() {
   return (
     <div className="min-h-dvh bg-neutral lg:flex">
       <Seo title={`Admin ${titleFor(loc.pathname)}`} noindex />
-      <aside className="sticky top-0 hidden h-dvh w-[260px] shrink-0 border-r border-border bg-surface lg:block">
+      <aside className="sticky top-0 hidden h-dvh w-65 shrink-0 border-r border-border bg-surface lg:block">
         {side}
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
@@ -201,7 +201,7 @@ export default function AdminLayout() {
           </div>
         </header>
         <main className="min-w-0 flex-1 p-md lg:p-8">
-          <div className="mx-auto w-full max-w-[1100px] lg:mx-0">
+          <div className="mx-auto w-full max-w-275 lg:mx-0">
             <HeaderSlot.Provider value={slotCtx}>
               <Outlet />
             </HeaderSlot.Provider>
@@ -222,7 +222,7 @@ export default function AdminLayout() {
             className="absolute inset-0 bg-text/40"
             onClick={() => setOpen(false)}
           />
-          <aside className="absolute top-0 left-0 h-full w-[280px] bg-surface">
+          <aside className="absolute top-0 left-0 h-full w-70 bg-surface">
             <button
               type="button"
               aria-label="Tutup"

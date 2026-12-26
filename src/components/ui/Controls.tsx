@@ -30,7 +30,7 @@ export function Accordion({
                 type="button"
                 aria-expanded={on}
                 onClick={() => setOpen(on ? null : i)}
-                className="flex w-full items-center justify-between gap-md px-md py-md text-left font-body text-body-sm font-semibold text-text lg:px-lg lg:py-[18px] lg:text-body-md"
+                className="flex w-full items-center justify-between gap-md px-md py-md text-left font-body text-body-sm font-semibold text-text lg:px-lg lg:py-4.5 lg:text-body-md"
               >
                 {it.q}
                 <Icon
@@ -77,7 +77,7 @@ export function Chip({
       aria-pressed={active}
       className={cn(
         'inline-flex shrink-0 items-center justify-center rounded-full border font-body text-body-sm font-semibold transition-colors',
-        'h-9 px-md lg:h-10 lg:px-[17px]',
+        'h-9 px-md lg:h-10 lg:px-4.25',
         active
           ? tone === 'blue'
             ? 'border-primary bg-primary text-surface'

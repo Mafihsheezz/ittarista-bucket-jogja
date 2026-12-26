@@ -45,7 +45,7 @@ export function InfoList({ p, mobile }: { p: { description: string | null }; mob
             type="button"
             aria-expanded={open === i}
             onClick={() => setOpen(open === i ? null : i)}
-            className="flex w-full items-center justify-between py-md text-left font-body text-body-sm font-semibold text-text lg:py-[18px] lg:text-body-md"
+            className="flex w-full items-center justify-between py-md text-left font-body text-body-sm font-semibold text-text lg:py-4.5 lg:text-body-md"
           >
             {it.t}
             <Icon

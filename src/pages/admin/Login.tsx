@@ -10,17 +10,17 @@ export function AuthShell({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-dvh bg-neutral lg:grid-cols-[640fr_800fr]">
       <div className="hidden flex-col items-center justify-center bg-secondary-soft px-2xl text-center lg:flex">
-        <div className="relative flex h-[360px] w-[290px] items-end justify-center rounded-t-full rounded-b-3xl bg-secondary">
+        <div className="relative flex h-90 w-72.5 items-end justify-center rounded-t-full rounded-b-3xl bg-secondary">
           <img
             src="/demo/hero-beranda.webp"
             alt=""
-            className="h-[340px] w-[270px] rounded-t-full rounded-b-3xl object-cover"
+            className="h-85 w-67.5 rounded-t-full rounded-b-3xl object-cover"
           />
         </div>
-        <h2 className="mt-xl max-w-[440px] font-display text-[30px] leading-tight font-bold text-text">
+        <h2 className="mt-xl max-w-110 font-display text-[30px] leading-tight font-bold text-text">
           Kelola katalog Ittarista dengan mudah
         </h2>
-        <p className="mt-md max-w-[420px] font-body text-body-sm text-text-muted">
+        <p className="mt-md max-w-105 font-body text-body-sm text-text-muted">
           Atur stok produk, update harga, dan pantau status pengiriman toko dari satu dashboard.
         </p>
       </div>
@@ -47,7 +47,7 @@ export function AuthCard({
   children: ReactNode
 }) {
   return (
-    <div className="w-full max-w-[448px] rounded-2xl border border-border bg-surface p-lg shadow-[0_8px_30px_rgba(45,49,66,0.06)] lg:p-xl">
+    <div className="w-full max-w-112 rounded-2xl border border-border bg-surface p-lg shadow-[0_8px_30px_rgba(45,49,66,0.06)] lg:p-xl">
       <div className="mb-lg flex items-center gap-3">
         <img
           src="/logo.png"

@@ -47,7 +47,7 @@ export function ProductCards({
                 <p className="mt-1 text-sm font-semibold text-primary">{priceLabel(p)}</p>
               </div>
             </div>
-            <div className="flex items-center justify-between gap-2 py-2 pr-2 pl-[88px]">
+            <div className="flex items-center justify-between gap-2 py-2 pr-2 pl-22">
               <StatusSelect product={p} onChange={(s) => actions.onStatus(p.id, s)} />
               <ProductActions product={p} onRemove={() => actions.onRemove(p)} />
             </div>

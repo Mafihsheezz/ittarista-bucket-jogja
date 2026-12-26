@@ -28,7 +28,7 @@ export function JenisPicker({ value, onChange }: { value: Jenis; onChange: (j: J
             <img
               src={j.img}
               alt=""
-              className="aspect-[4/3] w-full rounded-xl object-cover lg:aspect-square lg:size-[48px]"
+              className="aspect-4/3 w-full rounded-xl object-cover lg:aspect-square lg:size-[48px]"
             />
             <span className="min-w-0">
               <span className="block font-body text-body-sm font-bold text-text lg:text-[15px]">

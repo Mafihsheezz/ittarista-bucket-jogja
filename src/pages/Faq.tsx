@@ -27,7 +27,7 @@ export function Faq() {
         description="Jawaban untuk pertanyaan yang sering ditanyakan: same-day, ongkir, pembayaran, custom, dan lainnya."
       />
       <PinkHeader crumb="FAQ" title="Pertanyaan yang Sering Ditanyakan" narrow>
-        <label className="relative mt-sm max-w-[520px]">
+        <label className="relative mt-sm max-w-130">
           <span className="sr-only">Cari pertanyaan</span>
           <Icon
             name="search"
@@ -42,7 +42,7 @@ export function Faq() {
           />
         </label>
       </PinkHeader>
-      <div className="mx-auto flex w-full max-w-[900px] flex-col gap-lg px-md py-xl lg:gap-xl lg:px-lg lg:py-2xl">
+      <div className="mx-auto flex w-full max-w-225 flex-col gap-lg px-md py-xl lg:gap-xl lg:px-lg lg:py-2xl">
         <div className="no-scrollbar -mx-md flex gap-sm overflow-x-auto px-md lg:mx-0 lg:flex-wrap lg:px-0">
           {topics.map((t) => (
             <button

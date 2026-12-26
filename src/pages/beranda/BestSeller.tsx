@@ -14,9 +14,9 @@ export function BestSeller() {
         <div className={wrap}>
           <Skeleton className="h-8 w-40" />
         </div>
-        <div className="mx-auto flex w-full max-w-[1200px] gap-md overflow-hidden px-md lg:gap-lg lg:px-lg">
+        <div className="mx-auto flex w-full max-w-300 gap-md overflow-hidden px-md lg:gap-lg lg:px-lg">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="w-[220px] shrink-0 lg:w-[290px]">
+            <div key={i} className="w-55 shrink-0 lg:w-72.5">
               <ProductCardSkeleton variant="rail" />
             </div>
           ))}
@@ -41,7 +41,7 @@ export function BestSeller() {
           Lihat semua
         </Link>
       </div>
-      <div className="mx-auto w-full max-w-[1200px] lg:px-lg">
+      <div className="mx-auto w-full max-w-300 lg:px-lg">
         <div
           ref={rail}
           className="no-scrollbar flex snap-x gap-md overflow-x-auto px-md pb-sm lg:gap-lg lg:px-0"
@@ -51,7 +51,7 @@ export function BestSeller() {
               key={p.id}
               data-reveal
               style={{ '--i': i } as CSSProperties}
-              className="w-[220px] shrink-0 snap-start pt-1 lg:w-[290px]"
+              className="w-55 shrink-0 snap-start pt-1 lg:w-72.5"
             >
               <ProductCard p={p} i={i} />
             </div>

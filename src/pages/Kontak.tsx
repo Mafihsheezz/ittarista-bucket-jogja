@@ -107,12 +107,12 @@ export function Kontak() {
             </div>
           </div>
         ))}
-        <div className="mt-sm h-[240px] md:col-span-2 md:h-[300px]">
+        <div className="mt-sm h-60 md:col-span-2 md:h-75">
           <MapEmbed radiusKm={radius} />
         </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-xl px-md pb-xl lg:gap-[48px] lg:px-lg lg:py-[48px]">
+      <div className="mx-auto flex w-full max-w-300 flex-col gap-xl px-md pb-xl lg:gap-[48px] lg:px-lg lg:py-[48px]">
         {/* tentang */}
         <section
           data-reveal
@@ -122,7 +122,7 @@ export function Kontak() {
             left="/foto/galeri-a.webp"
             right="/foto/galeri-g.webp"
             alt="Buket boneka wisuda buatan workshop Ittarista"
-            className="aspect-[461/380] pb-[6%]"
+            className="aspect-461/380 pb-[6%]"
           />
           <div className="flex flex-col gap-md">
             <h2 className="font-h2 text-[24px] font-bold text-text lg:text-[28px]">
@@ -213,7 +213,7 @@ export function Kontak() {
           data-reveal
           className="hidden flex-col gap-lg lg:grid lg:grid-cols-[659fr_460fr] lg:items-center lg:gap-xl"
         >
-          <div className="h-[220px] lg:h-[340px]">
+          <div className="h-55 lg:h-85">
             <MapEmbed radiusKm={radius} />
           </div>
           <div className="flex flex-col gap-md">
@@ -239,7 +239,7 @@ export function Kontak() {
         {s?.allow_pickup !== false && (
           <section
             data-reveal
-            className="hidden flex-col gap-md rounded-[24px] bg-primary-soft p-lg lg:flex lg:flex-row lg:items-center lg:justify-between lg:px-xl lg:py-[30px]"
+            className="hidden flex-col gap-md rounded-[24px] bg-primary-soft p-lg lg:flex lg:flex-row lg:items-center lg:justify-between lg:px-xl lg:py-7.5"
           >
             <div className="flex flex-col gap-xs">
               <h2 className="font-h3 text-h3 font-bold text-text">Ambil sendiri di workshop</h2>

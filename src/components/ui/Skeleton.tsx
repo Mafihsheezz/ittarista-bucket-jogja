@@ -13,7 +13,7 @@ export function ProductCardSkeleton({ variant = 'grid' }: { variant?: 'rail' | '
         className={cn(
           'w-full',
           variant === 'mini'
-            ? 'aspect-[327/287] rounded-[20px]'
+            ? 'aspect-327/287 rounded-[20px]'
             : 'aspect-square rounded-[20px] lg:rounded-[28px]',
         )}
       />
@@ -33,7 +33,7 @@ export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
     <div
       role="status"
       aria-label="Memuat produk"
-      className="grid grid-cols-2 gap-x-md gap-y-lg md:grid-cols-3 md:gap-x-lg lg:grid-cols-4 lg:gap-x-xl lg:gap-y-[44px]"
+      className="grid grid-cols-2 gap-x-md gap-y-lg md:grid-cols-3 md:gap-x-lg lg:grid-cols-4 lg:gap-x-xl lg:gap-y-11"
     >
       {Array.from({ length: count }, (_, i) => (
         <ProductCardSkeleton key={i} />

@@ -105,7 +105,7 @@ export function Hero() {
   return (
     <section className="relative flex flex-1 items-center overflow-hidden pt-md pb-md lg:py-lg">
       <Petals />
-      <div className="relative mx-auto flex w-full max-w-[1200px] flex-col-reverse gap-lg px-md md:grid md:grid-cols-12 md:items-center md:gap-lg md:px-lg lg:gap-xl">
+      <div className="relative mx-auto flex w-full max-w-300 flex-col-reverse gap-lg px-md md:grid md:grid-cols-12 md:items-center md:gap-lg md:px-lg lg:gap-xl">
         <div className="flex flex-col gap-md md:col-span-6 lg:gap-[clamp(16px,3svh,24px)]">
           <h1 className="font-display text-[44px] leading-[1.05] font-extrabold tracking-tight text-text md:text-[clamp(44px,6.5vw,60px)] lg:text-[clamp(48px,10.5svh,80px)] lg:leading-none">
             {loading ? (
@@ -128,7 +128,7 @@ export function Hero() {
             )}
           </h1>
           <p
-            className="max-w-[460px] animate-fade-up font-body text-body-sm text-text-muted lg:text-body-lg"
+            className="max-w-115 animate-fade-up font-body text-body-sm text-text-muted lg:text-body-lg"
             style={{ animationDelay: `${0.2 + words.length * 0.07}s` }}
           >
             {sub}

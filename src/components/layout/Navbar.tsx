@@ -89,7 +89,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-30 animate-slide-down border-b border-border bg-neutral/95 backdrop-blur-sm">
       {/* desktop */}
-      <div className="mx-auto hidden h-20 max-w-[1328px] items-center justify-between gap-lg px-lg lg:flex">
+      <div className="mx-auto hidden h-20 max-w-332 items-center justify-between gap-lg px-lg lg:flex">
         <Link
           to="/"
           aria-label="Beranda Ittarista Bucket Jogja"
@@ -157,7 +157,7 @@ export function Navbar() {
 
       {searching && (
         <form
-          className="mx-auto max-w-[1200px] animate-slide-down px-md pb-md lg:px-lg"
+          className="mx-auto max-w-300 animate-slide-down px-md pb-md lg:px-lg"
           role="search"
           onSubmit={(e) => {
             e.preventDefault()
@@ -194,7 +194,7 @@ export function Navbar() {
             className="absolute inset-0 animate-fade-in bg-text/40"
             onClick={() => setMenu(false)}
           />
-          <div className="absolute inset-x-0 top-0 animate-slide-down rounded-b-xl bg-surface px-[20px] pt-[18px] pb-lg shadow-[0_12px_32px_rgba(45,49,66,0.18)]">
+          <div className="absolute inset-x-0 top-0 animate-slide-down rounded-b-xl bg-surface px-5 pt-4.5 pb-lg shadow-[0_12px_32px_rgba(45,49,66,0.18)]">
             <div className="mb-sm flex items-center justify-between pl-3">
               <span className="font-body text-[18px] font-bold text-[#233551]">Menu</span>
               <button
@@ -215,7 +215,7 @@ export function Navbar() {
                   style={{ animationDelay: `${0.05 + i * 0.03}s` }}
                   className={({ isActive }) =>
                     cn(
-                      'flex h-[46px] animate-fade-up items-center rounded-md px-3 font-body text-[15px] font-medium',
+                      'flex h-11.5 animate-fade-up items-center rounded-md px-3 font-body text-[15px] font-medium',
                       isActive ? 'bg-primary-soft text-primary' : 'bg-[#F7F8FB] text-[#233551]',
                     )
                   }

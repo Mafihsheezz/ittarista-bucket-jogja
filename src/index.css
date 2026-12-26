@@ -425,7 +425,7 @@ html[data-scroll='up'] [data-reveal='fade']:not(.is-in) {
 
 /* utilitas lama untuk halaman admin */
 @utility container-page {
-  @apply mx-auto w-full max-w-[1200px] px-md lg:px-lg;
+  @apply mx-auto w-full max-w-300 px-md lg:px-lg;
 }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;

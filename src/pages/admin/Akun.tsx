@@ -71,7 +71,7 @@ export default function Akun() {
 
   const card = cn(aCard, 'p-6')
   return (
-    <div className="max-w-[610px]">
+    <div className="max-w-152.5">
       <div className="flex flex-col gap-5">
         <section className={card}>
           <h2 className="mb-4 text-base font-bold text-text">Profil</h2>

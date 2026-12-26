@@ -39,7 +39,7 @@ export function FloatingButtons() {
         target="_blank"
         rel="noreferrer"
         aria-label="Chat admin via WhatsApp"
-        className="press relative flex size-[52px] items-center justify-center rounded-full bg-whatsapp text-surface shadow-[0_4px_16px_rgba(63,95,143,0.22)] lg:size-14"
+        className="press relative flex size-13 items-center justify-center rounded-full bg-whatsapp text-surface shadow-[0_4px_16px_rgba(63,95,143,0.22)] lg:size-14"
       >
         <span
           className="absolute inset-0 animate-ping-soft rounded-full bg-whatsapp"

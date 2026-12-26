@@ -80,10 +80,10 @@ export default function Katalog() {
 
       <KatalogHero crumbs={crumbs} title={title} subtitle={sub} photo={hero} />
 
-      <div id="daftar" className="mx-auto w-full max-w-[1328px] scroll-mt-24 lg:px-lg">
+      <div id="daftar" className="mx-auto w-full max-w-332 scroll-mt-24 lg:px-lg">
         <h2 className="sr-only">Daftar buket</h2>
         {/* kategori + filter */}
-        <div className="flex flex-col gap-sm pt-md lg:flex-row lg:items-center lg:justify-between lg:gap-lg lg:border-b lg:border-border lg:pt-16 lg:pb-[20px]">
+        <div className="flex flex-col gap-sm pt-md lg:flex-row lg:items-center lg:justify-between lg:gap-lg lg:border-b lg:border-border lg:pt-16 lg:pb-5">
           <div className="no-scrollbar flex gap-sm overflow-x-auto px-md lg:flex-wrap lg:px-0">
             <Chip active={!kategori} onClick={() => goCat()}>
               Semua
@@ -118,7 +118,7 @@ export default function Katalog() {
             <button
               type="button"
               onClick={() => setPanel(true)}
-              className="inline-flex shrink-0 items-center gap-xs rounded-full border border-border bg-surface px-md py-2 font-body text-body-sm font-semibold text-primary hover:border-primary lg:h-10 lg:px-[22px]"
+              className="inline-flex shrink-0 items-center gap-xs rounded-full border border-border bg-surface px-md py-2 font-body text-body-sm font-semibold text-primary hover:border-primary lg:h-10 lg:px-5.5"
             >
               <Icon name="tune" className="text-[18px]" />
               <span className="lg:hidden">Filter</span>
@@ -161,7 +161,7 @@ export default function Katalog() {
           )}
         </div>
 
-        <div className="px-md pt-md pb-2xl lg:px-0 lg:pt-2xl lg:pb-[120px]">
+        <div className="px-md pt-md pb-2xl lg:px-0 lg:pt-2xl lg:pb-30">
           {isLoading ? (
             <ProductGridSkeleton />
           ) : error ? (
@@ -189,7 +189,7 @@ export default function Katalog() {
             />
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-x-md gap-y-lg md:grid-cols-3 md:gap-x-lg lg:grid-cols-4 lg:gap-x-xl lg:gap-y-[44px]">
+              <div className="grid grid-cols-2 gap-x-md gap-y-lg md:grid-cols-3 md:gap-x-lg lg:grid-cols-4 lg:gap-x-xl lg:gap-y-11">
                 {visible.map((p, i) => (
                   <Fragment key={p.id}>
                     {plain && i === 6 && <RakitCard />}
@@ -230,7 +230,7 @@ export default function Katalog() {
             className="absolute inset-0 bg-text/40"
             onClick={() => setPanel(false)}
           />
-          <div className="absolute right-0 bottom-0 flex w-full flex-col rounded-t-xl bg-surface p-lg lg:top-0 lg:w-[400px] lg:rounded-none">
+          <div className="absolute right-0 bottom-0 flex w-full flex-col rounded-t-xl bg-surface p-lg lg:top-0 lg:w-100 lg:rounded-none">
             <div className="mb-lg flex items-center justify-between">
               <h2 className="font-h3 text-h3 text-text">Filter & Urutkan</h2>
               <button

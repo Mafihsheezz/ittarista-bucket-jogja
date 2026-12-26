@@ -40,7 +40,7 @@ export function CaraPemesanan() {
         title="Cara Pemesanan"
         sub="Pesan buket cukup lewat website dan WhatsApp."
       />
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-xl px-md py-xl lg:gap-2xl lg:px-lg lg:py-2xl">
+      <div className="mx-auto flex w-full max-w-300 flex-col gap-xl px-md py-xl lg:gap-2xl lg:px-lg lg:py-2xl">
         <section data-reveal className="relative pt-sm">
           <div
             className="pointer-events-none absolute top-7 right-[10%] left-[10%] z-0 hidden h-12 lg:block"
@@ -56,7 +56,7 @@ export function CaraPemesanan() {
             </svg>
           </div>
           <span
-            className="absolute top-10 bottom-6 left-[27px] w-0.5 rounded-full bg-secondary lg:hidden"
+            className="absolute top-10 bottom-6 left-6.75 w-0.5 rounded-full bg-secondary lg:hidden"
             aria-hidden="true"
           />
           <ol className="relative z-10 flex flex-col gap-lg lg:grid lg:grid-cols-4 lg:gap-xl">

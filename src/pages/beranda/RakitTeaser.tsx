@@ -9,13 +9,13 @@ export function RakitTeaser() {
       aria-labelledby="rakit-heading"
       className="overflow-hidden bg-primary py-xl text-surface lg:py-2xl"
     >
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-lg px-md md:grid md:grid-cols-12 md:items-center md:gap-lg md:px-lg lg:gap-xl">
+      <div className="mx-auto flex max-w-300 flex-col gap-lg px-md md:grid md:grid-cols-12 md:items-center md:gap-lg md:px-lg lg:gap-xl">
         <div data-reveal="zoom" className="flex justify-center md:col-span-5">
           <img
             src={img}
             alt="Buket satin rakitan sendiri"
             loading="lazy"
-            className="size-[256px] animate-float rounded-[28px] object-cover md:size-[280px] lg:size-[420px]"
+            className="size-64 animate-float rounded-[28px] object-cover md:size-70 lg:size-105"
           />
         </div>
         <div
@@ -38,7 +38,7 @@ export function RakitTeaser() {
               <span className="lg:hidden">Mulai </span>Rp35.000 / 3 tangkai
             </span>
           </p>
-          <p className="max-w-[576px] font-body text-body-sm text-surface/90 lg:text-body-md">
+          <p className="max-w-144 font-body text-body-sm text-surface/90 lg:text-body-md">
             Pilih jumlah tangkai dari 3 sampai 40 tangkai, tentukan finishing gliter atau
             non-gliter, lalu tambahkan kupu-kupu, LED, atau tulle salju.
           </p>
@@ -49,7 +49,7 @@ export function RakitTeaser() {
             >
               <Icon
                 name="auto_awesome"
-                className="hidden text-[18px] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[20deg] lg:inline-block"
+                className="hidden text-[18px] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-20 lg:inline-block"
               />
               <span>Mulai Rakit</span>
             </Link>
