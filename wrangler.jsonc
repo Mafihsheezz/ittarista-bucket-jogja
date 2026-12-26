@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers (static assets) — website statis, request ke file statis gratis & tanpa batas
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ittarista-bucket-jogja",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // semua route (/produk/..., /admin/...) diarahkan ke index.html supaya tidak 404 saat di-refresh
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+/* Token desain dari file HIFI (Figma/Stitch) — Ittarista Bucket Jogja */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-h1: "Plus Jakarta Sans", sans-serif;
+  --font-h2: "Plus Jakarta Sans", sans-serif;
+  --font-h3: "Plus Jakarta Sans", sans-serif;
+  --font-price: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+
+  --color-primary: #3F5F8F;
+  --color-primary-brand: #6A86B0;
+  --color-primary-soft: #E3EAF5;
+  --color-secondary: #ED2690;
+  --color-secondary-deep: #C81A74;
+  --color-secondary-soft: #FDE5F2;
+  --color-neutral: #FFFDFB;
+  --color-surface: #FFFFFF;
+  --color-text: #2D3142;
+  --color-text-muted: #6A6D7D;
+  --color-border: #E6E8F0;
+  --color-success: #418365;
+  --color-warning: #967034;
+  --color-danger: #C54F61;
+  --color-whatsapp: #25D366;
+
+  /* alias lama (dipakai beberapa komponen) */
+  --color-primary-dark: #2F4870;
+  --color-accent: #ED2690;
+  --color-accent-deep: #C81A74;
+  --color-accent-soft: #FDE5F2;
+  --color-ink: #2D3142;
+  --color-muted: #6A6D7D;
+  --color-line: #E6E8F0;
+  --color-wa: #25D366;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 72px;
+
+  --text-display: 48px;
+  --text-display--line-height: 1.15;
+  --text-display--letter-spacing: -0.5px;
+  --text-display--font-weight: 800;
+  --text-h1: 36px;
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.4px;
+  --text-h1--font-weight: 700;
+  --text-h2: 28px;
+  --text-h2--line-height: 1.25;
+  --text-h2--letter-spacing: -0.2px;
+  --text-h2--font-weight: 700;
+  --text-h3: 20px;
+  --text-h3--line-height: 1.35;
+  --text-h3--font-weight: 600;
+  --text-display-mobile: 34px;
+  --text-display-mobile--line-height: 1.15;
+  --text-display-mobile--letter-spacing: -0.4px;
+  --text-display-mobile--font-weight: 800;
+  --text-h1-mobile: 28px;
+  --text-h1-mobile--line-height: 1.2;
+  --text-h1-mobile--font-weight: 700;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.6;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.6;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.5;
+  --text-price: 18px;
+  --text-price--line-height: 1.3;
+  --text-price--font-weight: 700;
+  --text-label: 12px;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.6px;
+  --text-label--font-weight: 600;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-neutral text-text font-body antialiased; }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* utilitas lama untuk halaman admin */
+@utility container-page { @apply mx-auto w-full max-w-[1200px] px-md lg:px-lg; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+@utility btn-primary { @apply btn bg-primary text-white hover:bg-primary-dark; }
+@utility btn-pink { @apply btn bg-secondary-deep text-white hover:bg-[#A9155F]; }
+@utility btn-outline { @apply btn border border-border bg-surface text-text hover:border-primary hover:text-primary; }
+@utility btn-wa { @apply btn bg-whatsapp text-text hover:brightness-95; }
+@utility input { @apply w-full rounded-full border border-border bg-surface px-4 py-2.5 text-sm text-text placeholder:text-text-muted/70 focus:border-primary focus:ring-0 focus:outline-none; }
+@utility label { @apply mb-1.5 block text-sm font-semibold text-text; }
+textarea.input { border-radius: 16px; }
+@utility h-section { @apply text-2xl font-bold md:text-[28px] md:leading-[35px]; }

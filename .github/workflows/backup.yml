@@ -1,0 +1,23 @@
+# Paket gratis Supabase tidak punya backup otomatis.
+# Workflow ini membuat backup database tiap minggu dan menyimpannya sebagai artifact (90 hari).
+name: Supabase weekly backup
+on:
+  schedule:
+    - cron: '41 19 * * 6'    # Minggu 02.41 WIB
+  workflow_dispatch:
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dump database
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          mkdir -p backup
+          docker run --rm -e DB_URL postgres:17 sh -c 'pg_dump "$DB_URL" --schema=public --no-owner --no-privileges' > backup/ittarista-$(date +%F).sql
+          ls -la backup
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup-${{ github.run_id }}
+          path: backup/
+          retention-days: 90
