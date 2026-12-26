@@ -5,7 +5,7 @@ import { cn, rupiah, todayISO } from '@/lib/format'
 import { customRequestMessage, singleOrderMessage, waLink } from '@/lib/wa'
 import type { BuilderOption, Finish } from '@/lib/types'
 import { useCart, type CartItem } from '@/store/cart'
-import { Breadcrumb, Icon, OptionButton, Segmented, Seo, Skeleton, WhatsAppIcon, fieldArea } from '@/components/ui'
+import { Breadcrumb, Icon, OptionButton, PhotoPair, Segmented, Seo, Skeleton, WhatsAppIcon, fieldArea } from '@/components/ui'
 import { minOrderDate } from '@/components/ui/OrderFields'
 
 type Jenis = 'satin' | 'skripsi' | 'custom'
@@ -97,7 +97,7 @@ export default function RakitBuket() {
   const minDate = minOrderDate(s, { ready: true })
   const slots = s?.delivery_slots ?? DEFAULT_SLOTS
   const cutoff = (s?.cutoff_time ?? '14:00').slice(0, 5).replace(':', '.')
-  const heroImg = hero?.[0]?.image_desktop || '/demo/hero-rakit.webp'
+  const heroImg = hero?.[0]?.image_desktop
   const jenisInfo = JENIS.find((j) => j.id === jenis)!
   const summary = jenis === 'custom' ? `Custom${custom.kind ? ` · ${custom.kind}` : ''}` : `${jenisInfo.name}${f ? ` · ${FINISH_LABEL[f]}` : ''}${opt ? ` · ${opt.stems} tangkai` : ''}`
 
@@ -181,41 +181,38 @@ export default function RakitBuket() {
       <Seo title="Rakit Buket" description="Rakit buket satin atau skripsi sendiri, harga langsung muncul. Atau pilih Custom lainnya." />
 
       {/* hero desktop */}
-      <section className="hidden border-b border-border lg:block">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-12 items-center gap-xl px-lg py-[52px]">
-          <div className="col-span-6 flex animate-fade-up flex-col">
+      {/* hero: HP teks lalu foto, tablet & desktop dua kolom */}
+      <section className="border-b border-border">
+        <div className="mx-auto grid max-w-[1200px] gap-lg px-md pb-xl pt-md md:grid-cols-12 md:items-center md:px-lg md:py-xl lg:gap-xl lg:py-[52px]">
+          <div className="flex animate-fade-up flex-col md:col-span-6">
             <Breadcrumb items={[{ to: '/', label: 'Beranda' }, { label: 'Rakit Buket' }]} />
-            <h1 className="mt-md font-display text-[48px] font-extrabold leading-[1.15] tracking-tight text-text">Rakit Buket Sesuai Keinginanmu</h1>
-            <p className="mt-md max-w-[500px] font-body text-body-md text-text-muted">Pilih jenis, jumlah tangkai, dan tambahan, harga langsung muncul. Mau yang beda? Pilih Custom lainnya.</p>
-            <p className="mt-md flex gap-lg font-body text-body-sm font-semibold text-text"><span>Harga otomatis</span><span>Bisa same-day</span><span>Kartu ucapan gratis</span></p>
-            <div className="mt-lg flex items-center gap-lg">
+            <h1 className="mt-xs font-display text-[30px] md:mt-md md:text-[38px] lg:text-[48px] font-extrabold leading-[1.15] tracking-tight text-text">Rakit Buket Sesuai Keinginanmu</h1>
+            <p className="mt-xs max-w-[500px] font-body text-body-sm text-text-muted md:mt-md md:text-body-md">Pilih jenis, jumlah tangkai, dan tambahan, harga langsung muncul. Mau yang beda? Pilih Custom lainnya.</p>
+            <p className="mt-md hidden gap-lg font-body text-body-sm font-semibold text-text lg:flex"><span>Harga otomatis</span><span>Bisa same-day</span><span>Kartu ucapan gratis</span></p>
+            <div className="mt-lg hidden flex-wrap items-center gap-x-lg gap-y-sm md:flex">
               <a href="#rakit" className="inline-flex items-center rounded-full bg-primary px-xl py-3 font-body text-body-sm font-semibold text-surface hover:opacity-90">Mulai Rakit</a>
               <Link to="/galeri" className="font-body text-body-sm font-semibold text-primary hover:underline">Lihat contoh di Galeri</Link>
             </div>
           </div>
-          <div className="col-span-6 animate-[scale-in_0.8s_var(--ease-soft)_0.2s_both]">
+          <div className="mx-auto w-full max-w-[440px] animate-[scale-in_0.8s_var(--ease-soft)_0.2s_both] md:col-span-6 md:max-w-none">
             <div className="relative ml-auto max-w-[556px] pl-md pt-md">
               <div className="absolute inset-0 bottom-md right-md rounded-[32px] bg-primary-soft" aria-hidden="true" />
-              <img src={heroImg} alt="Buket satin rakitan Ittarista" fetchPriority="high" className="relative aspect-[538/358] w-full rounded-[28px] object-cover" />
+              {heroImg
+                ? <img src={heroImg} alt="Buket satin rakitan Ittarista" fetchPriority="high" className="relative aspect-[538/358] w-full rounded-[28px] object-cover" />
+                : <PhotoPair eager left="/foto/bunga-pastel-mix.webp" right="/foto/boneka-mawar-biru.webp" alt="Buket rakitan Ittarista dengan bunga pastel dan mawar biru" className="relative aspect-[538/400] pb-[6%]" />}
               <span className="absolute right-md top-[40px] animate-float rounded-full bg-surface px-md py-1.5 font-body text-body-sm font-bold text-text shadow">Mulai Rp35.000</span>
             </div>
           </div>
         </div>
       </section>
-      {/* header mobile */}
-      <section className="bg-secondary-soft px-md pb-lg pt-md lg:hidden">
-        <Breadcrumb items={[{ to: '/', label: 'Beranda' }, { label: 'Rakit Buket' }]} className="mb-xs text-label font-semibold" />
-        <h1 className="font-h1 text-h1-mobile text-text">Rakit Buket Sendiri</h1>
-        <p className="mt-xs font-body text-body-sm text-text-muted">Pilih jenis, jumlah tangkai, dan tambahan. Harga langsung terhitung.</p>
-      </section>
 
       <div id="rakit" className="mx-auto grid w-full max-w-[1200px] scroll-mt-24 gap-xl px-md pb-[150px] pt-lg lg:grid-cols-[660fr_462fr] lg:gap-[34px] lg:px-lg lg:pb-2xl lg:pt-[32px]">
         <div className="min-w-0">
           <Step n={1} title="Pilih jenis buket">
-            <div className="no-scrollbar -mx-md flex gap-sm overflow-x-auto px-md lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-md lg:px-0">
+            <div className="no-scrollbar -mx-md flex gap-sm overflow-x-auto px-md md:mx-0 md:grid md:grid-cols-3 md:gap-md md:px-0">
               {JENIS.map((j) => (
                 <button key={j.id} type="button" onClick={() => setJenis(j.id)} aria-pressed={jenis === j.id}
-                  className={cn('flex w-[44%] shrink-0 flex-col gap-sm rounded-[16px] border bg-surface p-sm text-left transition-colors lg:w-auto lg:flex-row lg:items-center lg:gap-sm',
+                  className={cn('flex w-[44%] shrink-0 flex-col gap-sm rounded-[16px] border bg-surface p-sm text-left transition-colors md:w-auto lg:flex-row lg:items-center lg:gap-sm',
                     jenis === j.id ? 'border-2 border-secondary bg-secondary-soft/60' : 'border-border hover:border-primary/40')}>
                   <img src={j.img} alt="" className="aspect-[4/3] w-full rounded-xl object-cover lg:size-[48px] lg:aspect-square" />
                   <span className="min-w-0">
@@ -243,7 +240,7 @@ export default function RakitBuket() {
               {[0, 1, 2].map((k) => (
                 <div key={k} className="flex flex-col gap-sm">
                   <Skeleton className="h-5 w-40" />
-                  <div className="grid grid-cols-3 gap-sm lg:grid-cols-5">{Array.from({ length: 5 }, (_, i) => <Skeleton key={i} className="h-12 rounded-lg" />)}</div>
+                  <div className="grid grid-cols-3 gap-sm md:grid-cols-4 lg:grid-cols-5">{Array.from({ length: 5 }, (_, i) => <Skeleton key={i} className="h-12 rounded-lg" />)}</div>
                 </div>
               ))}
             </div>
@@ -255,7 +252,7 @@ export default function RakitBuket() {
                 </div>
               </Step>
               <Step n={3} id="step-tangkai" title="Jumlah tangkai" right={<span className="font-label text-label font-normal text-text-muted">{f ? <><span className="hidden lg:inline">Harga varian </span>{FINISH_LABEL[f]}</> : ''}</span>}>
-                <div className="grid grid-cols-2 gap-sm lg:grid-cols-5">
+                <div className="grid grid-cols-2 gap-sm md:grid-cols-4 lg:grid-cols-5">
                   {forFinish.map((o) => (
                     <button key={o.id} type="button" onClick={() => setStems(o.stems)} aria-pressed={stems === o.stems}
                       className={cn('rounded-[14px] border bg-surface px-sm py-2 text-center lg:rounded-full', stems === o.stems ? 'border-2 border-secondary bg-secondary-soft/60' : 'border-border hover:border-primary/40')}>

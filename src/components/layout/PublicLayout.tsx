@@ -142,8 +142,8 @@ function Footer() {
   return (
     <footer className="mt-auto bg-primary text-surface">
       {/* desktop */}
-      <div className="hidden py-2xl lg:block">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-12 gap-xl px-xl">
+      <div className="hidden py-2xl md:block">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-12 gap-lg px-lg lg:gap-xl lg:px-xl">
           <div className="col-span-4 flex flex-col gap-md">
             <span className="inline-flex w-fit rounded-md bg-surface px-sm py-xs"><Logo className="h-10 w-28" /></span>
             <p className="font-body text-body-sm text-surface/90">Kanggotan, Pleret, Bantul, Yogyakarta</p>
@@ -170,13 +170,13 @@ function Footer() {
             <Link to="/kebijakan" className={link}>Kebijakan Pemesanan</Link>
           </div>
         </div>
-        <div className="mx-auto mt-lg max-w-[1248px] border-t border-surface/20 px-[56px] pt-lg">
+        <div className="mx-auto mt-lg max-w-[1248px] border-t border-surface/20 px-lg pt-lg lg:px-[56px]">
           <p className="font-label text-label text-surface/90">© {new Date().getFullYear()} Ittarista Bucket Jogja</p>
         </div>
       </div>
 
       {/* mobile */}
-      <div className="flex flex-col gap-lg px-md pb-[88px] pt-xl lg:hidden">
+      <div className="flex flex-col gap-lg px-md pb-[88px] pt-xl md:hidden">
         <div className="flex flex-col gap-sm">
           <span className="inline-flex w-fit rounded-md bg-surface px-sm py-xs"><Logo className="h-9 w-24" /></span>
           <p className="font-body text-body-sm text-surface/90">Kanggotan, Pleret, Bantul, Yogyakarta</p>

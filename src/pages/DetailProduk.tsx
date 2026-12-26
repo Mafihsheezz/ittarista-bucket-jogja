@@ -64,7 +64,7 @@ export default function DetailProduk() {
   if (isLoading) return (
     <div role="status" aria-label="Memuat produk" className="mx-auto w-full max-w-[1328px] px-md pb-2xl pt-md lg:px-lg lg:pt-lg">
       <Skeleton className="mb-md h-4 w-56 lg:mb-[40px]" />
-      <div className="flex flex-col gap-lg lg:grid lg:grid-cols-[720fr_496fr] lg:gap-[64px]">
+      <div className="flex flex-col gap-lg md:grid md:grid-cols-2 md:items-start md:gap-lg lg:grid-cols-[720fr_496fr] lg:gap-[64px]">
         <div className="flex flex-col gap-md">
           <Skeleton className="aspect-square w-full rounded-[24px] lg:aspect-[720/627]" />
           <div className="hidden gap-md lg:flex">{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="size-[145px] rounded-[16px]" />)}</div>
@@ -136,7 +136,7 @@ export default function DetailProduk() {
       <div className="mx-auto w-full max-w-[1328px] px-md pb-2xl pt-md lg:px-lg lg:pb-[120px] lg:pt-[28px]">
         <Breadcrumb items={crumbs} className="mb-md text-label font-semibold lg:mb-[40px] lg:text-body-sm lg:font-normal" />
 
-        <div className="flex animate-fade-up flex-col gap-lg lg:grid lg:grid-cols-[720fr_496fr] lg:gap-[64px]">
+        <div className="flex animate-fade-up flex-col gap-lg md:grid md:grid-cols-2 md:items-start md:gap-lg lg:grid-cols-[720fr_496fr] lg:gap-[64px]">
           {/* ---------- foto ---------- */}
           <div className="flex min-w-0 flex-col">
             {/* mobile: geser */}
@@ -324,8 +324,8 @@ export default function DetailProduk() {
         {!!related?.length && !soldOut && (
           <section data-reveal className="mt-2xl lg:mt-[88px]">
             <h2 className="mb-md font-h2 text-[24px] font-bold text-text lg:mb-lg lg:text-[24px]">Kamu mungkin suka</h2>
-            <div className="no-scrollbar -mx-md flex gap-md overflow-x-auto px-md lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-[28px] lg:px-0">
-              {related.map((r, i) => <div key={r.id} className="w-[200px] shrink-0 lg:w-auto"><ProductCard p={r} i={i + 1} variant="mini" /></div>)}
+            <div className="no-scrollbar -mx-md flex gap-md overflow-x-auto px-md md:mx-0 md:grid md:grid-cols-4 md:px-0 lg:gap-[28px]">
+              {related.map((r, i) => <div key={r.id} className="w-[200px] shrink-0 md:w-auto"><ProductCard p={r} i={i + 1} variant="mini" /></div>)}
             </div>
           </section>
         )}

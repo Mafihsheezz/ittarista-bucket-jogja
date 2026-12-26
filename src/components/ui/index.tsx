@@ -49,6 +49,17 @@ export function PageLoading() {
   )
 }
 
+/** Dua foto buket potret berdampingan; foto kanan sedikit turun supaya tidak kaku. */
+export function PhotoPair({ left, right, alt, className, eager }: { left: string; right: string; alt: string; className?: string; eager?: boolean }) {
+  const img = 'h-full w-full rounded-[24px] object-cover shadow-[0_14px_32px_rgba(45,49,66,0.14)] transition-transform duration-500 ease-out'
+  return (
+    <div className={cn('group relative grid grid-cols-2 grid-rows-1 gap-md', className)}>
+      <img src={left} alt={alt} fetchPriority={eager ? 'high' : undefined} loading={eager ? undefined : 'lazy'} className={cn(img, 'animate-[fade-up_0.8s_var(--ease-soft)_0.25s_both] group-hover:-translate-y-1')} />
+      <img src={right} alt="" loading={eager ? undefined : 'lazy'} className={cn(img, 'translate-y-[8%] animate-[fade-up_0.8s_var(--ease-soft)_0.4s_both] group-hover:translate-y-[6%]')} />
+    </div>
+  )
+}
+
 /* ---------------- skeleton (kerangka abu-pink berkilau saat data dimuat) ---------------- */
 
 export function Skeleton({ className, style }: { className?: string; style?: CSSProperties }) {
@@ -73,7 +84,7 @@ export function ProductCardSkeleton({ variant = 'grid' }: { variant?: 'rail' | '
 
 export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
   return (
-    <div role="status" aria-label="Memuat produk" className="grid grid-cols-2 gap-x-md gap-y-lg lg:grid-cols-4 lg:gap-x-xl lg:gap-y-[44px]">
+    <div role="status" aria-label="Memuat produk" className="grid grid-cols-2 gap-x-md gap-y-lg md:grid-cols-3 md:gap-x-lg lg:grid-cols-4 lg:gap-x-xl lg:gap-y-[44px]">
       {Array.from({ length: count }, (_, i) => <ProductCardSkeleton key={i} />)}
     </div>
   )

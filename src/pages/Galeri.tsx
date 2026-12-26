@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { useGallery, useOccasions, useSettings } from '@/lib/api'
-import { Breadcrumb, EmptyState, Icon, Seo, Skeleton } from '@/components/ui'
+import { Breadcrumb, EmptyState, Icon, PhotoPair, Seo, Skeleton } from '@/components/ui'
 import { cn } from '@/lib/format'
 
 const MOBILE_RATIO = ['aspect-[175/192]', 'aspect-[175/160]', 'aspect-[175/144]', 'aspect-[175/176]', 'aspect-[175/208]', 'aspect-[175/160]']
@@ -33,40 +33,34 @@ export default function Galeri() {
   }, [open, items.length])
 
   const chip = (active: boolean) => cn('shrink-0 rounded-full px-md py-1.5 font-body text-body-sm', active ? 'border-2 border-secondary-deep bg-surface font-bold text-secondary-deep' : 'border border-border bg-surface font-semibold text-text')
-  const heroImg = all[0] ? '/demo/hero-galeri.webp' : '/demo/hero-galeri.webp'
 
   return (
     <>
       <Seo title="Galeri Momen" description="Buket-buket yang sudah sampai ke tangan pelanggan Ittarista Bucket Jogja untuk wisuda, sidang skripsi, ulang tahun, dan anniversary." />
 
       {/* hero desktop */}
-      <section className="hidden border-b border-border lg:block">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-12 items-center gap-xl px-lg py-[56px]">
-          <div className="col-span-6 flex animate-fade-up flex-col">
+      {/* hero: HP teks lalu foto, tablet & desktop dua kolom */}
+      <section className="border-b border-border">
+        <div className="mx-auto grid max-w-[1200px] gap-lg px-md pb-xl pt-md md:grid-cols-12 md:items-center md:px-lg md:py-xl lg:gap-xl lg:py-[56px]">
+          <div className="flex animate-fade-up flex-col md:col-span-6">
             <Breadcrumb items={[{ to: '/', label: 'Beranda' }, { label: 'Galeri Momen' }]} className="text-label font-semibold" />
-            <h1 className="mt-md font-display text-[48px] font-extrabold leading-tight tracking-tight text-text">Galeri Momen</h1>
-            <p className="mt-md max-w-[460px] font-body text-body-lg text-text-muted">Buket-buket yang sudah sampai ke tangan pelanggan untuk wisuda, sidang skripsi, ulang tahun, dan anniversary.</p>
-            <p className="mt-md flex items-center gap-md whitespace-nowrap font-body text-body-sm font-semibold text-text">
+            <h1 className="mt-xs font-display text-[30px] md:mt-md md:text-[38px] lg:text-[48px] font-extrabold leading-tight tracking-tight text-text">Galeri Momen</h1>
+            <p className="mt-xs max-w-[460px] font-body text-body-sm text-text-muted md:mt-md md:text-body-lg">Buket-buket yang sudah sampai ke tangan pelanggan untuk wisuda, sidang skripsi, ulang tahun, dan anniversary.</p>
+            <p className="mt-md hidden items-center gap-md whitespace-nowrap font-body text-body-sm font-semibold text-text lg:flex">
               <span>Wisuda & Ulang Tahun</span><span className="h-4 w-px bg-border" /><span>Anniversary & Hari Ibu</span><span className="h-4 w-px bg-border" /><span>Pesanan Custom</span>
             </p>
-            <div className="mt-lg flex items-center gap-lg">
+            <div className="mt-lg hidden flex-wrap items-center gap-x-lg gap-y-sm md:flex">
               <Link to="/rakit-buket" className="inline-flex items-center rounded-full bg-primary px-lg py-3 font-body text-body-sm font-semibold text-surface hover:opacity-90">Rakit Buket Sendiri</Link>
               <Link to="/katalog" className="font-body text-body-sm font-semibold text-primary hover:underline">Lihat Katalog</Link>
             </div>
           </div>
-          <div className="col-span-6 animate-[scale-in_0.8s_var(--ease-soft)_0.2s_both]">
+          <div className="mx-auto w-full max-w-[440px] animate-[scale-in_0.8s_var(--ease-soft)_0.2s_both] md:col-span-6 md:max-w-none">
             <div className="relative pb-md pr-md">
               <div className="absolute inset-0 left-md top-md rounded-[28px] bg-secondary-soft" aria-hidden="true" />
-              <img src={heroImg} alt="Buket di workshop Ittarista" className="relative aspect-[582/360] w-full rounded-[28px] object-cover" />
+              <PhotoPair eager left="/foto/galeri-c.webp" right="/foto/galeri-f.webp" alt="Buket kiriman pelanggan Ittarista" className="relative aspect-[582/420] pb-[6%]" />
             </div>
           </div>
         </div>
-      </section>
-      {/* header mobile */}
-      <section className="bg-secondary-soft px-md pb-lg pt-md lg:hidden">
-        <Breadcrumb items={[{ to: '/', label: 'Beranda' }, { label: 'Galeri Momen' }]} className="mb-xs text-label font-semibold" />
-        <h1 className="font-h1 text-h1-mobile text-text">Galeri Momen</h1>
-        <p className="mt-xs font-body text-body-sm text-text-muted">Buket-buket yang sudah sampai ke tangan pelanggan.</p>
       </section>
 
       <div className="mx-auto w-full max-w-[1200px] px-md pb-2xl pt-md lg:px-lg lg:pb-[64px] lg:pt-[40px]">
@@ -77,13 +71,13 @@ export default function Galeri() {
         </div>
 
         {isLoading ? (
-          <div role="status" aria-label="Memuat galeri" className="grid grid-cols-2 gap-sm lg:grid-cols-4 lg:gap-lg">
+          <div role="status" aria-label="Memuat galeri" className="grid grid-cols-2 gap-sm md:grid-cols-3 lg:grid-cols-4 lg:gap-lg">
             {Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="aspect-[270/338] rounded-[20px] lg:rounded-[24px]" />)}
           </div>
         ) : !items.length ? <EmptyState icon="photo_library" title="Belum ada foto untuk momen ini" /> : (
           <>
             {/* mobile: dua kolom bertingkat */}
-            <div className="columns-2 gap-sm lg:hidden">
+            <div className="columns-2 gap-sm md:columns-3 lg:hidden">
               {items.map((g, i) => (
                 <button key={g.id} type="button" onClick={() => setOpen(i)} className={cn('relative mb-sm block w-full overflow-hidden rounded-[20px]', MOBILE_RATIO[i % MOBILE_RATIO.length])}>
                   <img src={g.image_url} alt={g.caption ?? 'Buket kiriman pelanggan'} loading="lazy" className="size-full object-cover" />

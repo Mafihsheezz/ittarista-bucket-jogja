@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { useFaqs, useSettings } from '@/lib/api'
 import { cn } from '@/lib/format'
 import { generalMessage, waLink } from '@/lib/wa'
-import { Breadcrumb, Icon, LinesSkeleton, Seo, WhatsAppIcon } from '@/components/ui'
+import { Breadcrumb, Icon, LinesSkeleton, PhotoPair, Seo, WhatsAppIcon } from '@/components/ui'
 import { MapEmbed, STUDIO_MAPS_URL } from '@/components/ui/MapEmbed'
 import { formatWa } from '@/components/layout/PublicLayout'
 
@@ -235,7 +235,7 @@ export function Kontak() {
       <Seo title="Kontak & Lokasi" description="Workshop Ittarista Bucket Jogja di Kanggotan, Pleret, Bantul. Chat WhatsApp untuk pesan, tanya stok, atau ambil sendiri." />
       <PinkHeader strong crumb="Kontak & Lokasi" title="Kontak & Lokasi" sub="Pesan, tanya stok, atau ambil sendiri di workshop kami." />
       {/* mobile: daftar kontak */}
-      <div className="flex flex-col px-md py-lg lg:hidden">
+      <div className="flex flex-col px-md py-lg md:grid md:grid-cols-2 md:gap-x-xl lg:hidden">
         {[
           { icon: 'chat', tone: 'bg-whatsapp text-surface', t: 'WhatsApp', v: formatWa(s?.wa_number), a: <a href={wa} target="_blank" rel="noreferrer" className="mt-sm flex items-center justify-center rounded-full bg-primary py-2.5 font-body text-body-sm font-semibold text-surface">Chat WhatsApp</a> },
           { icon: 'photo_camera', tone: 'bg-secondary-soft text-secondary-deep', t: 'Instagram', v: '@ittaaristabucketjogja', a: <a href={ig} target="_blank" rel="noreferrer" className="mt-sm flex items-center justify-center rounded-full border-2 border-secondary-deep py-2 font-body text-body-sm font-semibold text-secondary-deep">Buka Instagram</a> },
@@ -251,13 +251,13 @@ export function Kontak() {
             </div>
           </div>
         ))}
-        <div className="mt-sm h-[240px]"><MapEmbed radiusKm={radius} /></div>
+        <div className="mt-sm h-[240px] md:col-span-2 md:h-[300px]"><MapEmbed radiusKm={radius} /></div>
       </div>
 
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-xl px-md pb-xl lg:gap-[48px] lg:px-lg lg:py-[48px]">
         {/* tentang */}
-        <section data-reveal className="flex flex-col gap-lg lg:grid lg:grid-cols-[461fr_658fr] lg:items-start lg:gap-xl">
-          <img src="/demo/tentang.webp" alt="Buket satin di workshop Ittarista" loading="lazy" className="aspect-[461/346] w-full rounded-[20px] border border-border object-cover lg:rounded-[24px]" />
+        <section data-reveal className="flex flex-col gap-lg md:grid md:grid-cols-2 md:items-center lg:grid-cols-[461fr_658fr] lg:items-start lg:gap-xl">
+          <PhotoPair left="/foto/galeri-a.webp" right="/foto/galeri-g.webp" alt="Buket boneka wisuda buatan workshop Ittarista" className="aspect-[461/380] pb-[6%]" />
           <div className="flex flex-col gap-md">
             <h2 className="font-h2 text-[24px] font-bold text-text lg:text-[28px]">Tentang Ittarista Bucket Jogja</h2>
             <p className="font-body text-body-sm text-text lg:text-body-md">Ittarista Bucket Jogja merangkai buket handmade dari workshop kami di Pleret, Bantul. Kebanyakan pesanan kami untuk wisuda, sidang skripsi, ulang tahun, dan anniversary.</p>

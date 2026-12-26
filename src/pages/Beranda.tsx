@@ -104,22 +104,22 @@ function Hero() {
   return (
     <section className="relative flex flex-1 items-center overflow-hidden pb-md pt-md lg:py-lg">
       <Petals />
-      <div className="relative mx-auto flex w-full max-w-[1200px] flex-col-reverse gap-lg px-md lg:grid lg:grid-cols-12 lg:items-center lg:gap-xl lg:px-lg">
-        <div className="flex flex-col gap-md lg:col-span-6 lg:gap-[clamp(16px,3svh,24px)]">
-          <h1 className="font-display text-[44px] font-extrabold leading-[1.05] tracking-tight text-text lg:text-[clamp(48px,10.5svh,80px)] lg:leading-none">
+      <div className="relative mx-auto flex w-full max-w-[1200px] flex-col-reverse gap-lg px-md md:grid md:grid-cols-12 md:items-center md:gap-lg md:px-lg lg:gap-xl">
+        <div className="flex flex-col gap-md md:col-span-6 lg:gap-[clamp(16px,3svh,24px)]">
+          <h1 className="font-display text-[44px] font-extrabold leading-[1.05] tracking-tight text-text md:text-[clamp(44px,6.5vw,60px)] lg:text-[clamp(48px,10.5svh,80px)] lg:leading-none">
             {loading ? <span className="flex flex-col gap-[0.12em]" aria-label="Memuat">{[92, 78, 54].map((w) => <Skeleton key={w} className="h-[0.9em] rounded-xl" style={{ width: `${w}%` }} />)}</span> : words.map((w, i) => (
               <span key={i} className="inline-block animate-fade-up" style={{ animationDelay: `${0.1 + i * 0.07}s` }}>{w}{i < words.length - 1 ? '\u00a0' : ''}</span>
             ))}
           </h1>
           <p className="max-w-[460px] animate-fade-up font-body text-body-sm text-text-muted lg:text-body-lg" style={{ animationDelay: `${0.2 + words.length * 0.07}s` }}>{sub}</p>
-          <div className="grid animate-fade-up grid-cols-2 gap-sm pt-xs lg:flex lg:items-center lg:gap-md" style={{ animationDelay: `${0.3 + words.length * 0.07}s` }}>
+          <div className="grid animate-fade-up grid-cols-2 gap-sm pt-xs md:flex md:flex-wrap md:items-center lg:gap-md" style={{ animationDelay: `${0.3 + words.length * 0.07}s` }}>
             <Link to="/katalog" className="press inline-flex items-center justify-center rounded-full bg-primary px-xl py-3 font-body text-body-sm font-semibold text-surface transition-[opacity,transform] hover:opacity-90 lg:py-3.5">{b?.cta_primary || 'Lihat Katalog'}</Link>
             <Link to="/rakit-buket" className="press inline-flex items-center justify-center rounded-full bg-secondary-deep px-xl py-3 font-body text-body-sm font-bold text-surface transition-[opacity,transform] hover:opacity-90 lg:py-3.5">{b?.cta_secondary || 'Rakit Buket'}</Link>
           </div>
         </div>
-        <div className="relative flex items-center justify-center pt-xs lg:col-span-6">
+        <div className="relative flex items-center justify-center pt-xs md:col-span-6">
           {/* tinggi lengkung mengikuti tinggi layar supaya hero muat satu layar */}
-          <div className="relative flex h-[clamp(230px,38svh,340px)] w-[calc(clamp(230px,38svh,340px)*0.853)] origin-bottom animate-arch items-end justify-center rounded-b-3xl rounded-t-full bg-secondary lg:h-[clamp(330px,calc(100svh-270px),540px)] lg:w-[calc(clamp(330px,calc(100svh-270px),540px)*0.815)]">
+          <div className="relative flex h-[clamp(230px,38svh,340px)] w-[calc(clamp(230px,38svh,340px)*0.853)] origin-bottom animate-arch items-end justify-center rounded-b-3xl rounded-t-full bg-secondary md:h-[calc(min(40vw,380px)/0.815)] md:w-[min(40vw,380px)] lg:h-[clamp(330px,calc(100svh-270px),540px)] lg:w-[calc(clamp(330px,calc(100svh-270px),540px)*0.815)]">
             <picture className="contents">
               {b?.image_mobile && <source media="(max-width: 1023px)" srcSet={b.image_mobile} />}
               {loading
@@ -147,7 +147,7 @@ function Benefits() {
   ]
   return (
     <section aria-label="Keunggulan layanan" className={cn(wrap, 'animate-fade-up [animation-delay:0.9s] lg:pb-lg')}>
-      <div className="grid grid-cols-2 gap-x-md gap-y-md border-y border-border py-md lg:grid-cols-4 lg:gap-lg lg:py-lg">
+      <div className="grid grid-cols-2 gap-x-md gap-y-md border-y border-border py-md md:grid-cols-4 lg:gap-lg lg:py-lg">
         {items.map(([icon, t]) => (
           <div key={t} className="group flex items-center gap-sm">
             <Icon name={icon} className="text-[20px] text-secondary-deep transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110 lg:text-[24px]" />
@@ -167,7 +167,7 @@ function Categories() {
   if (isLoading) return (
     <section aria-label="Memuat kategori" className={cn(wrap, 'flex flex-col gap-md lg:gap-lg')}>
       <Skeleton className="h-8 w-48" />
-      <div className="grid grid-cols-2 gap-sm lg:auto-rows-[192px] lg:grid-cols-4 lg:gap-md">
+      <div className="grid grid-cols-2 gap-sm md:auto-rows-[150px] md:grid-cols-4 md:gap-md lg:auto-rows-[192px]">
         {Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className={cn('rounded-[20px] lg:rounded-[28px]', i === 0 ? 'col-span-2 h-[180px] lg:row-span-2 lg:h-full' : i === 7 ? 'col-span-2 h-[128px] lg:h-full' : 'h-[128px] lg:h-full')} />)}
       </div>
     </section>
@@ -180,17 +180,17 @@ function Categories() {
         <h2 id="kategori-heading" className="font-h2 text-[24px] font-bold text-text lg:text-h2">Kategori Buket</h2>
         <Link to="/katalog" className="font-body text-body-sm font-semibold text-primary hover:underline"><span className="lg:hidden">Semua</span><span className="hidden lg:inline">Jelajahi semua</span></Link>
       </div>
-      <div className="grid grid-cols-2 gap-sm lg:auto-rows-[192px] lg:grid-cols-4 lg:gap-md">
+      <div className="grid grid-cols-2 gap-sm md:auto-rows-[150px] md:grid-cols-4 md:gap-md lg:auto-rows-[192px]">
         {cats.map((c, i) => {
           const big = i === 0
           const wide = i === last && cats.length % 2 === 0 && i > 0
           return (
             <Link key={c.id} to={`/katalog/${c.slug}`} data-reveal="zoom" style={{ '--i': i, backgroundColor: TINTS[i % TINTS.length] } as CSSProperties}
               className={cn('group relative flex items-center justify-center overflow-hidden rounded-[20px] p-md lg:rounded-[28px]',
-                big ? 'col-span-2 h-[180px] lg:row-span-2 lg:h-full lg:p-lg' : 'h-[128px] lg:h-full',
+                big ? 'col-span-2 h-[180px] md:row-span-2 md:h-full lg:p-lg' : 'h-[128px] md:h-full',
                 wide && 'col-span-2')}>
               {c.cover_url
-                ? <img src={c.cover_url} alt="" loading="lazy" className={cn('rounded-2xl object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] group-hover:-rotate-1', big ? 'h-[144px] w-[160px] lg:h-4/5 lg:w-4/5' : wide ? 'h-[96px] w-[144px] lg:h-4/5 lg:w-2/3' : 'size-24 lg:h-3/4 lg:w-2/3')} />
+                ? <img src={c.cover_url} alt="" loading="lazy" className={cn('rounded-2xl object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] group-hover:-rotate-1', big ? 'h-[144px] w-[160px] md:h-4/5 md:w-4/5' : wide ? 'h-[96px] w-[144px] md:h-4/5 md:w-2/3' : 'size-24 md:h-3/4 md:w-2/3')} />
                 : <Icon name="local_florist" className="text-[40px] text-secondary-deep/60" />}
               <span className={cn('absolute rounded-lg bg-surface/95 font-body font-bold text-text', big ? 'bottom-sm left-sm px-sm py-1 text-body-sm lg:bottom-md lg:left-md lg:px-md lg:py-xs lg:text-body-md' : 'bottom-sm left-sm px-sm py-0.5 text-label lg:py-1 lg:text-body-sm')}>{c.name}</span>
             </Link>
@@ -233,11 +233,11 @@ function RakitTeaser() {
   const img = '/demo/rakit-teaser.webp'
   return (
     <section aria-labelledby="rakit-heading" className="overflow-hidden bg-primary py-xl text-surface lg:py-2xl">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-lg px-md lg:grid lg:grid-cols-12 lg:items-center lg:gap-xl lg:px-lg">
-        <div data-reveal="zoom" className="flex justify-center lg:col-span-5">
-          <img src={img} alt="Buket satin rakitan sendiri" loading="lazy" className="size-[256px] animate-float rounded-[28px] object-cover lg:size-[420px]" />
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-lg px-md md:grid md:grid-cols-12 md:items-center md:gap-lg md:px-lg lg:gap-xl">
+        <div data-reveal="zoom" className="flex justify-center md:col-span-5">
+          <img src={img} alt="Buket satin rakitan sendiri" loading="lazy" className="size-[256px] animate-float rounded-[28px] object-cover md:size-[280px] lg:size-[420px]" />
         </div>
-        <div data-reveal style={{ '--i': 2 } as CSSProperties} className="flex flex-col gap-sm lg:col-span-7 lg:gap-md">
+        <div data-reveal style={{ '--i': 2 } as CSSProperties} className="flex flex-col gap-sm md:col-span-7 lg:gap-md">
           <span className="inline-flex w-fit items-center gap-xs rounded-md bg-secondary-deep px-sm py-1 font-label text-label text-surface">Custom Satin & Skripsi</span>
           <h2 id="rakit-heading" className="font-display text-[28px] font-bold text-surface lg:text-h1">Rakit Buket</h2>
           <p className="font-h3 text-body-md font-bold text-surface lg:text-h3 lg:font-semibold">
@@ -246,7 +246,7 @@ function RakitTeaser() {
           </p>
           <p className="max-w-[576px] font-body text-body-sm text-surface/90 lg:text-body-md">Pilih jumlah tangkai dari 3 sampai 40 tangkai, tentukan finishing gliter atau non-gliter, lalu tambahkan kupu-kupu, LED, atau tulle salju.</p>
           <div className="pt-xs lg:pt-sm">
-            <Link to="/rakit-buket" className="press group inline-flex w-full items-center justify-center gap-xs rounded-full bg-secondary-deep px-xl py-3 font-body text-body-sm font-bold text-surface transition-[opacity,transform] hover:opacity-90 lg:w-auto lg:py-3.5">
+            <Link to="/rakit-buket" className="press group inline-flex w-full items-center justify-center gap-xs rounded-full bg-secondary-deep px-xl py-3 font-body text-body-sm font-bold text-surface transition-[opacity,transform] hover:opacity-90 md:w-auto lg:py-3.5">
               <Icon name="auto_awesome" className="hidden text-[18px] transition-transform duration-500 group-hover:rotate-[20deg] group-hover:scale-110 lg:inline-block" />
               <span>Mulai Rakit</span>
             </Link>
@@ -272,11 +272,11 @@ function HowTo() {
         <p className="font-body text-body-sm text-text-muted lg:text-body-md">Pesan mudah langsung terhubung dengan admin kami.</p>
       </div>
       {/* desktop: jalur bergelombang */}
-      <div className="relative hidden lg:block">
+      <div className="relative hidden md:block">
         <svg aria-hidden="true" className="draw-line pointer-events-none absolute left-0 top-3 z-0 h-16 w-full" style={{ '--len': 1100 } as CSSProperties} fill="none" preserveAspectRatio="none" viewBox="0 0 1120 64">
           <path d="M70 32 C 170 4, 270 60, 390 32 C 510 4, 610 60, 730 32 C 850 4, 950 60, 1050 32" stroke="#ED2690" strokeLinecap="round" strokeWidth="2.5" />
         </svg>
-        <div className="relative z-10 grid grid-cols-4 gap-lg">
+        <div className="relative z-10 grid grid-cols-4 gap-md lg:gap-lg">
           {STEPS.map(([icon, t, d], i) => (
             <div key={t} data-reveal style={{ '--i': i * 2 + 1 } as CSSProperties} className="group flex flex-col gap-md">
               <div className="flex size-16 items-center justify-center rounded-full border-2 border-secondary bg-surface text-secondary-deep transition-[transform,background-color,color] duration-300 group-hover:-translate-y-1 group-hover:bg-secondary-deep group-hover:text-surface"><Icon name={icon} className="text-[26px]" /></div>
@@ -289,7 +289,7 @@ function HowTo() {
         </div>
       </div>
       {/* mobile: jalur vertikal */}
-      <ol className="relative flex flex-col gap-md lg:hidden">
+      <ol className="relative flex flex-col gap-md md:hidden">
         <span className="absolute bottom-0 left-[17px] top-2 w-0.5 rounded-full bg-secondary" aria-hidden="true" />
         {STEPS.map(([icon, t, d], i) => (
           <li key={t} data-reveal style={{ '--i': i } as CSSProperties} className="relative flex gap-md">
@@ -313,8 +313,8 @@ function GalleryStrip() {
   if (isLoading) return (
     <section aria-label="Memuat galeri" className={cn(wrap, 'flex flex-col gap-md lg:gap-lg')}>
       <Skeleton className="h-8 w-56" />
-      <div className="grid grid-cols-3 gap-sm lg:grid-cols-6 lg:gap-md">
-        {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className={cn('aspect-square rounded-[16px] lg:rounded-[28px]', i > 2 && 'hidden lg:block')} />)}
+      <div className="grid grid-cols-3 gap-sm md:grid-cols-6 lg:gap-md">
+        {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className={cn('aspect-square rounded-[16px] lg:rounded-[28px]', i > 2 && 'hidden md:block')} />)}
       </div>
     </section>
   )
@@ -331,9 +331,9 @@ function GalleryStrip() {
           <Icon name="photo_camera" className="text-[18px]" /><span>Lihat Instagram</span>
         </a>
       </div>
-      <div className="grid grid-cols-3 gap-sm lg:grid-cols-6 lg:gap-md">
+      <div className="grid grid-cols-3 gap-sm md:grid-cols-6 lg:gap-md">
         {items.map((g, i) => (
-          <Link key={g.id} to="/galeri" data-reveal="zoom" style={{ '--i': i } as CSSProperties} className={cn('group block aspect-square overflow-hidden rounded-[16px] lg:rounded-[28px]', i > 2 && 'hidden lg:block')}>
+          <Link key={g.id} to="/galeri" data-reveal="zoom" style={{ '--i': i } as CSSProperties} className={cn('group block aspect-square overflow-hidden rounded-[16px] lg:rounded-[28px]', i > 2 && 'hidden md:block')}>
             <img src={g.image_url} alt={g.caption ?? 'Buket kiriman pelanggan'} className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
           </Link>
         ))}
@@ -394,11 +394,11 @@ export function LocationSection() {
         </div>
         <Link to="/kontak" className="shrink-0 font-body text-body-sm font-semibold text-primary hover:underline"><span className="lg:hidden">Detail kontak</span><span className="hidden lg:inline">Lihat Kontak & Lokasi</span></Link>
       </div>
-      <div className="flex flex-col gap-md lg:grid lg:grid-cols-12 lg:items-center lg:gap-xl">
-        <div className="h-[220px] lg:col-span-7 lg:h-[320px]">
+      <div className="flex flex-col gap-md md:grid md:grid-cols-12 md:items-center md:gap-lg lg:gap-xl">
+        <div className="h-[220px] md:col-span-7 md:h-[300px] lg:h-[320px]">
           <MapEmbed radiusKm={radius} />
         </div>
-        <div className="flex flex-col gap-sm lg:col-span-5 lg:gap-lg">
+        <div className="flex flex-col gap-sm md:col-span-5 lg:gap-lg">
           <div className="flex flex-col gap-xs lg:gap-md">
             <div className="flex items-start gap-sm">
               <Icon name="location_on" className="mt-0.5 hidden text-[22px] text-secondary-deep lg:inline-block" />
@@ -419,7 +419,7 @@ export function LocationSection() {
             <Icon name="local_shipping" className="text-[16px] text-secondary-deep lg:text-[18px]" />
             Antar radius {radius} km · bisa ambil sendiri
           </span>
-          <div className="grid grid-cols-2 gap-sm pt-xs lg:flex lg:gap-md">
+          <div className="grid grid-cols-2 gap-sm pt-xs md:grid-cols-1 lg:flex lg:gap-md">
             <a href={maps} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-xs rounded-full border border-primary px-lg py-2.5 font-body text-body-sm font-semibold text-primary hover:bg-primary-soft lg:py-3">
               <Icon name="map" className="hidden text-[18px] lg:inline-block" /><span className="lg:hidden">Buka di Maps</span><span className="hidden lg:inline">Buka di Google Maps</span>
             </a>
@@ -436,7 +436,7 @@ export default function Beranda() {
     <div className="flex flex-col gap-2xl pb-2xl lg:gap-3xl lg:pb-3xl">
       <Seo title="Ittarista Bucket Jogja — Buket Satin, Snack, Uang & Custom di Bantul" description="Buket satin, snack, uang, boneka, dan buket skripsi handmade dari Pleret, Bantul. Pesan lewat WhatsApp, bisa same-day." />
       {/* hero + keunggulan pas satu layar */}
-      <div className="flex min-h-[calc(100svh-56px)] flex-col gap-lg lg:min-h-[calc(100svh-80px)] lg:gap-0">
+      <div className="flex min-h-[calc(100svh-56px)] flex-col gap-lg md:min-h-0 md:gap-xl md:pt-lg lg:min-h-[calc(100svh-80px)] lg:gap-0 lg:pt-0">
         <Hero />
         <Benefits />
       </div>

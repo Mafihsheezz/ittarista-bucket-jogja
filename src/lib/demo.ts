@@ -23,14 +23,14 @@ const cat = (id: number, name: string, slug: string, cover: string | null = null
   id, name, slug, cover_url: cover, seo_description: null, sort_order: id, is_visible: true,
 })
 export const demoCategories: Category[] = [
-  cat(1, 'Satin', 'satin', '/demo/satin-pink.webp'),
+  cat(1, 'Satin', 'satin', '/foto/satin-pink-4.webp'),
   cat(2, 'Snack', 'snack', '/demo/snack.webp'),
   cat(3, 'Kopi', 'kopi', '/demo/kopi.webp'),
-  cat(4, 'Boneka', 'boneka', '/demo/boneka-wisuda.webp'),
-  cat(5, 'Coklat', 'coklat', '/demo/coklat.webp'),
-  cat(6, 'Artificial', 'artificial', '/demo/artificial.webp'),
-  cat(7, 'Uang', 'uang', '/demo/uang.webp'),
-  cat(8, 'Skripsi', 'skripsi', '/demo/galeri-4.webp'),
+  cat(4, 'Boneka', 'boneka', '/foto/boneka-wisuda-pastel.webp'),
+  cat(5, 'Coklat', 'coklat', '/foto/coklat-pink-lily.webp'),
+  cat(6, 'Artificial', 'artificial', '/foto/artificial-lily-pink.webp'),
+  cat(7, 'Uang', 'uang', '/foto/uang-mawar.webp'),
+  cat(8, 'Skripsi', 'skripsi', '/foto/uang-wisuda-ring.webp'),
 ]
 
 export const demoOccasions: Occasion[] = ['Wisuda', 'Ulang Tahun', 'Anniversary', 'Sidang & Skripsi', 'Lamaran', 'Hari Ibu', 'Valentine'].map((name, i) => ({
@@ -52,7 +52,7 @@ const p = (id: number, catId: number, name: string, price: number, img: string, 
 }
 
 export const demoProducts: Product[] = [
-  p(1, 1, 'Buket Satin Pink 15 Tangkai', 170000, '/demo/satin-pink.webp', {
+  p(1, 1, 'Buket Satin Pink 15 Tangkai', 170000, '/foto/satin-pink-15.webp', {
     label: 'best_seller', is_featured: true,
     description: '15 tangkai mawar satin pink lembut dengan kertas wrapping Korea dan pita serasi.\nIsi buket: 15 tangkai mawar satin handmade + daun & baby breath artificial\nUkuran: tinggi kurang lebih 50 cm, lebar 35 cm\nBahan: pita satin grade premium, kertas wrapping Korea anti-air',
     variants: [
@@ -60,32 +60,32 @@ export const demoProducts: Product[] = [
       { id: 2, product_id: 1, name: 'Gliter', price: 170000, image_id: null, sort_order: 2 },
     ],
     images: [
-      { id: 901, product_id: 1, url: '/demo/satin-pink.webp', path: null, alt: 'Buket Satin Pink 15 Tangkai', sort_order: 0 },
-      { id: 902, product_id: 1, url: '/demo/galeri-1.webp', path: null, alt: 'Tampak samping', sort_order: 1 },
-      { id: 903, product_id: 1, url: '/demo/galeri-8.webp', path: null, alt: 'Detail wrapping', sort_order: 2 },
-      { id: 904, product_id: 1, url: '/demo/g1.webp', path: null, alt: 'Detail pita', sort_order: 3 },
+      { id: 901, product_id: 1, url: '/foto/satin-pink-15.webp', path: null, alt: 'Buket Satin Pink 15 Tangkai', sort_order: 0 },
+      { id: 902, product_id: 1, url: '/foto/satin-pink-2.webp', path: null, alt: 'Tampak atas', sort_order: 1 },
+      { id: 903, product_id: 1, url: '/foto/satin-pink-4.webp', path: null, alt: 'Varian gliter', sort_order: 2 },
+      { id: 904, product_id: 1, url: '/foto/satin-pink-3.webp', path: null, alt: 'Ukuran mini', sort_order: 3 },
     ],
     occasions: [{ occasion_id: 2 }, { occasion_id: 3 }],
   }),
-  p(2, 4, 'Buket Boneka Wisuda & Coklat', 135000, '/demo/boneka-wisuda.webp', { label: 'best_seller', is_featured: true, occasions: [{ occasion_id: 1 }] }),
-  p(3, 2, 'Buket Snack Taro Pastel', 85000, '/demo/snack.webp', { label: 'promo', is_featured: true, compare_price: 95000, occasions: [{ occasion_id: 2 }] }),
-  p(4, 7, 'Buket Uang 10 Lembar Lavender', 120000, '/demo/uang.webp', {
+  p(2, 4, 'Buket Boneka Wisuda Pastel', 135000, '/foto/boneka-wisuda-pastel.webp', { label: 'best_seller', is_featured: true, occasions: [{ occasion_id: 1 }] }),
+  p(3, 5, 'Buket Coklat Silverqueen Pink', 85000, '/foto/coklat-silverqueen-pink.webp', { label: 'promo', is_featured: true, compare_price: 95000, occasions: [{ occasion_id: 2 }] }),
+  p(4, 7, 'Buket Uang Lavender', 120000, '/foto/uang-lavender.webp', {
     label: 'best_seller', is_featured: true, status: 'preorder', preorder_days: 2, description: 'Harga belum termasuk nominal uang.', occasions: [{ occasion_id: 2 }],
   }),
-  p(5, 6, 'Buket Mawar Biru Pastel', 210000, '/demo/satin-biru.webp', { is_featured: true }),
-  p(6, 1, 'Buket Satin Mawar Putih Mix Pink', 240000, '/demo/galeri-8.webp', { status: 'preorder', preorder_days: 1 }),
-  p(7, 3, 'Buket Kopi & Coklat Sidang Skripsi', 115000, '/demo/kopi.webp', { occasions: [{ occasion_id: 4 }] }),
-  p(8, 6, 'Buket Artificial Mix Premium', 285000, '/demo/artificial.webp', { label: 'best_seller' }),
-  p(9, 6, 'Buket Artificial Soft Blue 12 Tangkai', 160000, '/demo/galeri-5.webp'),
-  p(10, 2, 'Buket Snack Pocky & Beng-Beng', 95000, '/demo/galeri-2.webp', { occasions: [{ occasion_id: 1 }] }),
-  p(11, 7, 'Buket Uang 20 Lembar Elegan', 350000, '/demo/galeri-6.webp', { status: 'preorder', preorder_days: 2, label: 'best_seller' }),
-  p(12, 3, 'Buket Kopi Sachet Spesial', 85000, '/demo/coklat.webp'),
-  p(13, 1, 'Buket Satin Dusty Rose 25 Tangkai', 250000, '/demo/galeri-3.webp', { status: 'soldout' }),
+  p(5, 4, 'Buket Mawar Biru & Boneka Wisuda', 210000, '/foto/boneka-mawar-biru.webp', { is_featured: true, occasions: [{ occasion_id: 1 }] }),
+  p(6, 6, 'Buket Bunga Pastel Mix', 240000, '/foto/bunga-pastel-mix.webp', { status: 'preorder', preorder_days: 1 }),
+  p(7, 5, 'Buket Coklat Hitam Sidang Skripsi', 115000, '/foto/coklat-hitam.webp', { occasions: [{ occasion_id: 4 }] }),
+  p(8, 6, 'Buket Artificial Lily Pink', 285000, '/foto/artificial-lily-pink.webp', { label: 'best_seller' }),
+  p(9, 6, 'Buket Bunga Putih Pastel', 160000, '/foto/bunga-putih-pastel.webp'),
+  p(10, 5, 'Buket Coklat Biru Pastel', 95000, '/foto/coklat-biru-pastel.webp', { occasions: [{ occasion_id: 1 }] }),
+  p(11, 7, 'Buket Uang Kipas Elegan', 350000, '/foto/uang-kipas.webp', { status: 'preorder', preorder_days: 2, label: 'best_seller' }),
+  p(12, 4, 'Buket Boneka Wisuda Navy', 150000, '/foto/boneka-wisuda-navy.webp', { occasions: [{ occasion_id: 1 }] }),
+  p(13, 1, 'Buket Satin Dusty Rose 25 Tangkai', 250000, '/foto/satin-dusty-rose.webp', { status: 'soldout' }),
 ]
 
 // produk builder (Rakit Buket)
 export const demoBuilderProducts: Product[] = [
-  { ...p(101, 1, 'Rakit Buket Satin', 35000, '/demo/jenis-satin.webp'), slug: 'rakit-buket-satin', price_type: 'builder', builder_kind: 'satin' },
+  { ...p(101, 1, 'Rakit Buket Satin', 35000, '/foto/rakit-satin.webp'), slug: 'rakit-buket-satin', price_type: 'builder', builder_kind: 'satin' },
   { ...p(102, 8, 'Rakit Buket Skripsi', 45000, '/demo/jenis-skripsi.webp'), slug: 'rakit-buket-skripsi', price_type: 'builder', builder_kind: 'skripsi' },
 ]
 
@@ -132,5 +132,5 @@ export const demoFaqs: Faq[] = ([
 
 const GAL_OCC: (number | null)[] = [1, 2, 3, 1, 6, null, 3, 2]
 export const demoGallery: GalleryItem[] = GAL_OCC.map((occ, i) => ({
-  id: i + 1, image_url: `/demo/galeri-${i + 1}.webp`, path: null, occasion_id: occ, caption: null, is_visible: true, sort_order: i,
+  id: i + 1, image_url: `/foto/galeri-${'abcdefgh'[i]}.webp`, path: null, occasion_id: occ, caption: null, is_visible: true, sort_order: i,
 }))

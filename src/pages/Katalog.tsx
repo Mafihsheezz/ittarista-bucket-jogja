@@ -7,6 +7,8 @@ import { cn } from '@/lib/format'
 
 const PAGE = 16
 
+const HERO_SIDE = ['/foto/boneka-wisuda-pastel.webp', '/foto/coklat-silverqueen-pink.webp']
+
 /** Kartu "Rakit Buket" di tengah grid katalog */
 function RakitCard() {
   return (
@@ -41,7 +43,7 @@ function RakitCard() {
 function CustomBand() {
   return (
     <>
-      <div className="col-span-2 flex flex-col gap-sm rounded-[24px] bg-secondary-soft p-lg lg:hidden">
+      <div className="col-span-2 flex flex-col justify-center gap-sm rounded-[24px] bg-secondary-soft p-lg md:col-span-1 lg:hidden">
         <div className="flex gap-sm">
           <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface text-secondary-deep"><Icon name="local_florist" className="text-[18px]" /></span>
           <div>
@@ -82,7 +84,7 @@ export default function Katalog() {
   const setParam = (k: string, v: string | null) => { const n = new URLSearchParams(sp); if (v) n.set(k, v); else n.delete(k); setSp(n, { replace: true }) }
   const title = q ? `Hasil untuk "${q}"` : cat ? `Buket ${cat.name}` : 'Katalog Buket'
   const sub = cat?.seo_description ?? 'Pilih buket favoritmu, pesan langsung via WhatsApp.'
-  const hero = banners?.[0]?.image_desktop || '/demo/hero-katalog.webp'
+  const hero = banners?.[0]?.image_desktop || '/foto/artificial-lily-pink.webp'
   const crumbs = [{ to: '/', label: 'Beranda' }, cat || q ? { to: '/katalog', label: 'Katalog' } : { label: 'Katalog' }, ...(cat ? [{ label: cat.name }] : q ? [{ label: 'Pencarian' }] : [])]
   const plain = !kategori && !q && !occasion && !readyOnly
   const list = data ?? []
@@ -98,27 +100,35 @@ export default function Katalog() {
     <>
       <Seo title={title} description={sub} />
 
-      {/* header: desktop foto penuh, mobile pita pink */}
-      {/* tinggi = satu layar dikurangi navbar (80px), dibatasi 560–819px */}
-      <section className="relative hidden h-[clamp(560px,calc(100svh-80px),819px)] overflow-hidden lg:block">
-        <img src={hero} alt="" className="absolute inset-0 size-full animate-[fade-in_0.9s_ease-out_both,hero-zoom_14s_ease-out_both] object-cover" fetchPriority="high" />
-        <div className="relative mx-auto flex h-full max-w-[1328px] flex-col justify-end px-lg pb-16">
-          <Breadcrumb items={crumbs} className="mb-md animate-fade-up text-text [animation-delay:0.15s]" />
-          <h1 className="animate-fade-up font-display text-[56px] font-extrabold leading-tight tracking-tight text-text [animation-delay:0.25s]">{title}</h1>
-          <p className="mt-md max-w-[576px] animate-fade-up font-body text-body-lg text-text [animation-delay:0.38s]">{sub}</p>
-          <div className="mt-lg flex animate-fade-up gap-md [animation-delay:0.5s]">
-            <a href="#daftar" className="press inline-flex items-center gap-xs rounded-full bg-primary px-[28px] py-3.5 font-body text-body-md font-semibold text-surface transition-[opacity,transform] hover:opacity-90">Lihat Daftar Buket</a>
-            <Link to="/rakit-buket" className="press inline-flex items-center rounded-full border border-primary bg-surface/80 px-[28px] py-3.5 font-body text-body-md font-semibold text-primary transition-[background-color,transform] hover:bg-surface">Rakit Buket</Link>
+      {/* header: latar bunga putih HD dari katalog klien + tiga foto buket asli berjajar kipas.
+          HP: teks di atas, foto di bawah. Tablet & desktop: dua kolom.
+          Foto tengah memakai foto header dari admin (Konten Beranda) bila ada. */}
+      <section className="relative overflow-hidden md:h-[clamp(480px,60svh,640px)] lg:h-[clamp(560px,calc(100svh-80px),1000px)]">
+        <img src="/foto/latar-katalog.webp" alt="" className="absolute inset-0 size-full animate-fade-in object-cover" fetchPriority="high" />
+        <div className="absolute inset-0 bg-gradient-to-b from-neutral/80 via-neutral/30 to-transparent md:bg-gradient-to-r md:from-neutral/90 md:via-neutral/40" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-[1328px] gap-lg px-md pb-xl pt-md md:h-full md:grid-cols-12 md:items-center md:px-lg md:py-0 lg:gap-xl">
+          <div className="flex flex-col md:col-span-6">
+            <Breadcrumb items={crumbs} className="mb-xs animate-fade-up text-text [animation-delay:0.15s] md:mb-md" />
+            <h1 className="animate-fade-up font-display text-[32px] font-extrabold leading-tight tracking-tight text-text [animation-delay:0.25s] md:text-[44px] lg:text-[56px]">{title}</h1>
+            <p className="mt-xs max-w-[520px] animate-fade-up font-body text-body-sm text-text [animation-delay:0.38s] md:mt-md md:text-body-lg">{sub}</p>
+            <div className="mt-lg hidden animate-fade-up gap-md [animation-delay:0.5s] md:flex md:flex-wrap">
+              <a href="#daftar" className="press inline-flex items-center gap-xs rounded-full bg-primary px-[28px] py-3.5 font-body text-body-md font-semibold text-surface transition-[opacity,transform] hover:opacity-90">Lihat Daftar Buket</a>
+              <Link to="/rakit-buket" className="press inline-flex items-center rounded-full border border-primary bg-surface/80 px-[28px] py-3.5 font-body text-body-md font-semibold text-primary transition-[background-color,transform] hover:bg-surface">Rakit Buket</Link>
+            </div>
+          </div>
+          <div className="group relative mx-auto h-[250px] w-full max-w-[420px] md:col-span-6 md:h-[74%] md:max-w-none" aria-hidden="true">
+            {HERO_SIDE.map((src, i) => (
+              <img key={src} src={src} alt="" loading="eager"
+                className={cn('absolute top-[16%] aspect-[3/4] h-[70%] rounded-[18px] object-cover shadow-[0_18px_40px_rgba(45,49,66,0.18)] ring-4 ring-surface transition-[translate,rotate] duration-500 ease-out md:rounded-[24px]',
+                  i === 0 ? 'left-0 -rotate-[7deg] animate-[fan-left_0.9s_var(--ease-soft)_0.35s_both] group-hover:-translate-x-3 group-hover:-rotate-[9deg]'
+                    : 'right-0 rotate-[7deg] animate-[fan-right_0.9s_var(--ease-soft)_0.45s_both] group-hover:translate-x-3 group-hover:rotate-[9deg]')} />
+            ))}
+            <img src={hero} alt="" className="absolute left-1/2 top-[4%] aspect-[3/4] h-[92%] -translate-x-1/2 md:top-[10%] md:h-[80%] lg:top-[4%] lg:h-[92%] animate-[scale-in_0.8s_var(--ease-soft)_0.2s_both] rounded-[22px] object-cover shadow-[0_24px_50px_rgba(45,49,66,0.22)] ring-4 ring-surface transition-[translate] duration-500 group-hover:-translate-y-1 md:rounded-[28px]" />
           </div>
         </div>
-        <a href="#daftar" aria-label="Gulir ke daftar buket" className="absolute bottom-6 left-1/2 flex size-10 -translate-x-1/2 animate-fade-in items-center justify-center rounded-full bg-surface/80 text-primary shadow-sm backdrop-blur [animation-delay:1.2s] hover:bg-surface">
+        <a href="#daftar" aria-label="Gulir ke daftar buket" className="absolute bottom-4 left-1/2 hidden size-10 -translate-x-1/2 animate-fade-in items-center justify-center rounded-full bg-surface/80 text-primary shadow-sm backdrop-blur [animation-delay:1.2s] hover:bg-surface md:flex lg:bottom-6">
           <Icon name="expand_more" className="animate-pin text-[24px]" />
         </a>
-      </section>
-      <section className="bg-secondary-soft px-md pb-lg pt-md lg:hidden">
-        <Breadcrumb items={crumbs} className="mb-xs animate-fade-up" />
-        <h1 className="animate-fade-up font-h1 text-h1-mobile text-text [animation-delay:0.08s]">{title}</h1>
-        <p className="mt-xs animate-fade-up font-body text-body-sm text-text-muted [animation-delay:0.16s]">{sub}</p>
       </section>
 
       <div id="daftar" className="mx-auto w-full max-w-[1328px] scroll-mt-24 lg:px-lg">
@@ -163,7 +173,7 @@ export default function Katalog() {
                 </>} />
             ) : (
               <>
-                <div className="grid grid-cols-2 gap-x-md gap-y-lg lg:grid-cols-4 lg:gap-x-xl lg:gap-y-[44px]">
+                <div className="grid grid-cols-2 gap-x-md gap-y-lg md:grid-cols-3 md:gap-x-lg lg:grid-cols-4 lg:gap-x-xl lg:gap-y-[44px]">
                   {visible.map((p, i) => (
                     <Fragment key={p.id}>
                       {plain && i === 6 && <RakitCard />}
