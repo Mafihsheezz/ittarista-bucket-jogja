@@ -37,7 +37,7 @@ export default function Galeri() {
 
   return (
     <>
-      <Seo title="Galeri Momen" description="Buket-buket yang sudah sampai ke tangan pelanggan Ittarista Bucket Jogja untuk wisuda, ulang tahun, dan momen spesial." />
+      <Seo title="Galeri Momen" description="Buket-buket yang sudah sampai ke tangan pelanggan Ittarista Bucket Jogja untuk wisuda, sidang skripsi, ulang tahun, dan anniversary." />
 
       {/* hero desktop */}
       <section className="hidden border-b border-border lg:block">
@@ -45,7 +45,7 @@ export default function Galeri() {
           <div className="col-span-6 flex animate-fade-up flex-col">
             <Breadcrumb items={[{ to: '/', label: 'Beranda' }, { label: 'Galeri Momen' }]} className="text-label font-semibold" />
             <h1 className="mt-md font-display text-[48px] font-extrabold leading-tight tracking-tight text-text">Galeri Momen</h1>
-            <p className="mt-md max-w-[460px] font-body text-body-lg text-text-muted">Buket-buket yang sudah sampai ke tangan pelanggan untuk wisuda, ulang tahun, dan momen spesial lainnya.</p>
+            <p className="mt-md max-w-[460px] font-body text-body-lg text-text-muted">Buket-buket yang sudah sampai ke tangan pelanggan untuk wisuda, sidang skripsi, ulang tahun, dan anniversary.</p>
             <p className="mt-md flex items-center gap-md whitespace-nowrap font-body text-body-sm font-semibold text-text">
               <span>Wisuda & Ulang Tahun</span><span className="h-4 w-px bg-border" /><span>Anniversary & Hari Ibu</span><span className="h-4 w-px bg-border" /><span>Pesanan Custom</span>
             </p>

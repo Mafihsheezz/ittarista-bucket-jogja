@@ -13,7 +13,7 @@ export function PinkHeader({ crumb, title, sub, narrow, strong, children }: { cr
   return (
     <section className={cn('border-b border-border py-lg lg:py-xl', strong ? 'bg-secondary-soft lg:bg-[#FF95CD]' : 'bg-secondary-soft')}>
       <div className={cn('mx-auto flex flex-col gap-xs px-md lg:px-lg', narrow ? 'max-w-[900px]' : 'max-w-[1200px]')}>
-        <Breadcrumb items={[{ to: '/', label: 'Beranda' }, { label: crumb }]} className="animate-fade-up text-label font-semibold" />
+        <Breadcrumb items={[{ to: '/', label: 'Beranda' }, { label: crumb }]} className={cn('animate-fade-up text-label font-semibold', strong && 'lg:text-text')} />
         <h1 className="animate-fade-up font-display [animation-delay:0.08s] text-h1-mobile font-extrabold leading-tight tracking-tight text-text lg:text-[48px]">{title}</h1>
         {sub && <p className="animate-fade-up font-body text-body-sm text-text [animation-delay:0.16s] lg:text-body-lg">{sub}</p>}
         {children && <div className="flex animate-fade-up flex-col [animation-delay:0.22s]">{children}</div>}
@@ -45,7 +45,7 @@ function useWa() {
 
 const STEPS = [
   ['local_florist', 'Pilih buket atau rakit sendiri', 'Pilih produk dari katalog, rakit buket satin/skripsi, atau pilih Custom lainnya.'],
-  ['event_note', 'Isi tanggal, jam kirim & kartu ucapan', 'Tentukan jadwal pengiriman dan tulis ucapan spesial gratis untuk penerima.'],
+  ['event_note', 'Isi tanggal, jam kirim & kartu ucapan', 'Pilih jadwal kirim dan tulis ucapan untuk penerima. Kartunya gratis.'],
   ['send', 'Kirim pesanan via WhatsApp', 'Detail pesanan otomatis tersusun rapi dan langsung terkirim ke chat admin.'],
   ['verified', 'Admin konfirmasi ongkir & pembayaran', 'Admin menghitung ongkir sesuai jarak dan mengirimkan detail pembayaran.'],
 ]
@@ -251,14 +251,7 @@ export function Kontak() {
             </div>
           </div>
         ))}
-        <div className="relative mt-sm flex aspect-[215/172] items-center justify-center overflow-hidden rounded-[24px] bg-primary-soft">
-          <span className="absolute size-[78%] rounded-full border-2 border-dashed border-secondary bg-secondary/10" aria-hidden="true" />
-          <div className="relative flex flex-col items-center rounded-xl bg-surface px-lg py-sm text-center shadow-md">
-            <span className="-mt-6 mb-xs flex size-8 items-center justify-center rounded-full bg-secondary-deep text-surface"><Icon name="location_on" className="text-[18px]" /></span>
-            <span className="font-body text-body-sm font-bold text-text">Studio Ittarista Bucket Jogja</span>
-            <span className="font-label text-label text-text-muted">Pleret, Bantul · Radius {radius} km</span>
-          </div>
-        </div>
+        <div className="mt-sm h-[240px]"><MapEmbed radiusKm={radius} /></div>
       </div>
 
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-xl px-md pb-xl lg:gap-[48px] lg:px-lg lg:py-[48px]">
@@ -267,7 +260,7 @@ export function Kontak() {
           <img src="/demo/tentang.webp" alt="Buket satin di workshop Ittarista" loading="lazy" className="aspect-[461/346] w-full rounded-[20px] border border-border object-cover lg:rounded-[24px]" />
           <div className="flex flex-col gap-md">
             <h2 className="font-h2 text-[24px] font-bold text-text lg:text-[28px]">Tentang Ittarista Bucket Jogja</h2>
-            <p className="font-body text-body-sm text-text lg:text-body-md">Ittarista Bucket Jogja merangkai buket handmade dari workshop kami di Pleret, Bantul. Setiap buket dibuat dengan rapi untuk menemani momen wisuda, ulang tahun, maupun acara spesial lainnya.</p>
+            <p className="font-body text-body-sm text-text lg:text-body-md">Ittarista Bucket Jogja merangkai buket handmade dari workshop kami di Pleret, Bantul. Kebanyakan pesanan kami untuk wisuda, sidang skripsi, ulang tahun, dan anniversary.</p>
             <p className="font-body text-body-sm text-text-muted lg:text-body-md">Mulai dari buket satin, snack, boneka, uang, hingga buket custom sesuai warna dan budget—semuanya bisa dipesan langsung atau diambil di workshop.</p>
           </div>
         </section>

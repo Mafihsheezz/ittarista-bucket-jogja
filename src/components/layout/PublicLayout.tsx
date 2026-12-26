@@ -78,7 +78,7 @@ function Navbar() {
         <div className="flex shrink-0 items-center gap-sm">
           {searchBtn}
           {cartBtn}
-          <a href={waLink(s?.wa_number, generalMessage)} target="_blank" rel="noreferrer" className="press ml-xs inline-flex items-center justify-center gap-xs rounded-full bg-secondary px-md py-sm font-body text-body-sm font-semibold text-surface transition-[opacity,transform] hover:opacity-90">
+          <a href={waLink(s?.wa_number, generalMessage)} target="_blank" rel="noreferrer" className="press ml-xs inline-flex items-center justify-center gap-xs rounded-full bg-secondary-deep px-md py-sm font-body text-body-sm font-semibold text-surface transition-[opacity,transform] hover:opacity-90">
             <Icon name="chat" className="text-[18px]" />
             <span>Chat WhatsApp</span>
           </a>

@@ -21,7 +21,7 @@
   --color-neutral: #FFFDFB;
   --color-surface: #FFFFFF;
   --color-text: #2D3142;
-  --color-text-muted: #6A6D7D;
+  --color-text-muted: #62657A;
   --color-border: #E6E8F0;
   --color-success: #418365;
   --color-warning: #967034;
@@ -136,6 +136,11 @@
 html { scroll-behavior: smooth; }
 body { @apply bg-neutral text-text font-body antialiased; }
 :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+::placeholder { color: #707385; opacity: 1; }
+/* paragraf: hindari satu kata sendirian di baris terakhir */
+p { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+
 /* muncul saat digulir: elemen diberi data-reveal, PublicLayout menambah .is-in */
 [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.75s var(--ease-soft), transform 0.75s var(--ease-soft); transition-delay: calc(var(--i, 0) * 80ms); }
 [data-reveal].is-in { opacity: 1; transform: none; }

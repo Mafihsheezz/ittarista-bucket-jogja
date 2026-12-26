@@ -279,7 +279,7 @@ function HowTo() {
         <div className="relative z-10 grid grid-cols-4 gap-lg">
           {STEPS.map(([icon, t, d], i) => (
             <div key={t} data-reveal style={{ '--i': i * 2 + 1 } as CSSProperties} className="group flex flex-col gap-md">
-              <div className="flex size-16 items-center justify-center rounded-full border-2 border-secondary bg-surface text-secondary-deep transition-[transform,background-color,color] duration-300 group-hover:-translate-y-1 group-hover:bg-secondary group-hover:text-surface"><Icon name={icon} className="text-[26px]" /></div>
+              <div className="flex size-16 items-center justify-center rounded-full border-2 border-secondary bg-surface text-secondary-deep transition-[transform,background-color,color] duration-300 group-hover:-translate-y-1 group-hover:bg-secondary-deep group-hover:text-surface"><Icon name={icon} className="text-[26px]" /></div>
               <div className="flex flex-col gap-xs">
                 <h3 className="font-body text-body-md font-bold text-text">{t}</h3>
                 <p className="font-body text-body-sm text-text-muted">{d}</p>

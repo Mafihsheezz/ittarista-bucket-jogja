@@ -122,6 +122,7 @@ export default function Katalog() {
       </section>
 
       <div id="daftar" className="mx-auto w-full max-w-[1328px] scroll-mt-24 lg:px-lg">
+        <h2 className="sr-only">Daftar buket</h2>
         {/* kategori + filter */}
         <div className="flex flex-col gap-sm pt-md lg:flex-row lg:items-center lg:justify-between lg:gap-lg lg:border-b lg:border-border lg:pb-[20px] lg:pt-16">
           <div className="no-scrollbar flex gap-sm overflow-x-auto px-md lg:flex-wrap lg:px-0">

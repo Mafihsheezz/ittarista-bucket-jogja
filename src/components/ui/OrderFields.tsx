@@ -105,7 +105,7 @@ export function OrderFields({ value, onChange, settings, minDate, errors = {}, s
             <label className="label" htmlFor="of-card">Kartu ucapan (gratis)</label>
             <span className="text-xs text-muted">{value.card.length}/150</span>
           </div>
-          <textarea id="of-card" rows={3} maxLength={150} className="input resize-none" value={value.card} onChange={(e) => set('card', e.target.value)} placeholder="Tulis ucapan spesialmu di sini…" />
+          <textarea id="of-card" rows={3} maxLength={150} className="input resize-none" value={value.card} onChange={(e) => set('card', e.target.value)} placeholder="Contoh: Selamat wisuda, Dina! Bangga banget sama kamu." />
         </div>
       )}
 

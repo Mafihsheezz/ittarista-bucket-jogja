@@ -282,7 +282,7 @@ export default function DetailProduk() {
                       <label htmlFor="d-card" className="font-body text-body-sm font-semibold text-text">Kartu ucapan (gratis)</label>
                       <span className="font-label text-label font-normal text-text-muted">{card.length}/150</span>
                     </div>
-                    <textarea id="d-card" rows={3} maxLength={150} value={card} onChange={(e) => setCard(e.target.value)} placeholder="Tulis ucapanmu di sini..." className={cn(fieldArea, 'rounded-[16px]')} />
+                    <textarea id="d-card" rows={3} maxLength={150} value={card} onChange={(e) => setCard(e.target.value)} placeholder="Contoh: Selamat wisuda, Dina! Bangga banget sama kamu." className={cn(fieldArea, 'rounded-[16px]')} />
                   </div>
 
                   <div className="flex flex-col gap-xs lg:hidden">

@@ -32,7 +32,7 @@ function CartRow({ item }: { item: CartItem }) {
         {editing ? (
           <div className="flex flex-col gap-xs">
             <textarea rows={2} maxLength={150} value={card} onChange={(e) => setCard(e.target.value)} autoFocus aria-label="Kartu ucapan"
-              placeholder="Tulis ucapanmu di sini…" className="w-full resize-none rounded-lg border border-border bg-surface px-sm py-xs font-body text-label focus:border-primary focus:ring-0" />
+              placeholder="Contoh: Selamat wisuda, Dina! Bangga banget sama kamu." className="w-full resize-none rounded-lg border border-border bg-surface px-sm py-xs font-body text-label focus:border-primary focus:ring-0" />
             <div className="flex items-center justify-between">
               <span className="font-label text-label text-text-muted">{card.length}/150</span>
               <button type="button" onClick={() => { update(item.key, { cardMessage: card.trim() }); setEditing(false) }} className="font-label text-label text-primary underline">Simpan</button>
