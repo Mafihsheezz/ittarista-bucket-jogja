@@ -10,7 +10,6 @@ import {
   Icon,
   LabelBadge,
   OptionButton,
-  ProductCard,
   Skeleton,
   Segmented,
   Seo,
@@ -22,6 +21,7 @@ import { minOrderDate } from '@/components/ui/OrderFields'
 import NotFound from './NotFound'
 import { InfoList } from './detail/InfoList'
 import { ProductGallery } from './detail/ProductGallery'
+import { RelatedProducts } from './detail/RelatedProducts'
 
 const DEFAULT_SLOTS = ['09.00–12.00', '12.00–15.00', '15.00–18.00', '18.00–20.00']
 
@@ -579,20 +579,7 @@ export default function DetailProduk() {
           </div>
         </div>
 
-        {!!related?.length && !soldOut && (
-          <section data-reveal className="mt-2xl lg:mt-[88px]">
-            <h2 className="mb-md font-h2 text-[24px] font-bold text-text lg:mb-lg lg:text-[24px]">
-              Kamu mungkin suka
-            </h2>
-            <div className="no-scrollbar -mx-md flex gap-md overflow-x-auto px-md md:mx-0 md:grid md:grid-cols-4 md:px-0 lg:gap-[28px]">
-              {related.map((r, i) => (
-                <div key={r.id} className="w-[200px] shrink-0 md:w-auto">
-                  <ProductCard p={r} i={i + 1} variant="mini" />
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+        {!!related?.length && !soldOut && <RelatedProducts products={related} />}
       </div>
     </>
   )

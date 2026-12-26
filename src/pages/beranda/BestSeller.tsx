@@ -1,12 +1,13 @@
-import type { CSSProperties } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { useProducts } from '@/lib/api'
-import { ProductCard, ProductCardSkeleton, Skeleton } from '@/components/ui'
+import { ProductCard, ProductCardSkeleton, ScrollRail, Skeleton } from '@/components/ui'
 import { cn } from '@/lib/format'
 import { wrap } from './layout'
 
 export function BestSeller() {
   const { data, isLoading } = useProducts({ featured: true, limit: 8 })
+  const rail = useRef<HTMLDivElement>(null)
   if (isLoading)
     return (
       <section aria-label="Memuat best seller" className="flex flex-col gap-md lg:gap-lg">
@@ -41,7 +42,10 @@ export function BestSeller() {
         </Link>
       </div>
       <div className="mx-auto w-full max-w-[1200px] lg:px-lg">
-        <div className="no-scrollbar flex snap-x gap-md overflow-x-auto px-md pb-sm lg:gap-lg lg:px-0">
+        <div
+          ref={rail}
+          className="no-scrollbar flex snap-x gap-md overflow-x-auto px-md pb-sm lg:gap-lg lg:px-0"
+        >
           {data.map((p, i) => (
             <div
               key={p.id}
@@ -53,6 +57,7 @@ export function BestSeller() {
             </div>
           ))}
         </div>
+        <ScrollRail target={rail} className="mx-md mt-xs lg:mx-0" />
       </div>
     </section>
   )

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { JenisPicker } from './rakit/JenisPicker'
 import { RakitHero } from './rakit/RakitHero'
 import { RakitMobileBar, RakitSummary } from './rakit/RakitSummary'
 import { useSearchParams } from 'react-router'
@@ -246,34 +247,7 @@ export default function RakitBuket() {
       >
         <div className="min-w-0">
           <Step n={1} title="Pilih jenis buket">
-            <div className="no-scrollbar -mx-md flex gap-sm overflow-x-auto px-md md:mx-0 md:grid md:grid-cols-3 md:gap-md md:px-0">
-              {JENIS.map((j) => (
-                <button
-                  key={j.id}
-                  type="button"
-                  onClick={() => setJenis(j.id)}
-                  aria-pressed={jenis === j.id}
-                  className={cn(
-                    'flex w-[44%] shrink-0 flex-col gap-sm rounded-[16px] border bg-surface p-sm text-left transition-colors md:w-auto lg:flex-row lg:items-center lg:gap-sm',
-                    jenis === j.id
-                      ? 'border-2 border-text bg-surface'
-                      : 'border-border hover:border-text/40',
-                  )}
-                >
-                  <img
-                    src={j.img}
-                    alt=""
-                    className="aspect-[4/3] w-full rounded-xl object-cover lg:aspect-square lg:size-[48px]"
-                  />
-                  <span className="min-w-0">
-                    <span className="block font-body text-body-sm font-bold text-text lg:text-[15px]">
-                      {j.name}
-                    </span>
-                    <span className="block font-label text-label text-text-muted">{j.sub}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
+            <JenisPicker value={jenis} onChange={setJenis} />
           </Step>
 
           {jenis === 'custom' ? (

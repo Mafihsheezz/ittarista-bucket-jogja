@@ -7,6 +7,7 @@ export { WhatsAppIcon, InstagramIcon } from './BrandIcons'
 export { Seo } from './Seo'
 export { Spinner, PageLoading, ErrorNote, EmptyState } from './Feedback'
 export { PhotoPair } from './PhotoPair'
+export { ScrollRail } from './ScrollRail'
 export { Skeleton, ProductCardSkeleton, ProductGridSkeleton, LinesSkeleton } from './Skeleton'
 export { Breadcrumb, PageHeader } from './Breadcrumb'
 export {
